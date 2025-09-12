@@ -52,6 +52,7 @@ export default function GitHubIntegration({
   const [githubData, setGithubData] = useState<GitHubData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [validatingRepository, setValidatingRepository] = useState(false)
   
   // Cache duration: 5 minutes
   const CACHE_DURATION = 5 * 60 * 1000
@@ -92,6 +93,47 @@ Bienvenido al proceso de desarrollo y evaluación para ejercicios. Queremos aseg
 4. **Finalización del proceso**: Una vez que todas las pruebas automatizadas hayan pasado con éxito y se haya completado la revisión de código manual, el proceso de evaluación habrá terminado. Mantente atento a cualquier comentario adicional o instrucción adicional que puedas recibir.
 
 Recuerda, estamos aquí para apoyarte en cada paso del camino. ¡Feliz codificación!`
+  }
+
+  // Smart routing using backend data - enhanced with server token validation
+  const handleRepositoryAccess = (repositoryUrl: string) => {
+    setValidatingRepository(true)
+    
+    // Short timeout to show validation state for better UX
+    setTimeout(() => {
+      try {
+        // Use backend data to determine routing
+        const hasRepository = githubData?.studentRepository?.exists
+        const hasAccess = githubData?.studentRepository?.hasAccess
+        
+        console.log('Backend data check:', { 
+          hasRepository, 
+          hasAccess, 
+          repositoryUrl,
+          fullGithubData: githubData?.studentRepository
+        })
+        
+        if (hasRepository && hasAccess) {
+          // Repository exists and user has access - go directly
+          console.log('Backend confirms repository access, redirecting to repo:', repositoryUrl)
+          window.open(repositoryUrl, '_blank', 'noopener,noreferrer')
+        } else {
+          // Repository doesn't exist or no access - go to classroom
+          console.log('Backend indicates no repository access, redirecting to classroom')
+          const classroomUrl = githubData?.classroom?.inviteLink || 
+            `https://classroom.github.com/a/${assignmentSlug}`
+          window.open(classroomUrl, '_blank', 'noopener,noreferrer')
+        }
+      } catch (error) {
+        // Fallback to classroom on any error
+        console.error('🔥 Error during repository routing:', error)
+        const classroomUrl = githubData?.classroom?.inviteLink || 
+          `https://classroom.github.com/a/${assignmentSlug}`
+        window.open(classroomUrl, '_blank', 'noopener,noreferrer')
+      } finally {
+        setValidatingRepository(false)
+      }
+    }, 300) // Short delay for UX
   }
 
   useEffect(() => {
@@ -233,34 +275,24 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. ¡Feliz codificac
             </div>
           </div>
           
-          {githubData.studentRepository?.exists ? (
-            /* Student already has repository - go directly to their repo */
-            <a
-              href={githubData.studentRepository.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-            >
+          <button
+            onClick={() => handleRepositoryAccess(
+              githubData.studentRepository?.url || 
+              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${(session?.user as any)?.username}`
+            )}
+            disabled={validatingRepository}
+            className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"
+          >
+            {validatingRepository ? (
+              <LoaderIcon className="w-5 h-5 animate-spin" />
+            ) : (
               <ExternalLinkIcon className="w-5 h-5" />
-              Go to Your Repository
-            </a>
-          ) : (
-            /* Student needs to access their repository */
-            <a
-              href={githubData.studentRepository?.url || `https://github.com/B4OS-Dev/ejercicios-de-prueba-${(session?.user as any)?.username}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
-            >
-              <ExternalLinkIcon className="w-5 h-5" />
-              Go to Your Repository
-            </a>
-          )}
+            )}
+            {validatingRepository ? 'Verificando acceso...' : 'Go to Your Repository'}
+          </button>
           
           <div className="mt-4 text-sm text-green-600">
             <p><strong>Template Repository:</strong> {templateRepository}</p>
-            <p><strong>Your Repository:</strong> https://github.com/B4OS-Dev/ejercicios-de-prueba-{(session?.user as any)?.username}</p>
-            <p><strong>Instructions:</strong> Click the button above to access your assigned repository</p>
           </div>
         </div>
       )}
