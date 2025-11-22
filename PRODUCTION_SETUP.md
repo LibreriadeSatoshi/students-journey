@@ -1,4 +1,4 @@
-# Configuración para Producción - B4OS Challenges
+# Configuración para Producción - B4OS Challenges & Courses
 
 ## Pasos para Desplegar en Producción
 
@@ -19,7 +19,7 @@ NODE_ENV=production
 1. Ve a [GitHub Settings > Developer settings > OAuth Apps](https://github.com/settings/developers)
 2. Crea una nueva OAuth App o edita la existente
 3. Configura:
-   - **Application name**: B4OS Challenges
+   - **Application name**: B4OS Challenges & Courses
    - **Homepage URL**: `https://tu-dominio.com`
    - **Authorization callback URL**: `https://tu-dominio.com/api/auth/callback/github`
 

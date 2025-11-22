@@ -1,4 +1,4 @@
-# B4OS Challenges
+# B4OS Challenges & Courses
 
 > Interactive Bitcoin & Lightning Network development platform
 
@@ -9,7 +9,7 @@
 
 ## Overview
 
-B4OS Challenges is a modern web platform for learning Bitcoin and Lightning Network development through hands-on coding challenges. Built with Next.js 15 and TypeScript, it provides an interactive learning experience with real-time code validation.
+B4OS Challenges & Courses is a modern web platform for learning Bitcoin and Lightning Network development through hands-on coding challenges, self-paced courses, and cohort-based learning. Built with Next.js 15 and TypeScript, it provides an interactive learning experience with real-time code validation.
 
 ## Features
 

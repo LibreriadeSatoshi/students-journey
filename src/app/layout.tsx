@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "B4OS Challenges - Master Bitcoin Development",
-  description: "Learn Bitcoin and Lightning Network development through interactive coding challenges",
+  title: "B4OS Challenges & Courses - Developer Journey",
+  description: "Learn Bitcoin and Lightning Network development through interactive coding challenges, self-paced courses, and cohort-based learning",
   icons: {
     icon: "/web-app-manifest-192x192.png",
     shortcut: "/web-app-manifest-192x192.png",

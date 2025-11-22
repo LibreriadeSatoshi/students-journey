@@ -27,7 +27,7 @@ export default function Home() {
                   />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-white">B4OS Challenges</h1>
+                  <h1 className="text-2xl font-bold text-white">B4OS Challenges & Courses</h1>
                   <p className="text-orange-300 text-sm font-medium">Desarrollo Bitcoin & Lightning</p>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function Home() {
       <footer className="bg-white/5 backdrop-blur-sm text-gray-300 border-t border-white/10">
         <div className="container mx-auto px-6 py-8">
           <div className="text-center">
-            <p className="mb-2 font-medium">B4OS Challenges</p>
+            <p className="mb-2 font-medium">B4OS Challenges & Courses</p>
             <p className="text-sm text-gray-400">Construido por desarrolladores, para el ecosistema Bitcoin. ¡Buena suerte!</p>
           </div>
         </div>

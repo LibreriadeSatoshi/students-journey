@@ -40,8 +40,8 @@ export default function ChallengesPage() {
                 />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">B4OS Challenges</h1>
-                <p className="text-sm text-orange-600 font-medium">Master Bitcoin Development</p>
+                <h1 className="text-xl font-bold text-gray-900">B4OS Challenges & Courses</h1>
+                <p className="text-sm text-orange-600 font-medium">Developer Journey</p>
               </div>
             </Link>
             <div className="flex items-center gap-6">
@@ -66,8 +66,8 @@ export default function ChallengesPage() {
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-3">All Challenges</h1>
           <p className="text-lg text-gray-600 max-w-3xl">
-            Master Bitcoin and Lightning Network development through practical programming challenges.
-            Each challenge tests real-world skills needed for the B4OS program.
+            Master Bitcoin and Lightning Network development through practical programming challenges, self-paced courses, and cohort-based learning.
+            Build real-world skills needed for the B4OS program.
           </p>
         </div>
 

@@ -117,7 +117,7 @@ function ChallengePageContent({
                 />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">B4OS Challenges</h1>
+                <h1 className="text-xl font-bold text-gray-900">B4OS Challenges & Courses</h1>
               </div>
             </Link>
             <div className="flex items-center gap-6">
