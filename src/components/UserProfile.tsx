@@ -8,6 +8,7 @@ import Image from 'next/image'
 export default function UserProfile() {
   const { data: session, status } = useSession()
   const [isOpen, setIsOpen] = useState(false)
+  const [isSigningIn, setIsSigningIn] = useState(false)
 
   if (status === 'loading') {
     return (
@@ -18,11 +19,15 @@ export default function UserProfile() {
   if (!session) {
     return (
       <button
-        onClick={() => signIn('github')}
-        className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors"
+        onClick={() => {
+          setIsSigningIn(true)
+          signIn('github')
+        }}
+        disabled={isSigningIn}
+        className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg transition-colors"
       >
         <GithubIcon className="w-4 h-4" />
-        Sign In
+        {isSigningIn ? 'Redirecting to GitHub...' : 'Sign In'}
       </button>
     )
   }

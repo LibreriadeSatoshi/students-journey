@@ -47,6 +47,30 @@ export const authOptions = {
       return session
     },
   },
+  events: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async signIn({ user, account }: any) {
+      console.log('✅ Auth event: User signed in successfully', {
+        provider: account?.provider,
+        userId: user?.id,
+        email: user?.email,
+        name: user?.name,
+      })
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async signOut({ token }: any) {
+      console.log('👋 Auth event: User signed out', {
+        githubId: token?.githubId,
+        username: token?.username,
+      })
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async error(message: any) {
+      console.error('❌ Auth event: Error during authentication flow', {
+        error: message?.message || message,
+      })
+    },
+  },
   pages: {
     signIn: '/auth/signin',
     error: '/auth/error',
@@ -61,7 +85,9 @@ export const authOptions = {
   // Configuración de cookies para producción
   cookies: {
     sessionToken: {
-      name: `__Secure-next-auth.session-token`,
+      name: process.env.NODE_ENV === 'production'
+        ? '__Secure-next-auth.session-token'
+        : 'next-auth.session-token',
       options: {
         httpOnly: true,
         sameSite: 'lax' as const,
