@@ -37,7 +37,7 @@ export default function SignIn() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">B4OS Challenges</h1>
+            <h1 className="text-2xl font-bold text-white mb-2">B4OS Challenges & Courses</h1>
             <p className="text-gray-300">Sign in to start your Bitcoin development journey</p>
           </div>
 
