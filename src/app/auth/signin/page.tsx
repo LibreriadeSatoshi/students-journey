@@ -12,6 +12,7 @@ interface Provider {
 
 export default function SignIn() {
   const [providers, setProviders] = useState<Record<string, Provider> | null>(null)
+  const [isSigningIn, setIsSigningIn] = useState(false)
 
   useEffect(() => {
     const setAuthProviders = async () => {
@@ -36,7 +37,7 @@ export default function SignIn() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">B4OS Challenges</h1>
+            <h1 className="text-2xl font-bold text-white mb-2">B4OS Challenges & Courses</h1>
             <p className="text-gray-300">Sign in to start your Bitcoin development journey</p>
           </div>
 
@@ -46,11 +47,15 @@ export default function SignIn() {
               {Object.values(providers).map((provider: Provider) => (
                 <div key={provider.name}>
                   <button
-                    onClick={() => signIn(provider.id, { callbackUrl: '/' })}
-                    className="w-full flex items-center justify-center gap-3 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 rounded-lg transition-colors border border-gray-700"
+                    onClick={() => {
+                      setIsSigningIn(true)
+                      signIn(provider.id, { callbackUrl: '/' })
+                    }}
+                    disabled={isSigningIn}
+                    className="w-full flex items-center justify-center gap-3 bg-gray-900 hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg transition-colors border border-gray-700"
                   >
                     <GithubIcon className="w-5 h-5" />
-                    Continue with {provider.name}
+                    {isSigningIn ? 'Redirecting to GitHub...' : `Continue with ${provider.name}`}
                   </button>
                 </div>
               ))}

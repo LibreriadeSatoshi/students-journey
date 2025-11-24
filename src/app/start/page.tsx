@@ -163,7 +163,7 @@ export default function StartPage() {
       {/* Footer */}
       <div className="absolute bottom-6 left-6 right-6">
         <div className="flex items-center justify-between text-white/40 text-sm">
-          <div>B4OS Challenges 2025</div>
+          <div>B4OS Challenges & Courses 2025</div>
           <div>Powered by Bitcoin ⚡</div>
         </div>
       </div>
