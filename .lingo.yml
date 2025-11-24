@@ -1,0 +1,46 @@
+# Lingo.dev Configuration
+# Configure automatic translations from Spanish to English
+
+# Project info
+name: "B4OS Challenges & Courses"
+
+# Source and target languages
+locale:
+  source: es
+  targets:
+    - en
+
+# Files to translate
+files:
+  - source: locales/es.json
+    translation: locales/%locale%.json
+
+# Translation rules
+rules:
+  # Keep HTML tags
+  - pattern: "<[^>]+>"
+    action: preserve
+
+  # Keep emoji
+  - pattern: "[\u{1F300}-\u{1F9FF}]"
+    action: preserve
+
+  # Keep URLs
+  - pattern: "https?://[^\\s]+"
+    action: preserve
+
+  # Keep placeholders like {variable}
+  - pattern: "\\{[^}]+\\}"
+    action: preserve
+
+# Quality checks
+quality:
+  checks:
+    - placeholder_mismatch
+    - spelling
+    - consistency
+
+# Ignore specific keys
+ignore:
+  - "common.appName"
+  - "common.poweredBy"

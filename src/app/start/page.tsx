@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { allChallenges } from '@/lib/challenges'
 
 export default function StartPage() {
+  const t = useTranslations()
   const [currentStep, setCurrentStep] = useState(0)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -14,22 +16,22 @@ export default function StartPage() {
 
   const steps = [
     {
-      title: "Bienvenido al Futuro Bitcoin",
-      content: "El año es 2025. Bitcoin ha evolucionado más allá de lo que Satoshi podría haber imaginado. El ecosistema necesita desarrolladores que dominen tanto la capa base como Lightning Network.",
+      title: t('start.steps.welcome.title'),
+      content: t('start.steps.welcome.content'),
       character: "🏢",
-      action: "Continuar"
+      action: t('start.steps.welcome.action')
     },
     {
-      title: "El Programa B4OS",  
-      content: "B4OS 2025 es el programa más selectivo para desarrolladores Bitcoin. Solo los mejores pasan las pruebas técnicas. Tu aventura comienza en nuestro laboratorio virtual de última generación.",
+      title: t('start.steps.program.title'),
+      content: t('start.steps.program.content'),
       character: "🔬",
-      action: "Explorar Laboratorio"
+      action: t('start.steps.program.action')
     },
     {
-      title: "Tu Mentor Te Espera",
-      content: "Dr. Hash, nuestro especialista en criptografía, ya tiene preparados los primeros desafíos. Lightning Lily aguarda en el área de Layer 2. El tiempo es limitado... ¿estás listo?",
+      title: t('start.steps.mentor.title'),
+      content: t('start.steps.mentor.content'),
       character: "👨‍🔬",
-      action: "Comenzar Aventura"
+      action: t('start.steps.mentor.action')
     }
   ]
 
@@ -82,7 +84,7 @@ export default function StartPage() {
               />
             </div>
             <p className="text-white/60 text-sm">
-              Paso {currentStep + 1} de {steps.length}
+              {t('start.progress', { current: currentStep + 1, total: steps.length })}
             </p>
           </div>
 
@@ -107,15 +109,15 @@ export default function StartPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
               <div className="text-3xl font-bold text-orange-400 mb-2">{allChallenges.length}</div>
-              <div className="text-white/70">Desafíos Técnicos</div>
+              <div className="text-white/70">{t('start.stats.challenges')}</div>
             </div>
             <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
               <div className="text-3xl font-bold text-blue-400 mb-2">10+</div>
-              <div className="text-white/70">Conceptos Bitcoin</div>
+              <div className="text-white/70">{t('start.stats.concepts')}</div>
             </div>
             <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
               <div className="text-3xl font-bold text-purple-400 mb-2">∞</div>
-              <div className="text-white/70">Oportunidades</div>
+              <div className="text-white/70">{t('start.stats.opportunities')}</div>
             </div>
           </div>
 
@@ -140,7 +142,7 @@ export default function StartPage() {
                   href="/"
                   className="bg-white/10 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all duration-300 backdrop-blur-sm border border-white/20"
                 >
-                  ← Volver a Inicio
+                  ← {t('start.backToHome')}
                 </Link>
               </>
             )}
@@ -153,7 +155,7 @@ export default function StartPage() {
                 href="/challenges"
                 className="text-white/50 hover:text-white/80 text-sm transition-colors"
               >
-                Saltar introducción
+                {t('start.skipIntro')}
               </Link>
             </div>
           )}
@@ -163,8 +165,8 @@ export default function StartPage() {
       {/* Footer */}
       <div className="absolute bottom-6 left-6 right-6">
         <div className="flex items-center justify-between text-white/40 text-sm">
-          <div>B4OS Challenges & Courses 2025</div>
-          <div>Powered by Bitcoin ⚡</div>
+          <div>{t('start.footer')}</div>
+          <div>{t('common.poweredBy')}</div>
         </div>
       </div>
     </div>

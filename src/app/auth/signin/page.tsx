@@ -2,6 +2,7 @@
 
 import { signIn, getProviders } from 'next-auth/react'
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { GithubIcon } from 'lucide-react'
 import Image from 'next/image'
 
@@ -11,6 +12,7 @@ interface Provider {
 }
 
 export default function SignIn() {
+  const t = useTranslations()
   const [providers, setProviders] = useState<Record<string, Provider> | null>(null)
   const [isSigningIn, setIsSigningIn] = useState(false)
 
@@ -37,8 +39,8 @@ export default function SignIn() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">B4OS Challenges & Courses</h1>
-            <p className="text-gray-300">Sign in to start your Bitcoin development journey</p>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('auth.signInTitle')}</h1>
+            <p className="text-gray-300">{t('auth.signInDescription')}</p>
           </div>
 
           {/* GitHub Sign In */}
@@ -55,7 +57,7 @@ export default function SignIn() {
                     className="w-full flex items-center justify-center gap-3 bg-gray-900 hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg transition-colors border border-gray-700"
                   >
                     <GithubIcon className="w-5 h-5" />
-                    {isSigningIn ? 'Redirecting to GitHub...' : `Continue with ${provider.name}`}
+                    {isSigningIn ? t('auth.redirectingTo', { provider: provider.name }) : t('auth.continueWith', { provider: provider.name })}
                   </button>
                 </div>
               ))}
@@ -65,7 +67,7 @@ export default function SignIn() {
           {/* Info */}
           <div className="mt-8 text-center">
             <p className="text-sm text-gray-400">
-              By signing in, you agree to participate in the B4OS technical assessment program.
+              {t('auth.agreement')}
             </p>
           </div>
         </div>

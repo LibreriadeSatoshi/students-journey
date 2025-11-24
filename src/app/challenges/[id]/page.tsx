@@ -3,9 +3,11 @@
 import { use } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { getChallengeById } from '@/lib/challenges'
 import StorySection from '@/components/StorySection'
 import UserProfile from '@/components/UserProfile'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import GitHubIntegration from '@/components/GitHubIntegration'
 import CodeEditor from '@/components/CodeEditor'
@@ -35,6 +37,7 @@ export default function ChallengePage({ params }: ChallengePageProps) {
 }
 
 function ChallengePageContent({ challenge }: { challenge: Challenge }) {
+  const t = useTranslations()
 
   const difficultyColors: Record<string, string> = {
     beginner: 'bg-green-100 text-green-800 border-green-200',
@@ -88,20 +91,21 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
                 />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">B4OS Challenges & Courses</h1>
+                <h1 className="text-xl font-bold text-gray-900">{t('common.appName')}</h1>
               </div>
             </Link>
             <div className="flex items-center gap-6">
               <nav className="flex gap-6">
                 <Link href="/" className="flex items-center gap-1 text-gray-600 hover:text-gray-900 transition-colors">
                   <HomeIcon className="w-4 h-4" />
-                  Home
+                  {t('common.home')}
                 </Link>
                 <Link href="/challenges" className="flex items-center gap-1 text-orange-500 font-medium">
                   <ArrowLeftIcon className="w-4 h-4" />
-                  Back to Challenges
+                  {t('challenges.backToChallenges')}
                 </Link>
               </nav>
+              <LanguageSwitcher variant="light" />
               <UserProfile />
             </div>
           </div>
@@ -134,10 +138,10 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
               <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
-              Interactive Code Challenge
+              {t('challenge.interactiveChallenge')}
             </h3>
             <p className="text-gray-600 mb-4">
-              Complete the challenge by writing code in the editor below and testing your solution.
+              {t('challenge.interactiveChallengeDescription')}
             </p>
             <CodeEditor
               initialCode={challenge.initialCode}
@@ -174,17 +178,17 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
                 </span>
                 <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs flex items-center gap-1">
                   <ClockIcon className="w-3 h-3" />
-                  {challenge.metadata.estimatedTime} min
+                  {challenge.metadata.estimatedTime} {t('common.min')}
                 </span>
                 <span className="px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs font-medium flex items-center gap-1">
                   <CrownIcon className="w-3 h-3" />
-                  {challenge.metadata.points} pts
+                  {challenge.metadata.points} {t('common.points')}
                 </span>
               </div>
 
               {challenge.metadata.prerequisites && challenge.metadata.prerequisites.length > 0 && (
                 <div className="border-t pt-4">
-                  <p className="text-sm text-gray-500 mb-2">Prerequisites:</p>
+                  <p className="text-sm text-gray-500 mb-2">{t('challenges.prerequisites')}:</p>
                   <div className="flex flex-wrap gap-1">
                     {challenge.metadata.prerequisites.map((prereq: string) => (
                       <span key={prereq} className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600">
@@ -204,7 +208,7 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
                   <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
-                  Helpful Resources
+                  {t('challenge.helpfulResources')}
                 </h3>
                 <div className="space-y-2">
                   {challenge.resources.map((resource: { title: string; url: string; type: string }, index: number) => (

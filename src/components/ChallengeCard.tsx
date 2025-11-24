@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { ChallengeMetadata } from '@/types/challenge'
 import clsx from 'clsx'
 import { CheckCircleIcon, LockIcon, ClockIcon, CrownIcon } from 'lucide-react'
@@ -26,6 +27,16 @@ const categoryColors = {
 }
 
 export default function ChallengeCard({ challenge, completed = false, locked = false }: ChallengeCardProps) {
+  const t = useTranslations()
+  
+  // Get translated title and description, fallback to original if not found
+  const title = t.has(`challengeContent.${challenge.id}.title`) 
+    ? t(`challengeContent.${challenge.id}.title`) 
+    : challenge.title
+  const description = t.has(`challengeContent.${challenge.id}.description`)
+    ? t(`challengeContent.${challenge.id}.description`)
+    : challenge.description
+
   const CardContent = () => (
     <div className={clsx(
       'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200',
@@ -61,10 +72,10 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
 
       {/* Title and Description */}
       <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight">
-        {challenge.title}
+        {title}
       </h3>
       <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
-        {challenge.description}
+        {description}
       </p>
 
       {/* Metadata */}
@@ -74,7 +85,7 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
             'px-2 py-1 rounded-full text-xs font-medium border',
             difficultyColors[challenge.difficulty]
           )}>
-            {challenge.difficulty}
+            {t(`difficulty.${challenge.difficulty}`)}
           </span>
           <div className="flex items-center gap-1 text-xs text-gray-500">
             <ClockIcon className="w-3 h-3" />
@@ -83,7 +94,7 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
         </div>
         
         <div className="text-xs text-gray-500 font-medium capitalize">
-          {challenge.category.replace('-', ' ')}
+          {t(`categories.${challenge.category}`)}
         </div>
       </div>
 
