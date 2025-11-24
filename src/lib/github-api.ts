@@ -149,7 +149,7 @@ class GitHubAPIService {
   }
 
   // Fetch repository information
-  async fetchRepositoryInfo(repoUrl: string): Promise<any> {
+  async fetchRepositoryInfo(repoUrl: string): Promise<Record<string, unknown> | null> {
     try {
       const { owner, name } = this.parseRepository(repoUrl)
       
