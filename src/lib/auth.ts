@@ -1,7 +1,7 @@
 import GithubProvider from 'next-auth/providers/github'
 
 export const authOptions = {
-  trustHost: true, // Necesario para Vercel
+  trustHost: true, 
   providers: [
     GithubProvider({
       clientId: process.env.GITHUB_ID || '',
