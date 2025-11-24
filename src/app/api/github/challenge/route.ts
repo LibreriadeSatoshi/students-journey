@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
     const serverGithubAPI = createServerGitHubAPI()
     
     // Get user's GitHub username
-    const githubUsername = (session.user as any)?.username
+    const githubUsername = session.user?.username
     
     // Check if student already has their own repository using server token
     const studentRepo = githubUsername 
@@ -60,8 +60,8 @@ export async function GET(request: NextRequest) {
       success: true,
       user: {
         name: session.user?.name,
-        githubUsername: (session.user as any)?.username,
-        githubId: (session.user as any)?.githubId
+        githubUsername: session.user?.username,
+        githubId: session.user?.githubId
       },
       templateRepository: {
         url: templateRepo,

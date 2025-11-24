@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ExternalLinkIcon, GitBranchIcon, BookOpenIcon, LoaderIcon, CheckCircleIcon, XCircleIcon, ClockIcon, PlayCircleIcon, ChevronDownIcon, ChevronUpIcon, AlertTriangleIcon } from 'lucide-react'
+import { Challenge } from '@/types/challenge'
 
 interface TestFailure {
   jobName: string
@@ -40,7 +41,7 @@ interface GitHubData {
   }
   templateRepository?: {
     url: string
-    info: any
+    info: Record<string, unknown> | null
     hasAccess: boolean
   }
   content?: {
@@ -65,7 +66,7 @@ interface GitHubIntegrationProps {
   templateRepository: string
   assignmentSlug: string
   fallbackContent?: string
-  challenge?: any // Add challenge prop to access story and content
+  challenge?: Challenge // Add challenge prop to access story and content
 }
 
 export default function GitHubIntegration({ 
@@ -472,7 +473,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
           <button
             onClick={() => handleRepositoryAccess(
               githubData.studentRepository?.url || 
-              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${(session?.user as any)?.username}`
+              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${(session?.user as { username?: string })?.username || ''}`
             )}
             disabled={validatingRepository}
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"
