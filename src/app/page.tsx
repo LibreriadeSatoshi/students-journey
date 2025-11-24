@@ -27,8 +27,8 @@ export default function Home() {
                   />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-white">B4OS Challenges & Courses</h1>
-                  <p className="text-orange-300 text-sm font-medium">Desarrollo Bitcoin & Lightning</p>
+                  <h1 className="text-2xl font-bold text-white">B4OS Students Journey</h1>
+                  <p className="text-orange-300 text-sm font-medium">Challenges & Courses</p>
                 </div>
               </div>
               <UserProfile />
