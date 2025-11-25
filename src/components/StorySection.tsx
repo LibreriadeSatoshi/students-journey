@@ -3,6 +3,7 @@
 import { ChapterStory, StoryCharacter } from '@/types/challenge'
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
@@ -14,12 +15,13 @@ interface StorySectionProps {
 
 export default function StorySection({ story, phase, onComplete }: StorySectionProps) {
   const { data: session } = useSession()
+  const t = useTranslations('story');
   const [currentSection, setCurrentSection] = useState<'introduction' | 'context' | 'objective' | 'conclusion'>(phase)
   const [isExpanded, setIsExpanded] = useState(false)
 
   // Replace GitHub username placeholder with actual username
   const replaceGitHubUsername = (text: string): string => {
-    const githubUsername = session?.user?.name || 'Participante'
+    const githubUsername = session?.user?.name || t('defaultParticipant')
     return text.replace(/\{\{GITHUB_USERNAME\}\}/g, githubUsername)
   }
 
@@ -48,13 +50,13 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
   const getTitle = () => {
     switch (currentSection) {
       case 'introduction':
-        return `Capítulo: ${story.chapterTitle}`
+        return `${t('chapter')}: ${story.chapterTitle}`
       case 'context':
-        return 'Contexto'
+        return t('context')
       case 'objective':
-        return 'Tu Misión'
+        return t('mission')
       case 'conclusion':
-        return '¡Misión Completada!'
+        return t('missionCompleted')
       default:
         return story.chapterTitle
     }
@@ -96,7 +98,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
         <div className="flex items-center space-x-2">
           {!isExpanded && (
             <span className="text-xs text-orange-600 bg-orange-200 px-2 py-1 rounded-full">
-              Click para ver historia
+              {t('clickToSeeStory')}
             </span>
           )}
           <button className="text-orange-600 hover:text-orange-800 transition-colors">
@@ -111,7 +113,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
             <div className="bg-white rounded-lg p-4 border border-orange-100 shadow-sm">
               <h4 className="font-semibold text-gray-700 mb-3 flex items-center">
                 <span className="mr-2">👥</span>
-                Personajes:
+                {t('characters')}:
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {story.characters.map(getCharacterDisplay)}
@@ -138,7 +140,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
           {story.narrator && (
             <div className="text-right">
               <span className="text-sm text-gray-500 italic">
-                Narrado por {story.narrator}
+                {t('narratedBy')} {story.narrator}
               </span>
             </div>
           )}
@@ -149,13 +151,13 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
                 onClick={() => setCurrentSection('context')}
                 className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-orange-600 transition-colors text-sm"
               >
-                Ver Contexto
+                {t('viewContext')}
               </button>
               <button
                 onClick={() => setCurrentSection('objective')}
                 className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors text-sm"
               >
-                Ver Misión
+                {t('viewMission')}
               </button>
             </div>
           )}
@@ -165,7 +167,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
               onClick={onComplete}
               className="w-full bg-green-500 text-white py-3 rounded-md hover:bg-green-600 transition-colors font-semibold"
             >
-              Continuar al Siguiente Capítulo
+              {t('continueNextChapter')}
             </button>
           )}
         </div>

@@ -2,6 +2,7 @@
 
 import { ChapterStory } from '@/types/challenge'
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 interface ChapterIntroductionProps {
   story: ChapterStory
@@ -10,6 +11,7 @@ interface ChapterIntroductionProps {
 }
 
 export default function ChapterIntroduction({ story, chapterNumber, onStart }: ChapterIntroductionProps) {
+  const t = useTranslations('chapterIntroduction')
   const [currentStep, setCurrentStep] = useState<'intro' | 'context' | 'ready'>('intro')
 
   const renderIntroStep = () => (
@@ -37,7 +39,7 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
         onClick={() => setCurrentStep('context')}
         className="bg-orange-500 text-white px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors font-semibold shadow-md"
       >
-        Continuar →
+        {t('continue')}
       </button>
     </div>
   )
@@ -46,10 +48,10 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
     <div className="max-w-4xl mx-auto">
       <div className="text-center mb-8">
         <h2 className="text-2xl font-bold text-gray-800 mb-2">
-          Contexto de la Misión
+          {t('missionContext')}
         </h2>
         <p className="text-gray-600">
-          Comprende el desafío que te espera
+          {t('understandChallenge')}
         </p>
       </div>
 
@@ -67,7 +69,7 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
         <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-200 mb-8">
           <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
             <span className="mr-2">👥</span>
-            Conoce a tu equipo
+            {t('meetTeam')}
           </h3>
           <div className="grid md:grid-cols-2 gap-4">
             {story.characters.map((character, index) => (
@@ -93,7 +95,7 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
       <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 border border-green-200 mb-8">
         <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
           <span className="mr-2">🎯</span>
-          Tu Objetivo
+          {t('yourObjective')}
         </h3>
         <div className="prose max-w-none">
           {story.objective.split('\n').map((paragraph, index) => (
@@ -109,7 +111,7 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
           onClick={() => setCurrentStep('ready')}
           className="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600 transition-colors font-semibold shadow-md"
         >
-          Entiendo la Misión →
+          {t('understandMission')}
         </button>
       </div>
     </div>
@@ -122,17 +124,16 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
           ✓
         </div>
         <h2 className="text-2xl font-bold text-gray-800 mb-4">
-          ¡Listo para Comenzar!
+          {t('readyToStart')}
         </h2>
       </div>
 
       <div className="bg-white rounded-lg p-8 shadow-lg border border-gray-200 mb-8">
         <p className="text-lg text-gray-700 mb-4">
-          Has revisado toda la información necesaria para este capítulo.
+          {t('reviewedInfo')}
         </p>
         <p className="text-gray-600">
-          Ahora puedes proceder a resolver los challenges y avanzar en tu aventura 
-          por el ecosistema Bitcoin.
+          {t('proceedChallenges')}
         </p>
       </div>
 
@@ -141,13 +142,13 @@ export default function ChapterIntroduction({ story, chapterNumber, onStart }: C
           onClick={onStart}
           className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-4 rounded-lg hover:from-orange-600 hover:to-orange-700 transition-colors font-bold text-lg shadow-lg"
         >
-          🚀 Comenzar Challenges
+          {t('startChallenges')}
         </button>
         <button
           onClick={() => setCurrentStep('context')}
           className="text-gray-500 hover:text-gray-700 transition-colors text-sm"
         >
-          ← Revisar información nuevamente
+          {t('reviewAgain')}
         </button>
       </div>
     </div>

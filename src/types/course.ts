@@ -3,7 +3,7 @@ export interface CourseMetadata {
   title: string
   description: string
   level: 'beginner' | 'intermediate' | 'advanced' | 'ninja'
-  category: 'bitcoin-scripting' | 'lightning-network' | 'bitcoin-core' | 'protocol'
+  category: 'bitcoin-scripting' | 'lightning-network' | 'bitcoin-core' | 'protocol' | 'nostr'
   duration: string // e.g., "4 weeks", "6 weeks"
   format: 'self-paced' | 'cohort' | 'hybrid'
   startDate?: string

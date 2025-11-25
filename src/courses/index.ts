@@ -99,6 +99,27 @@ export const allCourses: Course[] = [
       'Submit quality pull requests',
       'Participate in Bitcoin Core development'
     ]
+  },
+  {
+    metadata: {
+      id: 'nostr-protocol-fundamentals',
+      title: 'NOSTR Protocol: Decentralized Social Networks',
+      description: 'Learn to build decentralized applications using the NOSTR protocol. From basic concepts to implementing relays, clients, and NIPs.',
+      level: 'intermediate',
+      category: 'nostr',
+      duration: '5 weeks',
+      format: 'self-paced',
+      instructor: 'NOSTR Protocol Developers',
+      prerequisites: ['bitcoin-basics'],
+      tags: ['nostr', 'decentralized', 'social', 'protocol', 'nips']
+    },
+    learningOutcomes: [
+      'Understand NOSTR protocol architecture',
+      'Implement NOSTR clients and relays',
+      'Work with NIPs (NOSTR Implementation Possibilities)',
+      'Build decentralized social applications',
+      'Integrate Lightning payments with NOSTR'
+    ]
   }
 ]
 

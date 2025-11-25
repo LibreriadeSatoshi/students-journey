@@ -1,11 +1,13 @@
 'use client'
 
 import { useSession, signIn, signOut } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { UserIcon, LogOutIcon, GithubIcon } from 'lucide-react'
 import Image from 'next/image'
 
 export default function UserProfile() {
+  const t = useTranslations();
   const { data: session, status } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [isSigningIn, setIsSigningIn] = useState(false)
@@ -27,7 +29,7 @@ export default function UserProfile() {
         className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg transition-colors"
       >
         <GithubIcon className="w-4 h-4" />
-        {isSigningIn ? 'Redirecting to GitHub...' : 'Sign In'}
+        {isSigningIn ? t('auth.redirectingTo', { provider: 'GitHub' }) : t('common.signIn')}
       </button>
     )
   }
@@ -36,7 +38,7 @@ export default function UserProfile() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 hover:bg-white/10 p-2 rounded-lg transition-colors"
+        className="flex items-center gap-2 hover:bg-gray-100 p-2 rounded-lg transition-colors"
       >
         {session.user?.image ? (
           <Image 
@@ -44,15 +46,15 @@ export default function UserProfile() {
             alt={session.user.name || 'User'} 
             width={32}
             height={32}
-            className="w-8 h-8 rounded-full border-2 border-white/20"
+            className="w-8 h-8 rounded-full border-2 border-gray-200"
           />
         ) : (
-          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-            <UserIcon className="w-4 h-4 text-white" />
+          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+            <UserIcon className="w-4 h-4 text-gray-600" />
           </div>
         )}
-        <span className="text-sm font-medium text-white hidden md:block">
-          {session.user?.name || 'User'}
+        <span className="text-sm font-medium text-gray-700 hidden md:block">
+          {session.user?.name || t('common.user')}
         </span>
       </button>
 
@@ -67,7 +69,7 @@ export default function UserProfile() {
             className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
           >
             <LogOutIcon className="w-4 h-4" />
-            Sign Out
+            {t('common.signOut')}
           </button>
         </div>
       )}
