@@ -32,6 +32,13 @@ interface AutogradingResult {
   totalRuns: number
 }
 
+interface RepositoryInfo {
+  name: string
+  full_name: string
+  description: string | null
+  [key: string]: unknown
+}
+
 interface GitHubData {
   success: boolean
   user?: {
@@ -41,7 +48,7 @@ interface GitHubData {
   }
   templateRepository?: {
     url: string
-    info: any
+    info: RepositoryInfo | null
     hasAccess: boolean
   }
   content?: {
@@ -66,14 +73,13 @@ interface GitHubIntegrationProps {
   templateRepository: string
   assignmentSlug: string
   fallbackContent?: string
-  challenge?: any // Add challenge prop to access story and content
+  challenge?: unknown
 }
 
 export default function GitHubIntegration({
   templateRepository,
   assignmentSlug,
-  fallbackContent,
-  challenge
+  fallbackContent
 }: GitHubIntegrationProps) {
   const { data: session } = useSession()
   const t = useTranslations()
@@ -83,11 +89,6 @@ export default function GitHubIntegration({
   const [validatingRepository, setValidatingRepository] = useState(false)
   const [expandedLogs, setExpandedLogs] = useState<Record<number, boolean>>({})
   const [showAllRuns, setShowAllRuns] = useState(false)
-  
-  // Cache duration: 5 minutes
-  const CACHE_DURATION = 5 * 60 * 1000
-  const CACHE_KEY = `github-data-${templateRepository}-${assignmentSlug}`
-  const CACHE_TIMESTAMP_KEY = `github-timestamp-${templateRepository}-${assignmentSlug}`
 
   // Toggle log expansion
   const toggleLogExpansion = (jobId: number) => {
@@ -335,6 +336,11 @@ ${t('github.readme.processConclusion')}`
   useEffect(() => {
     if (!session) return
 
+    // Cache duration: 5 minutes
+    const CACHE_DURATION = 5 * 60 * 1000
+    const CACHE_KEY = `github-data-${templateRepository}-${assignmentSlug}`
+    const CACHE_TIMESTAMP_KEY = `github-timestamp-${templateRepository}-${assignmentSlug}`
+
     const loadFromCache = () => {
       try {
         const cachedData = localStorage.getItem(CACHE_KEY)
@@ -473,8 +479,8 @@ ${t('github.readme.processConclusion')}`
           
           <button
             onClick={() => handleRepositoryAccess(
-              githubData.studentRepository?.url || 
-              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${(session?.user as any)?.username}`
+              githubData.studentRepository?.url ||
+              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${githubData.user?.githubUsername || 'unknown'}`
             )}
             disabled={validatingRepository}
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"

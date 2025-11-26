@@ -3,6 +3,14 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { createGitHubAPI, createServerGitHubAPI } from '@/lib/github-api'
 
+interface GitHubUser {
+  name?: string | null
+  email?: string | null
+  image?: string | null
+  username?: string
+  githubId?: string
+}
+
 export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions)
@@ -33,7 +41,7 @@ export async function GET(request: NextRequest) {
     const serverGithubAPI = createServerGitHubAPI()
     
     // Get user's GitHub username
-    const githubUsername = (session.user as any)?.username
+    const githubUsername = (session.user as GitHubUser)?.username
     
     // Check if student already has their own repository using server token
     const studentRepo = githubUsername 
@@ -60,8 +68,8 @@ export async function GET(request: NextRequest) {
       success: true,
       user: {
         name: session.user?.name,
-        githubUsername: (session.user as any)?.username,
-        githubId: (session.user as any)?.githubId
+        githubUsername: (session.user as GitHubUser)?.username,
+        githubId: (session.user as GitHubUser)?.githubId
       },
       templateRepository: {
         url: templateRepo,
