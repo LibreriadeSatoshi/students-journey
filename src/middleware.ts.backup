@@ -1,0 +1,16 @@
+import createMiddleware from 'next-intl/middleware'
+import { locales, defaultLocale } from './i18n/config'
+
+export default createMiddleware({
+  locales,
+  defaultLocale,
+  localePrefix: 'as-needed',
+  localeDetection: false,
+})
+
+export const config = {
+  matcher: [
+    // Skip all internal paths (_next, assets, api)
+    '/((?!api|_next|_next/static|_next/image|favicon.ico|.*\\..*|web-app-manifest.*).*)',
+  ],
+}
