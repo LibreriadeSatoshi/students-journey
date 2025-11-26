@@ -5,10 +5,16 @@ import { useState } from 'react'
 import { UserIcon, LogOutIcon, GithubIcon } from 'lucide-react'
 import Image from 'next/image'
 
-export default function UserProfile() {
+interface UserProfileProps {
+  variant?: 'light' | 'dark'
+}
+
+export default function UserProfile({ variant = 'light' }: UserProfileProps) {
   const { data: session, status } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [isSigningIn, setIsSigningIn] = useState(false)
+
+  const isDark = variant === 'dark'
 
   if (status === 'loading') {
     return (
@@ -36,22 +42,28 @@ export default function UserProfile() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 hover:bg-white/10 p-2 rounded-lg transition-colors"
+        className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+          isDark ? 'hover:bg-white/10' : 'hover:bg-gray-50'
+        }`}
       >
         {session.user?.image ? (
-          <Image 
-            src={session.user.image} 
-            alt={session.user.name || 'User'} 
+          <Image
+            src={session.user.image}
+            alt={session.user.name || 'User'}
             width={32}
             height={32}
-            className="w-8 h-8 rounded-full border-2 border-white/20"
+            className={`w-8 h-8 rounded-full border-2 ${
+              isDark ? 'border-white/20' : 'border-gray-200'
+            }`}
           />
         ) : (
-          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-            <UserIcon className="w-4 h-4 text-white" />
+          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+            isDark ? 'bg-white/20' : 'bg-gray-200'
+          }`}>
+            <UserIcon className={`w-4 h-4 ${isDark ? 'text-white' : 'text-gray-600'}`} />
           </div>
         )}
-        <span className="text-sm font-medium text-white hidden md:block">
+        <span className={`text-sm font-medium ${isDark ? 'text-white' : 'text-gray-900'}`}>
           {session.user?.name || 'User'}
         </span>
       </button>
