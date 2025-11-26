@@ -21,6 +21,7 @@ const categoryColors = {
   'lightning-network': 'bg-purple-500',
   'bitcoin-core': 'bg-blue-500',
   'protocol': 'bg-green-500',
+  'nostr': 'bg-violet-500',
 }
 
 const formatIcons = {
@@ -34,15 +35,15 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
   
   return (
     <div className={clsx(
-      'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200',
+      'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200 flex flex-col h-full',
       enrolled && 'border-blue-300 bg-blue-50 ring-2 ring-blue-100',
       !enrolled && 'hover:border-orange-300 hover:-translate-y-2 hover:shadow-2xl'
     )}>
-      {/* Header */}
+      {/* Header - Fixed height */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           <div className={clsx(
-            'w-3 h-3 rounded-full',
+            'w-3 h-3 rounded-full flex-shrink-0',
             categoryColors[course.category]
           )} />
           {course.level === 'ninja' && (
@@ -52,21 +53,23 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
             </div>
           )}
         </div>
-        <div className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">
+        <div className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium flex-shrink-0">
           <FormatIcon className="w-3 h-3" />
           {course.format}
         </div>
       </div>
 
-      {/* Title and Description */}
-      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight">
+      {/* Title - Fixed height with line clamp */}
+      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight line-clamp-2 min-h-[3.5rem]">
         {course.title}
       </h3>
-      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
+      
+      {/* Description - Fixed height with line clamp */}
+      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed min-h-[4.5rem]">
         {course.description}
       </p>
 
-      {/* Metadata */}
+      {/* Metadata - Fixed layout */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className={clsx(
@@ -86,32 +89,36 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
         </div>
       </div>
 
-      {/* Instructor */}
-      {course.instructor && (
-        <div className="mb-3 text-xs text-gray-600">
-          <span className="font-medium">Instructor:</span> {course.instructor}
-        </div>
-      )}
+      {/* Instructor - Fixed height even if empty */}
+      <div className="mb-3 text-xs text-gray-600 min-h-[1.25rem]">
+        {course.instructor && (
+          <>
+            <span className="font-medium">Instructor:</span> {course.instructor}
+          </>
+        )}
+      </div>
 
-      {/* Prerequisites */}
-      {course.prerequisites && course.prerequisites.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
-          <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
-          <div className="flex flex-wrap gap-1">
-            {course.prerequisites.map((prereq) => (
-              <span 
-                key={prereq}
-                className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
-              >
-                {prereq}
-              </span>
-            ))}
+      {/* Prerequisites - Flex grow to push button down */}
+      <div className="flex-grow">
+        {course.prerequisites && course.prerequisites.length > 0 && (
+          <div className="pt-3 border-t border-gray-100">
+            <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
+            <div className="flex flex-wrap gap-1">
+              {course.prerequisites.map((prereq) => (
+                <span 
+                  key={prereq}
+                  className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
+                >
+                  {prereq}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* Enrollment Button */}
-      <div className="mt-4">
+      {/* Enrollment Button - Always at bottom */}
+      <div className="mt-4 pt-4 border-t border-gray-100">
         <button className={clsx(
           'w-full py-2 px-4 rounded-lg font-medium text-sm transition-colors',
           enrolled 

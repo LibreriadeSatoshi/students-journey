@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { ChallengeMetadata } from '@/types/challenge'
 import clsx from 'clsx'
 import { CheckCircleIcon, LockIcon, ClockIcon, CrownIcon } from 'lucide-react'
@@ -26,9 +27,19 @@ const categoryColors = {
 }
 
 export default function ChallengeCard({ challenge, completed = false, locked = false }: ChallengeCardProps) {
+  const t = useTranslations()
+  
+  // Get translated title and description, fallback to original if not found
+  const title = t.has(`challengeContent.${challenge.id}.title`) 
+    ? t(`challengeContent.${challenge.id}.title`) 
+    : challenge.title
+  const description = t.has(`challengeContent.${challenge.id}.description`)
+    ? t(`challengeContent.${challenge.id}.description`)
+    : challenge.description
+
   const CardContent = () => (
     <div className={clsx(
-      'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200',
+      'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200 flex flex-col h-full',
       completed && 'border-green-300 bg-green-50 ring-2 ring-green-100',
       locked && 'opacity-60 cursor-not-allowed',
       !locked && !completed && 'hover:border-orange-300 hover:-translate-y-2 hover:shadow-2xl'
@@ -37,7 +48,7 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           <div className={clsx(
-            'w-3 h-3 rounded-full',
+            'w-3 h-3 rounded-full flex-shrink-0',
             categoryColors[challenge.category]
           )} />
           <div className="flex items-center gap-2">
@@ -53,28 +64,28 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
             )}
           </div>
         </div>
-        <div className="flex items-center gap-1 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
+        <div className="flex items-center gap-1 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium flex-shrink-0">
           <CrownIcon className="w-3 h-3" />
           {challenge.points} pts
         </div>
       </div>
 
       {/* Title and Description */}
-      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight">
-        {challenge.title}
+      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight line-clamp-2 min-h-[3.5rem]">
+        {title}
       </h3>
-      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
-        {challenge.description}
+      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed min-h-[4.5rem]">
+        {description}
       </p>
 
       {/* Metadata */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className={clsx(
             'px-2 py-1 rounded-full text-xs font-medium border',
             difficultyColors[challenge.difficulty]
           )}>
-            {challenge.difficulty}
+            {t(`difficulty.${challenge.difficulty}`)}
           </span>
           <div className="flex items-center gap-1 text-xs text-gray-500">
             <ClockIcon className="w-3 h-3" />
@@ -83,26 +94,28 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
         </div>
         
         <div className="text-xs text-gray-500 font-medium capitalize">
-          {challenge.category.replace('-', ' ')}
+          {t(`categories.${challenge.category}`)}
         </div>
       </div>
 
-      {/* Prerequisites */}
-      {challenge.prerequisites && challenge.prerequisites.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
-          <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
-          <div className="flex flex-wrap gap-1">
-            {challenge.prerequisites.map((prereq) => (
-              <span 
-                key={prereq}
-                className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
-              >
-                {prereq}
-              </span>
-            ))}
+      {/* Prerequisites - Flex grow to push content down */}
+      <div className="flex-grow">
+        {challenge.prerequisites && challenge.prerequisites.length > 0 && (
+          <div className="pt-3 border-t border-gray-100">
+            <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
+            <div className="flex flex-wrap gap-1">
+              {challenge.prerequisites.map((prereq) => (
+                <span 
+                  key={prereq}
+                  className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
+                >
+                  {prereq}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 

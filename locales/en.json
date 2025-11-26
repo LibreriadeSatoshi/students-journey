@@ -1,0 +1,173 @@
+{
+  "common": {
+    "appName": "B4OS Students Journey",
+    "appSubtitle": "Challenges & Courses",
+    "developerJourney": "Developer Journey",
+    "home": "Home",
+    "challenges": "Challenges",
+    "courses": "Courses",
+    "points": "pts",
+    "min": "min",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "user": "User",
+    "poweredBy": "Powered by Bitcoin ⚡"
+  },
+  "home": {
+    "title": "Bitcoin 4 Open Source",
+    "subtitle": "Challenge platform for the B4OS program. Demonstrate your skills through practical Bitcoin and Lightning Network programming challenges. We're looking for developers passionate about Bitcoin and Lightning Network who are willing to contribute to the Bitcoin ecosystem.",
+    "acceptChallenge": "Accept the Challenge",
+    "exploreChallenge": "Explore Challenges",
+    "stats": {
+      "challenges": "Challenges",
+      "courses": "Courses",
+      "free": "Free",
+      "freeDescription": "Free Bitcoin technical training program for developers",
+      "year": "2025",
+      "yearDescription": "Applications Open until Oct 15, 2025"
+    },
+    "featuredChallenges": "Featured Challenges",
+    "featuredCourses": "Featured Courses",
+    "beginnerLevel": "Beginner Level",
+    "intermediateLevel": "Intermediate Level",
+    "startFromBeginning": "Start From the Beginning",
+    "exploreAllChallenges": "Or explore all challenges",
+    "footer": {
+      "title": "B4OS Challenges & Courses",
+      "subtitle": "Built by developers, for the Bitcoin ecosystem. Good luck!"
+    }
+  },
+  "start": {
+    "progress": "Step {current} of {total}",
+    "steps": {
+      "welcome": {
+        "title": "Welcome to the Bitcoin Future",
+        "content": "The year is 2025. Bitcoin has evolved beyond what Satoshi could have imagined. The ecosystem needs developers who master both the base layer and Lightning Network.",
+        "action": "Continue"
+      },
+      "program": {
+        "title": "The B4OS Program",
+        "content": "B4OS 2025 is the most selective program for Bitcoin developers. Only the best pass the technical tests. Your adventure begins in our state-of-the-art virtual laboratory.",
+        "action": "Explore Laboratory"
+      },
+      "mentor": {
+        "title": "Your Mentor Awaits",
+        "content": "Dr. Hash, our cryptography specialist, already has the first challenges prepared. Lightning Lily awaits in the Layer 2 area. Time is limited... are you ready?",
+        "action": "Begin Adventure"
+      }
+    },
+    "stats": {
+      "challenges": "Technical Challenges",
+      "concepts": "Bitcoin Concepts",
+      "opportunities": "Opportunities"
+    },
+    "backToHome": "Back to Home",
+    "skipIntro": "Skip introduction",
+    "footer": "B4OS Challenges & Courses 2025"
+  },
+  "challenges": {
+    "pageTitle": "Learning Path",
+    "pageDescription": "Master Bitcoin and Lightning Network development through practical programming challenges, self-paced courses, and cohort-based learning. Build real-world skills needed for the B4OS program.",
+    "filters": {
+      "title": "Filter Challenges",
+      "filterCourses": "Filter Courses",
+      "category": "Category",
+      "difficulty": "Difficulty",
+      "level": "Level",
+      "format": "Format",
+      "allCategories": "All Categories",
+      "allDifficulties": "All Difficulties",
+      "allLevels": "All Levels",
+      "allFormats": "All Formats",
+      "showing": "Showing {count} challenge",
+      "showingPlural": "Showing {count} challenges",
+      "showingCourse": "Showing {count} course",
+      "showingCoursePlural": "Showing {count} courses",
+      "clearFilters": "Clear filters"
+    },
+    "tabs": {
+      "challenges": "Challenges ({count})",
+      "courses": "Courses ({count})"
+    },
+    "empty": {
+      "noChallenges": "No challenges found",
+      "noCourses": "No courses found",
+      "adjustFilters": "Try adjusting your filters to see more challenges.",
+      "adjustFiltersCourses": "Try adjusting your filters to see more courses."
+    },
+    "backToChallenges": "Back to Challenges",
+    "prerequisites": "Prerequisites"
+  },
+  "challenge": {
+    "helpfulResources": "Helpful Resources",
+    "interactiveChallenge": "Interactive Code Challenge",
+    "interactiveChallengeDescription": "Complete the challenge by writing code in the editor below and testing your solution."
+  },
+  "story": {
+    "chapter": "Chapter",
+    "context": "Context",
+    "mission": "Your Mission",
+    "missionCompleted": "Mission Completed!",
+    "clickToSeeStory": "Click to view story",
+    "characters": "Characters",
+    "narratedBy": "Narrated by",
+    "viewContext": "View Context",
+    "viewMission": "View Mission",
+    "continueNextChapter": "Continue to Next Chapter",
+    "defaultParticipant": "Participant"
+  },
+  "chapterIntroduction": {
+    "continue": "Continue →",
+    "missionContext": "Mission Context",
+    "understandChallenge": "Understand the challenge ahead",
+    "meetTeam": "Meet Your Team",
+    "yourObjective": "Your Objective",
+    "understandMission": "I Understand the Mission →",
+    "readyToStart": "Ready to Start!",
+    "reviewedInfo": "You have reviewed all the necessary information for this chapter.",
+    "proceedChallenges": "You can now proceed to solve the challenges and advance in your adventure through the Bitcoin ecosystem.",
+    "startChallenges": "🚀 Start Challenges",
+    "reviewAgain": "← Review information again"
+  },
+  "auth": {
+    "signInTitle": "B4OS Challenges & Courses",
+    "signInDescription": "Sign in to start your Bitcoin development journey",
+    "continueWith": "Continue with {provider}",
+    "redirectingTo": "Redirecting to {provider}...",
+    "agreement": "By signing in, you agree to participate in the B4OS technical assessment program."
+  },
+  "categories": {
+    "bitcoin-basics": "Bitcoin Basics",
+    "transactions": "Transactions",
+    "lightning-network": "Lightning Network",
+    "scripting": "Scripting",
+    "cryptography": "Cryptography",
+    "bitcoin-scripting": "Bitcoin Scripting",
+    "bitcoin-core": "Bitcoin Core",
+    "protocol": "Protocol",
+    "nostr": "NOSTR"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "challengeContent": {
+    "puzzle-party-intro": {
+      "title": "Programming Puzzle Party - Introduction",
+      "description": "Welcome to Programming Puzzle Party: Your Bitcoin and Lightning Network adventure begins here"
+    },
+    "satoshi-to-btc": {
+      "title": "Satoshi to BTC Converter",
+      "description": "Learn Bitcoin unit conversions by implementing a satoshi to BTC converter"
+    },
+    "bitcoin-address-validator": {
+      "title": "Bitcoin Address Validator",
+      "description": "Learn to validate Bitcoin addresses using Base58Check encoding"
+    },
+    "lightning-invoice": {
+      "title": "Lightning Invoice Parser",
+      "description": "Parse and decode Lightning Network payment invoices (BOLT11)"
+    }
+  }
+}
