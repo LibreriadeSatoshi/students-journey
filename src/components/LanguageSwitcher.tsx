@@ -1,7 +1,6 @@
 'use client'
 
 import { useLocale } from 'next-intl'
-import { useRouter } from 'next/navigation'
 import { locales, type Locale } from '@/i18n/config'
 import { GlobeIcon } from 'lucide-react'
 

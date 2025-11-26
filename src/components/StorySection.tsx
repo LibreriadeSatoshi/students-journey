@@ -96,8 +96,7 @@ export default function StorySection({ story, phase, challengeId, onComplete }: 
 
   const getCharacterDisplay = (character: StoryCharacter, index?: number) => {
     let displayName = character.name
-    let displayRole = character.role
-    let displayDescription = character.description
+    let displayDescription: string | undefined = character.description
 
     // Use translations if available
     if (hasTranslations && index !== undefined) {
@@ -108,13 +107,11 @@ export default function StorySection({ story, phase, challengeId, onComplete }: 
       }> | undefined
       if (translatedChars && translatedChars[index]) {
         displayName = translatedChars[index].name
-        displayRole = translatedChars[index].role
         displayDescription = translatedChars[index].description
       }
     }
 
     displayName = replaceGitHubUsername(displayName)
-    displayRole = replaceGitHubUsername(displayRole)
     displayDescription = displayDescription ? replaceGitHubUsername(displayDescription) : undefined
     
     return (
