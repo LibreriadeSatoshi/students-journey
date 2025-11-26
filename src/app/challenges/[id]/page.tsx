@@ -39,6 +39,20 @@ export default function ChallengePage({ params }: ChallengePageProps) {
 function ChallengePageContent({ challenge }: { challenge: Challenge }) {
   const t = useTranslations()
 
+  // Get translated title and description, fallback to original if not found
+  const translatedTitle = t.has(`challengeContent.${challenge.metadata.id}.title`)
+    ? t(`challengeContent.${challenge.metadata.id}.title`)
+    : challenge.metadata.title
+  const translatedDescription = t.has(`challengeContent.${challenge.metadata.id}.description`)
+    ? t(`challengeContent.${challenge.metadata.id}.description`)
+    : challenge.metadata.description
+  const translatedContent = t.has(`challengeContent.${challenge.metadata.id}.content`)
+    ? t(`challengeContent.${challenge.metadata.id}.content`)
+    : challenge.content
+  const translatedInitialCode = t.has(`challengeContent.${challenge.metadata.id}.initialCode`)
+    ? t(`challengeContent.${challenge.metadata.id}.initialCode`)
+    : challenge.initialCode
+
   const difficultyColors: Record<string, string> = {
     beginner: 'bg-green-100 text-green-800 border-green-200',
     intermediate: 'bg-yellow-100 text-yellow-800 border-yellow-200',
@@ -91,7 +105,7 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
                 />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">{t('common.appName')}</h1>
+                <h1 className="text-xl font-bold text-gray-900">B4OS Challenges & Courses</h1>
               </div>
             </Link>
             <div className="flex items-center gap-6">
@@ -105,8 +119,10 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
                   {t('challenges.backToChallenges')}
                 </Link>
               </nav>
-              <LanguageSwitcher variant="light" />
-              <UserProfile />
+              <div className="flex items-center gap-4">
+                <LanguageSwitcher />
+                <UserProfile />
+              </div>
             </div>
           </div>
         </div>
@@ -115,9 +131,10 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
       <div className="container mx-auto px-6 py-8 max-w-7xl">
         {/* Story Introduction */}
         {challenge.story && (
-          <StorySection 
-            story={challenge.story} 
-            phase="introduction" 
+          <StorySection
+            story={challenge.story}
+            phase="introduction"
+            challengeId={challenge.metadata.id}
           />
         )}
 
@@ -126,13 +143,13 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
           <GitHubIntegration
             templateRepository={challenge.metadata.github.templateRepository}
             assignmentSlug={challenge.metadata.github.assignmentSlug}
-            fallbackContent={challenge.content}
+            fallbackContent={translatedContent}
             challenge={challenge}
           />
         )}
 
         {/* Code Editor - only for inline type */}
-        {challengeType === 'inline' && challenge.validator && challenge.initialCode && (
+        {challengeType === 'inline' && challenge.validator && translatedInitialCode && (
           <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
               <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -144,7 +161,7 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
               {t('challenge.interactiveChallengeDescription')}
             </p>
             <CodeEditor
-              initialCode={challenge.initialCode}
+              initialCode={translatedInitialCode}
               language={challenge.validator.language}
               onCodeChange={handleCodeChange}
               onValidate={challenge.validator.validate}
@@ -161,28 +178,28 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h1 className="text-lg font-bold text-gray-900 mb-1">
-                    {challenge.metadata.title}
+                    {translatedTitle}
                   </h1>
                   <p className="text-sm text-gray-600">
-                    {challenge.metadata.description}
+                    {translatedDescription}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-1.5 mb-3">
                 <span className={`px-2 py-1 rounded text-xs font-medium border ${difficultyColors[challenge.metadata.difficulty]}`}>
-                  {challenge.metadata.difficulty}
+                  {t(`difficulty.${challenge.metadata.difficulty}`)}
                 </span>
                 <span className={`px-2 py-1 rounded text-xs font-medium ${categoryColors[challenge.metadata.category]}`}>
-                  {challenge.metadata.category.replace('-', ' ')}
+                  {t(`categories.${challenge.metadata.category}`)}
                 </span>
                 <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs flex items-center gap-1">
                   <ClockIcon className="w-3 h-3" />
-                  {challenge.metadata.estimatedTime} {t('common.min')}
+                  {challenge.metadata.estimatedTime} min
                 </span>
                 <span className="px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs font-medium flex items-center gap-1">
                   <CrownIcon className="w-3 h-3" />
-                  {challenge.metadata.points} {t('common.points')}
+                  {challenge.metadata.points} pts
                 </span>
               </div>
 
@@ -211,24 +228,31 @@ function ChallengePageContent({ challenge }: { challenge: Challenge }) {
                   {t('challenge.helpfulResources')}
                 </h3>
                 <div className="space-y-2">
-                  {challenge.resources.map((resource: { title: string; url: string; type: string }, index: number) => (
-                    <a
-                      key={index}
-                      href={resource.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm"
-                    >
-                      <span className="text-gray-400">
-                        {resource.type === 'documentation' && '📖'}
-                        {resource.type === 'article' && '📄'}
-                        {resource.type === 'video' && '🎥'}
-                        {resource.type === 'tool' && '🔧'}
-                      </span>
-                      {resource.title}
-                      <span className="text-gray-400">↗</span>
-                    </a>
-                  ))}
+                  {challenge.resources.map((resource: { title: string; url: string; type: string }, index: number) => {
+                    // Get translated resource title, fallback to original if not found
+                    const resourceTitle = t.has(`challengeContent.${challenge.metadata.id}.resources.${index}.title`)
+                      ? t(`challengeContent.${challenge.metadata.id}.resources.${index}.title`)
+                      : resource.title
+
+                    return (
+                      <a
+                        key={index}
+                        href={resource.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm"
+                      >
+                        <span className="text-gray-400">
+                          {resource.type === 'documentation' && '📖'}
+                          {resource.type === 'article' && '📄'}
+                          {resource.type === 'video' && '🎥'}
+                          {resource.type === 'tool' && '🔧'}
+                        </span>
+                        {resourceTitle}
+                        <span className="text-gray-400">↗</span>
+                      </a>
+                    )
+                  })}
                 </div>
               </div>
             )}

@@ -1,16 +1,20 @@
 'use client'
 
 import { useSession, signIn, signOut } from 'next-auth/react'
-import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { UserIcon, LogOutIcon, GithubIcon } from 'lucide-react'
 import Image from 'next/image'
 
-export default function UserProfile() {
-  const t = useTranslations();
+interface UserProfileProps {
+  variant?: 'light' | 'dark'
+}
+
+export default function UserProfile({ variant = 'light' }: UserProfileProps) {
   const { data: session, status } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [isSigningIn, setIsSigningIn] = useState(false)
+
+  const isDark = variant === 'dark'
 
   if (status === 'loading') {
     return (
@@ -29,7 +33,7 @@ export default function UserProfile() {
         className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg transition-colors"
       >
         <GithubIcon className="w-4 h-4" />
-        {isSigningIn ? t('auth.redirectingTo', { provider: 'GitHub' }) : t('common.signIn')}
+        {isSigningIn ? 'Redirecting to GitHub...' : 'Sign In'}
       </button>
     )
   }
@@ -38,23 +42,29 @@ export default function UserProfile() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 hover:bg-gray-100 p-2 rounded-lg transition-colors"
+        className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+          isDark ? 'hover:bg-white/10' : 'hover:bg-gray-50'
+        }`}
       >
         {session.user?.image ? (
-          <Image 
-            src={session.user.image} 
-            alt={session.user.name || 'User'} 
+          <Image
+            src={session.user.image}
+            alt={session.user.name || 'User'}
             width={32}
             height={32}
-            className="w-8 h-8 rounded-full border-2 border-gray-200"
+            className={`w-8 h-8 rounded-full border-2 ${
+              isDark ? 'border-white/20' : 'border-gray-200'
+            }`}
           />
         ) : (
-          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-            <UserIcon className="w-4 h-4 text-gray-600" />
+          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+            isDark ? 'bg-white/20' : 'bg-gray-200'
+          }`}>
+            <UserIcon className={`w-4 h-4 ${isDark ? 'text-white' : 'text-gray-600'}`} />
           </div>
         )}
-        <span className="text-sm font-medium text-gray-700 hidden md:block">
-          {session.user?.name || t('common.user')}
+        <span className={`text-sm font-medium ${isDark ? 'text-white' : 'text-gray-900'}`}>
+          {session.user?.name || 'User'}
         </span>
       </button>
 
@@ -69,7 +79,7 @@ export default function UserProfile() {
             className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
           >
             <LogOutIcon className="w-4 h-4" />
-            {t('common.signOut')}
+            Sign Out
           </button>
         </div>
       )}

@@ -11,111 +11,88 @@ export const bitcoinAddressValidator: Challenge = {
     points: 150,
     chapterNumber: 2,
     order: 2,
-    type: 'inline' // This makes it an inline CodeEditor challenge
+    type: 'inline'
   },
   story: {
-    chapterTitle: 'El Guardián de las Direcciones',
-    introduction: `En el mundo de Bitcoin, las direcciones son como llaves que protegen los fondos. 🔐
+    chapterTitle: 'The Address Guardian',
+    introduction: `In the Bitcoin world, addresses are like keys that protect funds. 🔐
 
-Dr. Hash te ha encomendado una misión crucial: crear un validador de direcciones Bitcoin para proteger a los usuarios de enviar fondos a direcciones inválidas.`,
-    context: `Las direcciones Bitcoin utilizan un sistema de codificación especial llamado Base58Check que:
+Dr. Hash has entrusted you with a crucial mission: create a Bitcoin address validator to protect users from sending funds to invalid addresses.`,
+    context: `Bitcoin addresses use a special encoding system called Base58Check that:
 
-• **Elimina caracteres confusos** (0, O, I, l) para evitar errores
-• **Incluye un checksum** para detectar errores de escritura
-• **Utiliza un prefijo** que identifica el tipo de dirección
+• **Removes confusing characters** (0, O, I, l) to prevent errors
+• **Includes a checksum** to detect typos
+• **Uses a prefix** that identifies the address type
 
-Tu validador debe verificar que una dirección tenga el formato correcto y que su checksum sea válido.`,
-    objective: `Implementa una función que valide direcciones Bitcoin Legacy (que empiezan con '1').
+Your validator must verify that an address has the correct format and that its checksum is valid.`,
+    objective: `Implement a function that validates Bitcoin Legacy addresses (starting with '1').
 
-**Requisitos:**
-1. La dirección debe empezar con '1'
-2. Debe tener entre 26 y 35 caracteres
-3. Solo debe contener caracteres Base58 válidos
-4. El checksum debe ser correcto
+**Requirements:**
+1. Address must start with '1'
+2. Must be between 26 and 35 characters long
+3. Must only contain valid Base58 characters
+4. Checksum must be correct
 
-**Tip:** Una dirección válida de ejemplo es: '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'`,
-    conclusion: `¡Excelente trabajo! Has creado un validador robusto de direcciones Bitcoin.
+**Tip:** A valid example address is: '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'`,
+    conclusion: `Excellent work! You've created a robust Bitcoin address validator.
 
-Este tipo de validación es fundamental en cualquier aplicación Bitcoin para prevenir pérdidas de fondos por direcciones mal escritas.
+This type of validation is fundamental in any Bitcoin application to prevent loss of funds due to mistyped addresses.
 
-Dr. Hash está impresionado con tu precisión. ¡Sigues avanzando en tu journey Bitcoin! 🚀`,
-    narrator: 'Dr. Hash - Guardián de la Seguridad Bitcoin',
+Dr. Hash is impressed with your precision. You continue advancing in your Bitcoin journey! 🚀`,
+    narrator: 'Dr. Hash - Bitcoin Security Guardian',
     characters: [
       {
         name: 'Dr. Hash',
-        role: 'Experto en Seguridad Bitcoin',
-        description: 'Un especialista que enseña las mejores prácticas para manejar direcciones y transacciones Bitcoin de forma segura.'
+        role: 'Bitcoin Security Expert',
+        description: 'A specialist who teaches best practices for handling Bitcoin addresses and transactions securely.'
       }
     ]
   },
-  content: `
-# 🔐 Bitcoin Address Validator
+  content: `# Bitcoin Address Validator
 
-Las direcciones Bitcoin son fundamentales para la seguridad de la red. Tu misión es crear un validador que proteja a los usuarios de errores costosos.
+## The Challenge
 
-## 🎯 Tu Desafío
+Create a validator for Bitcoin Legacy addresses using Base58Check encoding.
 
-Implementa la función \`validateBitcoinAddress\` que determine si una dirección Bitcoin Legacy es válida.
+## Background
 
-### Criterios de Validación:
+Bitcoin addresses use Base58Check encoding which:
+- Eliminates visually similar characters (0, O, I, l)
+- Includes a checksum for error detection
+- Uses a version prefix (1 for mainnet P2PKH)
 
-1. **Prefijo correcto**: Debe empezar con '1'
-2. **Longitud adecuada**: Entre 26 y 35 caracteres
-3. **Caracteres válidos**: Solo Base58 (sin 0, O, I, l)
-4. **Checksum válido**: Los últimos 4 bytes deben ser correctos
+## Requirements
 
-### Función Base58 proporcionada:
-
-La función \`isValidBase58\` ya está implementada para verificar si una cadena contiene solo caracteres Base58 válidos.
-
-## 💡 Consejos
-
-- Las direcciones Bitcoin Legacy siempre empiezan con '1'
-- El alfabeto Base58 es: 123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz
-- Una dirección de ejemplo válida: \`1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2\`
-
-¡Buena suerte, desarrollador Bitcoin! 🚀
-  `,
-  initialCode: `// Bitcoin Base58 alphabet (without 0, O, I, l to avoid confusion)
-const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
-
-// Helper function to check if string contains only Base58 characters
-function isValidBase58(str) {
-  for (let i = 0; i < str.length; i++) {
-    if (!BASE58_ALPHABET.includes(str[i])) {
-      return false
-    }
-  }
-  return true
-}
-
+\`\`\`javascript
 function validateBitcoinAddress(address) {
-  // TODO: Implement Bitcoin address validation
-
-  // 1. Check if address starts with '1'
-  if (!address.startsWith('1')) {
-    return false
-  }
-
-  // 2. Check length (26-35 characters)
-  if (address.length < 26 || address.length > 35) {
-    return false
-  }
-
-  // 3. Check if all characters are valid Base58
-  if (!isValidBase58(address)) {
-    return false
-  }
-
-  // 4. For this exercise, we'll consider it valid if it passes the above tests
-  // In a real implementation, you'd also verify the checksum
-  return true
+  // Your code here
 }
+\`\`\`
 
-// Test your function
-console.log(validateBitcoinAddress("1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2")) // should return true
-console.log(validateBitcoinAddress("invalid-address")) // should return false
-`,
+### Validation Rules
+
+1. Must start with '1'
+2. Length between 26-35 characters
+3. Only Base58 characters allowed
+4. Valid checksum
+
+### Test Cases
+
+- \`validateBitcoinAddress('1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2')\` → true
+- \`validateBitcoinAddress('3J98t1WpEZ73CNmYviecrnyiWrnqRhWNLy')\` → false (starts with 3)
+- \`validateBitcoinAddress('1InvalidAddress')\` → false
+
+## Tips
+
+- Use Base58 alphabet: 123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz
+- Checksum is first 4 bytes of double SHA-256 hash`,
+  initialCode: `function validateBitcoinAddress(address) {
+  // Validate Bitcoin Legacy address (P2PKH)
+  // Must start with '1' and have valid Base58Check encoding
+
+  // Your code here
+
+}`,
   validator: {
     language: 'javascript',
     testCases: [
@@ -140,7 +117,7 @@ console.log(validateBitcoinAddress("invalid-address")) // should return false
         expectedOutput: false
       }
     ],
-    validate: async (userCode: string, userOutput: unknown) => {
+    validate: async (userCode: string, _userOutput: unknown) => {
       try {
         // Execute user code in a safe context
         const func = new Function(userCode + '; return validateBitcoinAddress')
@@ -211,7 +188,7 @@ console.log(validateBitcoinAddress("invalid-address")) // should return false
       type: 'documentation'
     },
     {
-      title: 'Bitcoin Address Types Explained',
+      title: 'Bitcoin Address Glossary',
       url: 'https://bitcoin.org/en/glossary/address',
       type: 'documentation'
     }

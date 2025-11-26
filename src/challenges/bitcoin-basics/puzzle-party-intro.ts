@@ -1,116 +1,116 @@
-import { Challenge } from '@/types/challenge'
+import { Challenge } from "@/types/challenge";
 
 export const programmingPuzzlePartyIntro: Challenge = {
   metadata: {
-    id: 'puzzle-party-intro',
-    title: 'Programming Puzzle Party - Introducción',
-    description: 'Bienvenida al Programming Puzzle Party: Tu aventura con Bitcoin y Lightning Network comienza aquí',
-    difficulty: 'beginner',
-    category: 'bitcoin-basics',
+    id: "puzzle-party-intro",
+    title: "Programming Puzzle Party - Introduction",
+    description: "Welcome to Programming Puzzle Party: Your Bitcoin and Lightning Network adventure begins here",
+    difficulty: "beginner",
+    category: "bitcoin-basics",
     estimatedTime: 15,
     points: 100,
     chapterNumber: 1,
     order: 1,
-    type: 'github', // GitHub Classroom project only
+    type: "github",
     github: {
-      templateRepository: 'kleysc/programming-puzzle-party',
-      assignmentSlug: 'wkJqDNHy'
-    }
+      templateRepository: "kleysc/programming-puzzle-party",
+      assignmentSlug: "wkJqDNHy",
+    },
   },
   story: {
-    chapterTitle: 'Bienvenida al Programming Puzzle Party',
-    introduction: `¡Bienvenido al Programming Puzzle Party! 🎉
+    chapterTitle: "Welcome to Programming Puzzle Party",
+    introduction: `Welcome to the Programming Puzzle Party! 🎉
 
-Estás a punto de embarcarte en una aventura emocionante llena de desafíos de programación con temática de Bitcoin y Lightning Network. Este no es un programa ordinario - es una fiesta donde cada rompecabezas resuelto te acerca más a dominar el ecosistema Bitcoin.`,
-    context: `El Programming Puzzle Party está diseñado para llevarte desde los fundamentos hasta conceptos avanzados a través de desafíos interactivos y divertidos.
+You're about to embark on an exciting adventure full of Bitcoin and Lightning Network programming challenges. This is not an ordinary program - it's a party where each puzzle solved brings you closer to mastering the Bitcoin ecosystem.`,
+    context: `The Programming Puzzle Party is designed to take you from fundamentals to advanced concepts through interactive and fun challenges.
 
-En esta fiesta encontrarás tres grandes rompecabezas esperándote:
+At this party you'll find three great puzzles waiting for you:
 
-• **Sudoku de Satoshi** - Donde números y hashes se entrelazan misteriosamente
+• **Satoshi's Sudoku** - Where numbers and hashes mysteriously intertwine
 
-• **Mochila del Minero** - La optimización blockchain te espera  
+• **Miner's Backpack** - Blockchain optimization awaits you
 
-• **Enrutamiento Lightning** - Navega por redes de canales de pago
+• **Lightning Routing** - Navigate through payment channel networks
 
-Tu mentor, Dr. Hash, ha organizado esta fiesta especialmente para desarrolladores como tú que buscan conquistar Bitcoin.`,
-    objective: `Tu misión en esta introducción es familiarizarte con el repositorio Programming Puzzle Party y elegir tu primer desafío.
+Your mentor, Dr. Hash, has organized this party especially for developers like you who seek to conquer Bitcoin.`,
+    objective: `Your mission in this introduction is to familiarize yourself with the Programming Puzzle Party repository and choose your first challenge.
 
-Pasos a seguir:
-1. Acepta la asignación de GitHub Classroom
-2. Explora el repositorio y lee las instrucciones
-3. Elige uno de los tres desafíos disponibles
-4. ¡Comienza tu aventura en el Programming Puzzle Party!`,
-    conclusion: `¡Perfecto! Has dado el primer paso en el Programming Puzzle Party. 
+Steps to follow:
+1. Accept the GitHub Classroom assignment
+2. Explore the repository and read the instructions
+3. Choose one of the three available challenges
+4. Start your Programming Puzzle Party adventure!`,
+    conclusion: `Perfect! You've taken the first step in the Programming Puzzle Party.
 
-Ahora tienes acceso a todos los desafíos y estás listo para comenzar tu journey. Cada puzzle que resuelvas te dará puntos y te acercará a convertirte en un experto desarrollador Bitcoin.
+You now have access to all challenges and are ready to begin your journey. Each puzzle you solve will give you points and bring you closer to becoming a Bitcoin development expert.
 
-¡La fiesta apenas comienza! 🚀`,
-    narrator: 'Dr. Hash - Organizador del Programming Puzzle Party',
+The party has just begun! 🚀`,
+    narrator: "Dr. Hash - Programming Puzzle Party Organizer",
     characters: [
       {
-        name: 'Dr. Hash',
-        role: 'Organizador del Programming Puzzle Party',
-        description: 'Un experto en Bitcoin que ha creado estos desafíos para ayudar a desarrolladores como tú a dominar el ecosistema.'
+        name: "Dr. Hash",
+        role: "Programming Puzzle Party Organizer",
+        description: "A Bitcoin expert who has created these challenges to help developers like you master the ecosystem.",
       },
       {
-        name: '{{GITHUB_USERNAME}}',
-        role: 'Participante del Programming Puzzle Party',
-        description: 'Ese eres tú - un desarrollador valiente listo para conquistar los rompecabezas más desafiantes del mundo Bitcoin.'
-      }
-    ]
+        name: "{{GITHUB_USERNAME}}",
+        role: "Programming Puzzle Party Participant",
+        description: "That's you - a brave developer ready to conquer the most challenging puzzles in the Bitcoin world.",
+      },
+    ],
   },
-  content: `
-# 🎉 Programming Puzzle Party - Introducción
+  content: `# 🎉 Programming Puzzle Party - Introduction
 
-¡Bienvenido a la fiesta de programación más emocionante del ecosistema Bitcoin! Estás a punto de sumergirte en una aventura llena de rompecabezas desafiantes que te convertirán en un experto desarrollador.
+Welcome to the most exciting programming party in the Bitcoin ecosystem! You're about to dive into an adventure full of challenging puzzles that will turn you into an expert developer.
 
-## 🎯 Tu Misión de Bienvenida
+## 🎯 Your Welcome Mission
 
-Para comenzar oficialmente el Programming Puzzle Party, tu primera tarea es explorar el repositorio y elegir tu primer desafío.
+To officially start the Programming Puzzle Party, your first task is to explore the repository and choose your first challenge.
 
-### Pasos a seguir:
+### Steps to follow:
 
-1. **📋 Acepta la asignación de GitHub Classroom** (botón verde abajo)
-2. **🔍 Explora el repositorio** y lee cuidadosamente el README
-3. **🧩 Elige tu primer rompecabezas:**
-   - **Sudoku de Satoshi** - Para amantes de la lógica y los hashes
-   - **Mochila del Minero** - Para optimizadores blockchain
-   - **Enrutamiento Lightning** - Para navegantes de redes
+1. **📋 Accept the GitHub Classroom assignment** (green button below)
+2. **🔍 Explore the repository** and carefully read the README
+3. **🧩 Choose your first puzzle:**
+   - **Satoshi's Sudoku** - For logic and hash lovers
+   - **Miner's Backpack** - For blockchain optimizers
+   - **Lightning Routing** - For network navigators
 
-4. **🚀 ¡Comienza tu aventura!**
+4. **🚀 Start your adventure!**
 
-## 🏆 ¿Qué encontrarás en el repositorio?
+## 🏆 What you'll find in the repository?
 
-- **Instrucciones detalladas** para cada desafío
-- **Criterios de evaluación** claros
-- **Proceso de desarrollo** paso a paso
-- **Soporte** via Discord
+- **Detailed instructions** for each challenge
+- **Clear evaluation criteria**
+- **Step-by-step development process**
+- **Support** via Discord
 
-## 🎊 ¡La fiesta te espera!
+## 🎊 The party awaits you!
 
-Una vez que aceptes la asignación, tendrás acceso completo a todos los rompecabezas. Cada uno está diseñado para enseñarte aspectos fundamentales de Bitcoin y Lightning Network de manera divertida e interactiva.
+Once you accept the assignment, you'll have full access to all puzzles. Each one is designed to teach you fundamental aspects of Bitcoin and Lightning Network in a fun and interactive way.
 
-**Dr. Hash está esperándote en el repositorio. ¡No lo hagas esperar!** 🎩`,
+**Dr. Hash is waiting for you in the repository. Don't keep him waiting!** 🎩`,
   resources: [
     {
-      title: 'Bitcoin SHA-256 Documentation',
-      url: 'https://en.bitcoin.it/wiki/SHA-256',
-      type: 'documentation'
+      title: "Bitcoin SHA-256 Documentation",
+      url: "https://en.bitcoin.it/wiki/SHA-256",
+      type: "documentation",
     },
     {
-      title: 'Node.js Crypto Module',
-      url: 'https://nodejs.org/api/crypto.html',
-      type: 'documentation'
-    }
+      title: "Node.js Crypto Module",
+      url: "https://nodejs.org/api/crypto.html",
+      type: "documentation",
+    },
   ],
   validator: {
-    language: 'javascript',
+    language: "javascript",
     testCases: [],
     validate: async () => ({
       success: true,
-      message: 'This is a GitHub Classroom challenge. Validation is handled by the external repository.',
+      message:
+        "This is a GitHub Classroom challenge. Validation is handled by the external repository.",
       passedTests: 0,
-      totalTests: 0
-    })
-  }
-}
+      totalTests: 0,
+    }),
+  },
+};

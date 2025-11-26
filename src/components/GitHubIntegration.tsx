@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ExternalLinkIcon, GitBranchIcon, BookOpenIcon, LoaderIcon, CheckCircleIcon, XCircleIcon, ClockIcon, PlayCircleIcon, ChevronDownIcon, ChevronUpIcon, AlertTriangleIcon } from 'lucide-react'
-import { Challenge } from '@/types/challenge'
 
 interface TestFailure {
   jobName: string
@@ -32,6 +32,13 @@ interface AutogradingResult {
   totalRuns: number
 }
 
+interface RepositoryInfo {
+  name: string
+  full_name: string
+  description: string | null
+  [key: string]: unknown
+}
+
 interface GitHubData {
   success: boolean
   user?: {
@@ -41,7 +48,7 @@ interface GitHubData {
   }
   templateRepository?: {
     url: string
-    info: Record<string, unknown> | null
+    info: RepositoryInfo | null
     hasAccess: boolean
   }
   content?: {
@@ -66,27 +73,22 @@ interface GitHubIntegrationProps {
   templateRepository: string
   assignmentSlug: string
   fallbackContent?: string
-  challenge?: Challenge // Add challenge prop to access story and content
+  challenge?: unknown
 }
 
-export default function GitHubIntegration({ 
-  templateRepository, 
-  assignmentSlug, 
-  fallbackContent,
-  challenge
+export default function GitHubIntegration({
+  templateRepository,
+  assignmentSlug,
+  fallbackContent
 }: GitHubIntegrationProps) {
   const { data: session } = useSession()
+  const t = useTranslations()
   const [githubData, setGithubData] = useState<GitHubData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [validatingRepository, setValidatingRepository] = useState(false)
   const [expandedLogs, setExpandedLogs] = useState<Record<number, boolean>>({})
   const [showAllRuns, setShowAllRuns] = useState(false)
-  
-  // Cache duration: 5 minutes
-  const CACHE_DURATION = 5 * 60 * 1000
-  const CACHE_KEY = `github-data-${templateRepository}-${assignmentSlug}`
-  const CACHE_TIMESTAMP_KEY = `github-timestamp-${templateRepository}-${assignmentSlug}`
 
   // Toggle log expansion
   const toggleLogExpansion = (jobId: number) => {
@@ -151,17 +153,17 @@ export default function GitHubIntegration({
           )}
           <div>
             <h4 className="font-semibold text-gray-900 flex items-center gap-2">
-              {run.passed ? 'Tests Passed!' : 'Tests Failed'}
+              {run.passed ? t('github.testsPassed') : t('github.testsFailed')}
               {isLatest && (
                 <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">
-                  Latest
+                  {t('github.latest')}
                 </span>
               )}
             </h4>
             <p className="text-sm text-gray-600">
               {run.passed
-                ? '¡Felicidades! Todos los tests han pasado exitosamente.'
-                : 'Algunos tests no han pasado. Revisa los errores abajo.'
+                ? t('github.testsPassedDescription')
+                : t('github.testsFailedDescription')
               }
             </p>
           </div>
@@ -172,7 +174,7 @@ export default function GitHubIntegration({
               <div className="text-2xl font-bold text-gray-900">
                 {run.score}%
               </div>
-              <div className="text-sm text-gray-500">Score</div>
+              <div className="text-sm text-gray-500">{t('github.score')}</div>
             </div>
           )}
           <a
@@ -182,13 +184,13 @@ export default function GitHubIntegration({
             className="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1"
           >
             <ExternalLinkIcon className="w-4 h-4" />
-            GitHub
+            {t('github.githubLink')}
           </a>
         </div>
       </div>
 
       <div className="text-sm text-gray-500 mb-3">
-        Run #{run.id} • {new Date(run.created_at).toLocaleString()}
+        {t('github.runNumber')}{run.id} • {new Date(run.created_at).toLocaleString()}
       </div>
 
       {/* Show failure details if available */}
@@ -196,7 +198,7 @@ export default function GitHubIntegration({
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-red-700">
             <AlertTriangleIcon className="w-4 h-4" />
-            <span className="font-medium">Test Failures ({run.failures.length})</span>
+            <span className="font-medium">{t('github.testFailures')} ({run.failures.length})</span>
           </div>
 
           {run.failures.map((failure) => (
@@ -218,7 +220,7 @@ export default function GitHubIntegration({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <ExternalLinkIcon className="w-3 h-3" />
-                    GitHub
+                    {t('github.githubLink')}
                   </a>
                   {expandedLogs[failure.jobId] ? (
                     <ChevronUpIcon className="w-4 h-4 text-red-600" />
@@ -231,7 +233,7 @@ export default function GitHubIntegration({
               {expandedLogs[failure.jobId] && (
                 <div className="p-3 border-t border-red-200">
                   <div className="mb-3">
-                    <h5 className="font-medium text-gray-900 mb-2">Error Summary:</h5>
+                    <h5 className="font-medium text-gray-900 mb-2">{t('github.errorSummary')}</h5>
                     <div className="bg-gray-100 p-3 rounded text-sm font-mono whitespace-pre-wrap text-gray-800">
                       {extractErrorSummary(failure.logs)}
                     </div>
@@ -239,7 +241,7 @@ export default function GitHubIntegration({
 
                   <details className="mt-3">
                     <summary className="cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
-                      View Full Logs
+                      {t('github.viewFullLogs')}
                     </summary>
                     <div className="mt-2 bg-gray-900 text-gray-100 p-3 rounded text-xs font-mono whitespace-pre-wrap max-h-60 overflow-y-auto">
                       {formatLogs(failure.logs)}
@@ -254,40 +256,40 @@ export default function GitHubIntegration({
     </div>
   )
 
-  // Return the original repository README content exactly as it is
-  const getOriginalReadme = () => {
-    return `# Programming Puzzle Party
+  // Generate translated README content
+  const getTranslatedReadme = () => {
+    return `# ${t('github.readme.title')}
 
-¡Bienvenido a la Fiesta de Rompecabezas de Programación! Aquí tienes una lista de emocionantes desafíos de programación con temática de Bitcoin y Lightning Network. ¡Prepárate para resolver algunos rompecabezas mientras disfrutas de la fiesta de programación!
+${t('github.readme.welcome')}
 
-## Desafíos
+## ${t('github.readme.challengesTitle')}
 
-1. **[Sudoku de Satoshi](sodoku.md)**: Embárcate en el viaje del "Sudoku de Satoshi", un giro en el querido rompecabezas Sudoku, donde los números del 1 al 9 son tus compañeros junto con hashes precalculados. Para conquistar este desafío, convoca tu destreza para resolver Sudoku, entrelazando algoritmos con lógica personalizada para navegar a través de los enigmáticos hashes y revelar los patrones ocultos.
+1. ${t('github.readme.challenge1')}
 
-2. **[Mochila del Minero](knapsack.md)**: Sumérgete en el Desafío de la Mochila del Minero, fusionando la minería de blockchain con la optimización de la mochila. Tu misión: crear un algoritmo para maximizar las tarifas de transacción dentro del límite de tamaño de un bloque. Aprovecha tus habilidades de codificación para seleccionar de manera óptima transacciones, equilibrando tarifas y espacio de bloque de manera eficiente.
+2. ${t('github.readme.challenge2')}
 
-3. **[Enrutamiento Lightning](routing.md)**: Implementa un sistema ingenuo para encontrar la ruta más corta y eficiente entre nodos en una red de canales de pago. Demuestra tus habilidades de programación y descubre la mejor manera de navegar entre nodos.
+3. ${t('github.readme.challenge3')}
 
-## Recomendaciones:
+## ${t('github.readme.recommendationsTitle')}
 
-- Revisa cuidadosamente las secciones que detallan 'Tareas a realizar' o 'Preguntas', ya que estas indicarán las respuestas que serán evaluadas.
-- Presta especial atención a los criterios de evaluación proporcionados para cada desafío, asegurándote de abordar todos los aspectos solicitados en tus soluciones.
-- Ten en cuenta que la revisión de código se llevará a cabo a través de Autograder, por lo que es importante seguir estrictamente las instrucciones sobre dónde y cómo colocar los archivos de envío.
-- No dudes en comunicarte en nuestro [canal de Discord](https://discord.com/channels/931311835121066004/1234230490026741801) si tienes alguna pregunta o necesitas más orientación.
+- ${t('github.readme.recommendation1')}
+- ${t('github.readme.recommendation2')}
+- ${t('github.readme.recommendation3')}
+- ${t('github.readme.recommendation4')}
 
-## Proceso de desarrollo y evaluación de ejercicios
+## ${t('github.readme.processTitle')}
 
-Bienvenido al proceso de desarrollo y evaluación para ejercicios. Queremos asegurarnos de que tengas una experiencia fluida y efectiva mientras trabajas en los desafíos propuestos. Así es como funciona:
+${t('github.readme.processIntro')}
 
-1. **Desarrollo del ejercicio**: Puedes desarrollar tus soluciones y hacer commits en tu repositorio en cualquier momento. Siéntete libre de hacer tantos commits como necesites para guardar tu progreso y ejecutar pruebas.
+1. ${t('github.readme.processStep1')}
 
-2. **Evaluación preliminar con Autograder**: Cada vez que hagas un commit en tu repositorio, GitHub Classroom con Autograder realizará una evaluación preliminar de tus respuestas. Esto te proporcionará comentarios instantáneos sobre la corrección de tus soluciones.
+2. ${t('github.readme.processStep2')}
 
-3. **Revisión manual de código**: Después de que hayas completado y enviado tus respuestas, el equipo de B4OS realizará una revisión manual de código. Esta revisión garantiza una evaluación completa y precisa de tus soluciones.
+3. ${t('github.readme.processStep3')}
 
-4. **Finalización del proceso**: Una vez que todas las pruebas automatizadas hayan pasado con éxito y se haya completado la revisión de código manual, el proceso de evaluación habrá terminado. Mantente atento a cualquier comentario adicional o instrucción adicional que puedas recibir.
+4. ${t('github.readme.processStep4')}
 
-Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
+${t('github.readme.processConclusion')}`
   }
 
   // Smart routing using backend data - enhanced with server token validation
@@ -333,6 +335,11 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
 
   useEffect(() => {
     if (!session) return
+
+    // Cache duration: 5 minutes
+    const CACHE_DURATION = 5 * 60 * 1000
+    const CACHE_KEY = `github-data-${templateRepository}-${assignmentSlug}`
+    const CACHE_TIMESTAMP_KEY = `github-timestamp-${templateRepository}-${assignmentSlug}`
 
     const loadFromCache = () => {
       try {
@@ -405,7 +412,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
   if (!session) {
     return (
       <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
-        <p className="text-yellow-800">Please sign in to access GitHub integration features.</p>
+        <p className="text-yellow-800">{t('github.signInRequired')}</p>
       </div>
     )
   }
@@ -415,7 +422,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 mb-6">
         <div className="flex items-center justify-center">
           <LoaderIcon className="w-6 h-6 animate-spin text-gray-400 mr-2" />
-          <span className="text-gray-600">Loading challenge content from GitHub...</span>
+          <span className="text-gray-600">{t('github.loadingContent')}</span>
         </div>
       </div>
     )
@@ -426,18 +433,18 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
       <div className="space-y-4 mb-6">
         <div className="bg-red-50 border border-red-200 rounded-lg p-4">
           <p className="text-red-800 mb-2">
-            <strong>GitHub Integration Error:</strong> {error}
+            <strong>{t('github.integrationError')}</strong> {error}
           </p>
           <p className="text-red-600 text-sm">
-            Showing fallback content instead.
+            {t('github.showingFallback')}
           </p>
         </div>
-        
+
         {fallbackContent && (
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
               <BookOpenIcon className="w-5 h-5 text-blue-600" />
-              Challenge Instructions (Fallback)
+              {t('github.challengeInstructionsFallback')}
             </h3>
             <div className="prose prose-sm max-w-none">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
@@ -459,12 +466,12 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
             <div>
               <h3 className="text-lg font-semibold text-green-900 mb-2 flex items-center gap-2">
                 <GitBranchIcon className="w-5 h-5" />
-                {githubData.studentRepository?.exists ? 'Continue Working on GitHub' : 'Start Working on GitHub'}
+                {githubData.studentRepository?.exists ? t('github.continueWorking') : t('github.startWorking')}
               </h3>
               <p className="text-green-700 mb-4">
-                {githubData.studentRepository?.exists 
-                  ? 'Your personal repository is ready. Click below to continue working on your assignment.'
-                  : 'Click the link below to accept the assignment and create your personal repository fork.'
+                {githubData.studentRepository?.exists
+                  ? t('github.repositoryExists')
+                  : t('github.acceptAssignment')
                 }
               </p>
             </div>
@@ -472,8 +479,8 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
           
           <button
             onClick={() => handleRepositoryAccess(
-              githubData.studentRepository?.url || 
-              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${(session?.user as { username?: string })?.username || ''}`
+              githubData.studentRepository?.url ||
+              `https://github.com/B4OS-Dev/ejercicios-de-prueba-${githubData.user?.githubUsername || 'unknown'}`
             )}
             disabled={validatingRepository}
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"
@@ -483,11 +490,11 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
             ) : (
               <ExternalLinkIcon className="w-5 h-5" />
             )}
-            {validatingRepository ? 'Verificando acceso...' : 'Go to Your Repository'}
+            {validatingRepository ? t('github.verifyingAccess') : t('github.goToRepository')}
           </button>
           
           <div className="mt-4 text-sm text-green-600">
-            <p><strong>Template Repository:</strong> {templateRepository}</p>
+            <p><strong>{t('github.templateRepository')}:</strong> {templateRepository}</p>
           </div>
         </div>
       )}
@@ -497,7 +504,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
             <PlayCircleIcon className="w-5 h-5 text-purple-600" />
-            Test Results
+            {t('github.testResults')}
           </h3>
           
           {githubData.autograding.hasWorkflows ? (
@@ -505,9 +512,9 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
               {githubData.autograding.totalRuns <= 1 ? (
                 <div className="border rounded-lg p-4 text-center">
                   <ClockIcon className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                  <p className="text-gray-600">Ready for your first commit!</p>
+                  <p className="text-gray-600">{t('github.readyForFirstCommit')}</p>
                   <p className="text-sm text-gray-500 mt-1">
-                    Make your first commit to your repository to start working on the challenges.
+                    {t('github.makeFirstCommit')}
                   </p>
                 </div>
               ) : githubData.autograding.allRuns && githubData.autograding.allRuns.length > 0 ? (
@@ -520,7 +527,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="font-medium text-gray-900">
-                          Previous Runs ({githubData.autograding.allRuns.length - 1})
+                          {t('github.previousRuns')} ({githubData.autograding.allRuns.length - 1})
                         </h4>
                         <button
                           onClick={() => setShowAllRuns(!showAllRuns)}
@@ -529,12 +536,12 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
                           {showAllRuns ? (
                             <>
                               <ChevronUpIcon className="w-4 h-4" />
-                              Hide Previous Runs
+                              {t('github.hidePreviousRuns')}
                             </>
                           ) : (
                             <>
                               <ChevronDownIcon className="w-4 h-4" />
-                              Show Previous Runs
+                              {t('github.showPreviousRuns')}
                             </>
                           )}
                         </button>
@@ -551,25 +558,25 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
               ) : (
                 <div className="border rounded-lg p-4 text-center">
                   <ClockIcon className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                  <p className="text-gray-600">No test results yet.</p>
+                  <p className="text-gray-600">{t('github.noTestResults')}</p>
                   <p className="text-sm text-gray-500 mt-1">
-                    Make your first commit to your repository to trigger autograding tests.
+                    {t('github.triggerAutograding')}
                   </p>
                 </div>
               )}
 
               {githubData.autograding.totalRuns > 1 && (
                 <div className="text-sm text-gray-500">
-                  Total test runs: {githubData.autograding.totalRuns}
+                  {t('github.totalTestRuns')} {githubData.autograding.totalRuns}
                 </div>
               )}
             </div>
           ) : (
             <div className="border rounded-lg p-4 text-center">
               <PlayCircleIcon className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-              <p className="text-gray-600">No autograding workflows configured.</p>
+              <p className="text-gray-600">{t('github.noAutogradingWorkflows')}</p>
               <p className="text-sm text-gray-500 mt-1">
-                Tests will be available once you make your first commit.
+                {t('github.testsAvailableAfterCommit')}
               </p>
             </div>
           )}
@@ -582,7 +589,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold flex items-center gap-2">
               <BookOpenIcon className="w-5 h-5 text-blue-500" />
-              Challenge Instructions (from GitHub)
+              {t('github.challengeInstructionsFromGitHub')}
             </h3>
             <a
               href={githubData.content.htmlUrl}
@@ -591,7 +598,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
               className="text-sm text-blue-600 hover:text-blue-800 flex items-center gap-1"
             >
               <ExternalLinkIcon className="w-4 h-4" />
-              View on GitHub
+              {t('github.viewOnGitHub')}
             </a>
           </div>
           
@@ -617,7 +624,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
           {githubData.content.lastModified && (
             <div className="mt-4 pt-4 border-t border-gray-100">
               <p className="text-xs text-gray-500">
-                Last updated: {new Date(githubData.content.lastModified).toLocaleString()}
+                {t('github.lastUpdated')} {new Date(githubData.content.lastModified).toLocaleString()}
               </p>
             </div>
           )}
@@ -629,7 +636,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold flex items-center gap-2 text-gray-900">
             <BookOpenIcon className="w-5 h-5 text-blue-600" />
-            Challenge Instructions
+            {t('github.challengeInstructions')}
           </h3>
         </div>
         
@@ -648,7 +655,7 @@ Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!`
               li: ({ children }) => <li className="text-gray-800 leading-relaxed">{children}</li>
             }}
           >
-            {getOriginalReadme()}
+            {getTranslatedReadme()}
           </ReactMarkdown>
         </div>
       </div>

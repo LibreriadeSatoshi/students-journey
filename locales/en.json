@@ -20,16 +20,18 @@
     "exploreChallenge": "Explore Challenges",
     "stats": {
       "challenges": "Challenges",
+      "courses": "Courses",
       "free": "Free",
       "freeDescription": "Free Bitcoin technical training program for developers",
       "year": "2025",
       "yearDescription": "Applications Open until Oct 15, 2025"
     },
     "featuredChallenges": "Featured Challenges",
+    "featuredCourses": "Featured Courses",
     "beginnerLevel": "Beginner Level",
     "intermediateLevel": "Intermediate Level",
     "startFromBeginning": "Start From the Beginning",
-    "exploreAllChallenges": "Or explore all challenges",
+    "exploreAllChallenges": "Explore all challenges",
     "footer": {
       "title": "B4OS Challenges & Courses",
       "subtitle": "Built by developers, for the Bitcoin ecosystem. Good luck!"
@@ -99,7 +101,68 @@
   "challenge": {
     "helpfulResources": "Helpful Resources",
     "interactiveChallenge": "Interactive Code Challenge",
-    "interactiveChallengeDescription": "Complete the challenge by writing code in the editor below and testing your solution."
+    "interactiveChallengeDescription": "Complete the challenge by writing code in the editor below and testing your solution.",
+    "prerequisites": "Prerequisites"
+  },
+  "github": {
+    "continueWorking": "Continue Working on GitHub",
+    "startWorking": "Start Working on GitHub",
+    "goToRepository": "Go to Your Repository",
+    "verifyingAccess": "Verifying access...",
+    "templateRepository": "Template Repository",
+    "testResults": "Test Results",
+    "testsPassed": "Tests Passed!",
+    "testsFailed": "Tests Failed",
+    "testsPassedDescription": "Congratulations! All tests have passed successfully.",
+    "testsFailedDescription": "Some tests did not pass. Review the errors below.",
+    "score": "Score",
+    "githubLink": "GitHub",
+    "testFailures": "Test Failures",
+    "errorSummary": "Error Summary:",
+    "viewFullLogs": "View Full Logs",
+    "challengeInstructions": "Challenge Instructions",
+    "challengeInstructionsFromGitHub": "Challenge Instructions (from GitHub)",
+    "challengeInstructionsFallback": "Challenge Instructions (Fallback)",
+    "viewOnGitHub": "View on GitHub",
+    "readyForFirstCommit": "Ready for your first commit!",
+    "makeFirstCommit": "Make your first commit to your repository to start working on the challenges.",
+    "previousRuns": "Previous Runs",
+    "hidePreviousRuns": "Hide Previous Runs",
+    "showPreviousRuns": "Show Previous Runs",
+    "noTestResults": "No test results yet.",
+    "triggerAutograding": "Make your first commit to your repository to trigger autograding tests.",
+    "totalTestRuns": "Total test runs:",
+    "noAutogradingWorkflows": "No autograding workflows configured.",
+    "testsAvailableAfterCommit": "Tests will be available once you make your first commit.",
+    "lastUpdated": "Last updated:",
+    "signInRequired": "Please sign in to access GitHub integration features.",
+    "loadingContent": "Loading challenge content from GitHub...",
+    "integrationError": "GitHub Integration Error:",
+    "showingFallback": "Showing fallback content instead.",
+    "repositoryExists": "Your personal repository is ready. Click below to continue working on your assignment.",
+    "acceptAssignment": "Click the link below to accept the assignment and create your personal repository fork.",
+    "latest": "Latest",
+    "runNumber": "Run #",
+    "readme": {
+      "title": "Programming Puzzle Party",
+      "welcome": "Welcome to Programming Puzzle Party! Here's a list of exciting Bitcoin and Lightning Network themed programming challenges. Get ready to solve some puzzles while enjoying the programming party!",
+      "challengesTitle": "Challenges",
+      "challenge1": "**[Satoshi's Sudoku](sodoku.md)**: Embark on the \"Satoshi's Sudoku\" journey, a twist on the beloved Sudoku puzzle, where numbers 1 through 9 are your companions alongside precalculated hashes. To conquer this challenge, summon your Sudoku-solving prowess, interweaving algorithms with custom logic to navigate through the enigmatic hashes and reveal the hidden patterns.",
+      "challenge2": "**[Miner's Knapsack](knapsack.md)**: Dive into the Miner's Knapsack Challenge, fusing blockchain mining with knapsack optimization. Your mission: create an algorithm to maximize transaction fees within a block's size limit. Leverage your coding skills to optimally select transactions, efficiently balancing fees and block space.",
+      "challenge3": "**[Lightning Routing](routing.md)**: Implement a naive system to find the shortest and most efficient route between nodes in a payment channel network. Demonstrate your programming skills and discover the best way to navigate between nodes.",
+      "recommendationsTitle": "Recommendations:",
+      "recommendation1": "Carefully review sections detailing 'Tasks to perform' or 'Questions', as these will indicate the answers that will be evaluated.",
+      "recommendation2": "Pay special attention to the evaluation criteria provided for each challenge, ensuring you address all requested aspects in your solutions.",
+      "recommendation3": "Keep in mind that code review will be conducted through Autograder, so it's important to strictly follow instructions on where and how to place submission files.",
+      "recommendation4": "Don't hesitate to reach out on our [Discord channel](https://discord.com/channels/931311835121066004/1234230490026741801) if you have any questions or need further guidance.",
+      "processTitle": "Exercise Development and Evaluation Process",
+      "processIntro": "Welcome to the development and evaluation process for exercises. We want to ensure you have a smooth and effective experience while working on the proposed challenges. Here's how it works:",
+      "processStep1": "**Exercise Development**: You can develop your solutions and make commits to your repository at any time. Feel free to make as many commits as you need to save your progress and run tests.",
+      "processStep2": "**Preliminary Evaluation with Autograder**: Each time you make a commit to your repository, GitHub Classroom with Autograder will perform a preliminary evaluation of your answers. This will provide you with instant feedback on the correctness of your solutions.",
+      "processStep3": "**Manual Code Review**: After you have completed and submitted your answers, the B4OS team will perform a manual code review. This review ensures a thorough and accurate evaluation of your solutions.",
+      "processStep4": "**Process Completion**: Once all automated tests have passed successfully and the manual code review has been completed, the evaluation process will be finished. Stay tuned for any additional feedback or further instructions you may receive.",
+      "processConclusion": "Remember, we're here to support you every step of the way. Happy hacking!"
+    }
   },
   "story": {
     "chapter": "Chapter",
@@ -143,12 +206,31 @@
     "bitcoin-scripting": "Bitcoin Scripting",
     "bitcoin-core": "Bitcoin Core",
     "protocol": "Protocol",
-    "nostr": "NOSTR"
+    "nostr": "Nostr"
   },
   "difficulty": {
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced"
+  },
+  "level": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "ninja": "Ninja"
+  },
+  "format": {
+    "self-paced": "Self-Paced",
+    "cohort": "Cohort",
+    "hybrid": "Hybrid"
+  },
+  "course": {
+    "instructor": "Instructor",
+    "prerequisites": "Prerequisites",
+    "continueLearning": "Continue Learning",
+    "enrollNow": "Enroll Now",
+    "startDate": "Course start date",
+    "endDate": "Course end date"
   },
   "challengeContent": {
     "puzzle-party-intro": {

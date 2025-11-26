@@ -9,89 +9,92 @@ export const lightningInvoiceChallenge: Challenge = {
     category: 'lightning-network',
     estimatedTime: 30,
     points: 200,
-    prerequisites: ['bitcoin-hash-256'],
+    prerequisites: ['challenge-prerequisites.bitcoin-hash-256'],
     chapterNumber: 2,
     order: 2,
   },
   story: {
-    chapterTitle: 'Lightning: La Red del Futuro',
-    introduction: `Después de dominar los hashes, Dr. Hash te lleva a una nueva área del laboratorio: el centro de operaciones Lightning Network.
+    chapterTitle: 'Lightning: The Network of the Future',
+    introduction: `After mastering hashes, Dr. Hash takes you to a new area of the lab: the Lightning Network operations center.
 
-"Excelente trabajo con SHA-256," dice sonriendo. "Ahora es momento de explorar la capa que hace que Bitcoin sea realmente útil para pagos instantáneos."`,
-    context: `Lightning Network es la capa 2 de Bitcoin que permite pagos instantáneos y casi gratuitos. Los invoices BOLT11 son como códigos QR inteligentes que contienen toda la información necesaria para realizar un pago.
+"Excellent work with SHA-256," he says with a smile. "Now it's time to explore the layer that makes Bitcoin truly useful for instant payments."`,
+    context: `Lightning Network is Bitcoin's Layer 2 that enables instant and nearly free payments. BOLT11 invoices are like smart QR codes that contain all the information needed to make a payment.
 
-Tu nueva mentora, Lightning Lily, es una experta en el protocolo Lightning que ha ayudado a procesar millones de transacciones.`,
-    objective: `Tu misión ahora es más compleja: crear un parser que pueda decodificar invoices Lightning.
+Your new mentor, Lightning Lily, is a Lightning protocol expert who has helped process millions of transactions.`,
+    objective: `Your mission is now more complex: create a parser that can decode Lightning invoices.
 
-Desarrolla la función parseInvoice() que pueda:
-- Identificar si es mainnet o testnet
-- Extraer información del pago
-- Decodificar los datos estructurados del invoice`,
-    conclusion: `¡Increíble! Has desbloqueado el poder de Lightning Network.
+Develop the parseInvoice() function that can:
+- Identify if it's mainnet or testnet
+- Extract payment information
+- Decode structured invoice data`,
+    conclusion: `Amazing! You've unlocked the power of Lightning Network.
 
-Con este conocimiento, puedes procesar pagos instantáneos en Bitcoin. Has dado un gran paso hacia convertirte en un desarrollador completo del ecosistema.
+With this knowledge, you can process instant Bitcoin payments. You've taken a big step towards becoming a complete ecosystem developer.
 
-La aventura continúa...`,
-    narrator: 'Lightning Lily - Experta en Layer 2',
+The adventure continues...`,
+    narrator: 'Lightning Lily - Layer 2 Expert',
     characters: [
       {
         name: 'Lightning Lily',
-        role: 'Especialista Lightning Network',
-        description: 'Una desarrolladora que ha construido algunas de las billeteras Lightning más populares.'
+        role: 'Lightning Network Specialist',
+        description: 'A developer who has built some of the most popular Lightning wallets.'
       },
       {
         name: 'Dr. Hash',
-        role: 'Mentor en Criptografía',
-        description: 'Tu mentor anterior, que sigue observando tu progreso con orgullo.'
+        role: 'Cryptography Mentor',
+        description: 'Your previous mentor, who continues to watch your progress with pride.'
       }
     ]
   },
-  content: `
-# Lightning Network Invoice Parser
+  content: `# Lightning Invoice Parser
 
-Lightning Network uses BOLT11 invoices for payments. In this challenge, you'll create a basic parser for Lightning invoices.
+## The Challenge
 
-## Your Task
+Build a parser to decode Lightning Network payment invoices (BOLT11).
 
-Create a function called \`parseInvoice\` that:
-1. Takes a Lightning invoice string as input
-2. Extracts basic information from the invoice
-3. Returns an object with the parsed data
+## Background
+
+Lightning Network invoices (BOLT11) encode payment information including:
+- Network (mainnet, testnet)
+- Amount
+- Payment hash
+- Expiration time
+- Route hints
 
 ## Requirements
 
-- Parse the amount (if present)
-- Extract the payment hash
-- Get the expiry time
-- Return a structured object
-
-## Example Invoice Format
-
-Lightning invoices start with \`lnbc\` for mainnet or \`lntb\` for testnet.
-
-Good luck with this more advanced challenge!
-  `,
-  initialCode: `function parseInvoice(invoice) {
-  // Your invoice parsing code here
-  // This is a simplified example - real BOLT11 parsing is more complex
-  
-  const parsed = {
-    network: null,
-    amount: null,
-    description: null,
-    paymentHash: null,
-    expiry: null
-  }
-  
-  // Add your parsing logic here
-  
-  return parsed
+\`\`\`javascript
+function parseInvoice(invoice) {
+  // Your code here
 }
+\`\`\`
 
-// Test your function
-const testInvoice = "lnbc1pvjluezpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqdpl2pkx2ctnv5sxxmmwwd5kgetjypeh2ursdae8g6twvus8g6rfwvs8qun0dfjkxaq8rkx3yf5tcsyz3d73gafnh3cax9rn449d9p5uxz9ezhhypd0elx87sjle52x86fux2ypatgddc6k63n7erqz25le42c4u4ecky03ylcqca784w"
-console.log(parseInvoice(testInvoice))
-`,
+### Parse Information
+
+- Network prefix (lnbc = mainnet, lnbt = testnet)
+- Amount and currency
+- Payment hash
+- Description
+- Expiration
+
+### Example Invoice
+
+\`\`\`
+lnbc2500u1pvjluezpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqdq5xysxxatsyp3k7enxv4jsxqzpuaztrnwngzn3kdzw5hydlzf03qdgm2hdq27cqv3agm2awhz5se903vruatfhq77w3ls4evs3ch9zw97j25emudupq63nyw24cg27h2rspfj9srp
+\`\`\`
+
+## Tips
+
+- BOLT11 uses bech32 encoding
+- Parse prefix to determine network
+- Decode data section for payment details`,
+  initialCode: `function parseInvoice(invoice) {
+  // Parse BOLT11 Lightning Network invoice
+  // Returns object with invoice details
+
+  // Your code here
+
+}`,
   validator: {
     language: 'javascript',
     testCases: [
@@ -124,5 +127,17 @@ console.log(parseInvoice(testInvoice))
         }
       }
     },
-  }
+  },
+  resources: [
+    {
+      title: 'BOLT11 Specification',
+      url: 'https://github.com/lightning/bolts/blob/master/11-payment-encoding.md',
+      type: 'documentation'
+    },
+    {
+      title: 'Lightning Network',
+      url: 'https://lightning.network/',
+      type: 'documentation'
+    }
+  ]
 }

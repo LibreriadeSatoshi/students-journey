@@ -1,18 +1,20 @@
 'use client'
 
+import { useState } from 'react'
 import Link from "next/link"
 import Image from "next/image"
 import { useTranslations } from 'next-intl'
 import { allChallenges } from "@/lib/challenges"
+import { allCourses } from "@/courses"
 import ChallengeCard from "@/components/ChallengeCard"
+import CourseCard from "@/components/CourseCard"
 import UserProfile from "@/components/UserProfile"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
-import { RocketIcon, CodeIcon, ZapIcon, BookOpenIcon, UsersIcon, CalendarIcon, ArrowRightIcon, PlayIcon } from "lucide-react"
+import { ZapIcon, ArrowRightIcon, GraduationCapIcon } from "lucide-react"
 
 export default function Home() {
   const t = useTranslations();
-  const beginnerChallenges = allChallenges.filter(c => c.metadata.difficulty === 'beginner')
-  const intermediateChallenges = allChallenges.filter(c => c.metadata.difficulty === 'intermediate')
+  const [activeTab, setActiveTab] = useState<'challenges' | 'courses'>('challenges')
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black">
@@ -37,8 +39,8 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <LanguageSwitcher />
-                <UserProfile />
+                <LanguageSwitcher variant="dark" />
+                <UserProfile variant="dark" />
               </div>
             </div>
           </div>
@@ -55,7 +57,7 @@ export default function Home() {
             {t('home.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
+            {/* <Link 
               href="/start" 
               className="inline-flex items-center gap-2 bg-orange-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-600 transition-all duration-300 shadow-lg transform hover:scale-105"
             >
@@ -68,12 +70,12 @@ export default function Home() {
             >
               <BookOpenIcon className="w-5 h-5" />
               {t('home.exploreChallenge')}
-            </Link>
+            </Link> */}
           </div>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
             <div className="flex justify-center mb-3">
               <CodeIcon className="w-8 h-8 text-orange-400" />
@@ -83,80 +85,93 @@ export default function Home() {
           </div>
           <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
             <div className="flex justify-center mb-3">
+              <GraduationCapIcon className="w-8 h-8 text-orange-400" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-2">{allCourses.length}</div>
+            <div className="text-gray-300">{t('home.stats.courses')}</div>
+          </div>
+          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
+            <div className="flex justify-center mb-3">
               <UsersIcon className="w-8 h-8 text-orange-400" />
             </div>
             <div className="text-3xl font-bold text-white mb-2">{t('home.stats.free')}</div>
             <div className="text-gray-300">{t('home.stats.freeDescription')}</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
-            <div className="flex justify-center mb-3">
-              <CalendarIcon className="w-8 h-8 text-orange-400" />
-            </div>
-            <div className="text-3xl font-bold text-white mb-2">{t('home.stats.year')}</div>
-            <div className="text-gray-300">{t('home.stats.yearDescription')}</div>
-          </div>
-        </div>
+        </div> */}
       </section>
 
-      {/* Featured Challenges */}
+      {/* Featured Content with Tabs */}
       <section className="container mx-auto px-6 pb-16">
         <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-          <div className="flex items-center gap-3 mb-8">
-            <ZapIcon className="w-6 h-6 text-orange-500" />
-            <h3 className="text-2xl font-bold text-gray-900">{t('home.featuredChallenges')}</h3>
+          {/* Tabs */}
+          <div className="flex items-center gap-4 mb-8 border-b border-gray-200">
+            <button
+              onClick={() => setActiveTab('challenges')}
+              className={`flex items-center gap-2 pb-4 px-2 font-semibold transition-colors border-b-2 -mb-[2px] ${
+                activeTab === 'challenges'
+                  ? 'text-orange-600 border-orange-500'
+                  : 'text-gray-500 border-transparent hover:text-gray-700'
+              }`}
+            >
+              <ZapIcon className="w-5 h-5" />
+              {t('home.featuredChallenges')}
+            </button>
+            <button
+              onClick={() => setActiveTab('courses')}
+              className={`flex items-center gap-2 pb-4 px-2 font-semibold transition-colors border-b-2 -mb-[2px] ${
+                activeTab === 'courses'
+                  ? 'text-orange-600 border-orange-500'
+                  : 'text-gray-500 border-transparent hover:text-gray-700'
+              }`}
+            >
+              <GraduationCapIcon className="w-5 h-5" />
+              {t('home.featuredCourses')}
+            </button>
           </div>
 
-          {/* Beginner Challenges */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2 mb-4">
-              <PlayIcon className="w-5 h-5 text-green-600" />
-              <h4 className="text-lg font-semibold text-gray-800">{t('home.beginnerLevel')}</h4>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {beginnerChallenges.map((challenge) => (
-                <ChallengeCard key={challenge.metadata.id} challenge={challenge.metadata} />
-              ))}
-            </div>
-          </div>
-
-          {/* Intermediate Challenges */}
-          {intermediateChallenges.length > 0 && (
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-4">
-                <ZapIcon className="w-5 h-5 text-yellow-600" />
-                <h4 className="text-lg font-semibold text-gray-800">{t('home.intermediateLevel')}</h4>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {intermediateChallenges.map((challenge) => (
+          {/* Challenges Tab */}
+          {activeTab === 'challenges' && (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {allChallenges.map((challenge) => (
                   <ChallengeCard 
                     key={challenge.metadata.id} 
                     challenge={challenge.metadata}
-                    locked={true}
+                    locked={challenge.metadata.difficulty !== 'beginner'}
                   />
                 ))}
               </div>
-            </div>
+
+              <div className="text-center mt-8">
+                {/* <Link 
+                  href="/start" 
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-lg transform hover:scale-105"
+                >
+                  <RocketIcon className="w-5 h-5" />
+                  {t('home.startFromBeginning')}
+                  <ArrowRightIcon className="w-4 h-4" />
+                </Link> */}
+                <div className="mt-4">
+                  <Link
+                    href="/challenges"
+                    className="inline-flex items-center gap-1 text-gray-600 hover:text-gray-900 text-sm transition-colors"
+                  >
+                    {t('home.exploreAllChallenges')}
+                    <ArrowRightIcon className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            </>
           )}
 
-          <div className="text-center mt-8">
-            <Link 
-              href="/start" 
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-lg transform hover:scale-105"
-            >
-              <RocketIcon className="w-5 h-5" />
-              {t('home.startFromBeginning')}
-              <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-            <div className="mt-4">
-              <Link
-                href="/challenges"
-                className="inline-flex items-center gap-1 text-gray-600 hover:text-gray-900 text-sm transition-colors"
-              >
-                {t('home.exploreAllChallenges')}
-                <ArrowRightIcon className="w-3 h-3" />
-              </Link>
+          {/* Courses Tab */}
+          {activeTab === 'courses' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {allCourses.map((course) => (
+                <CourseCard key={course.metadata.id} course={course.metadata} />
+              ))}
             </div>
-          </div>
+          )}
         </div>
       </section>
 

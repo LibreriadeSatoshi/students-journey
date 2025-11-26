@@ -1,6 +1,7 @@
 'use client'
 
 import { CourseMetadata } from '@/types/course'
+import { useTranslations } from 'next-intl'
 import clsx from 'clsx'
 import { BookOpenIcon, ClockIcon, UsersIcon, CalendarIcon, StarIcon } from 'lucide-react'
 
@@ -31,8 +32,15 @@ const formatIcons = {
 }
 
 export default function CourseCard({ course, enrolled = false }: CourseCardProps) {
+  const t = useTranslations()
   const FormatIcon = formatIcons[course.format]
-  
+
+  const handleEnrollment = () => {
+    if (course.enrollmentUrl) {
+      window.open(course.enrollmentUrl, '_blank', 'noopener,noreferrer')
+    }
+  }
+
   return (
     <div className={clsx(
       'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200 flex flex-col h-full',
@@ -44,18 +52,18 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
         <div className="flex items-center gap-3">
           <div className={clsx(
             'w-3 h-3 rounded-full flex-shrink-0',
-            categoryColors[course.category]
+            categoryColors[course.category as keyof typeof categoryColors]
           )} />
           {course.level === 'ninja' && (
             <div className="flex items-center gap-1 bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs font-medium">
               <StarIcon className="w-3 h-3" />
-              Ninja
+              {t('level.ninja')}
             </div>
           )}
         </div>
         <div className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium flex-shrink-0">
           <FormatIcon className="w-3 h-3" />
-          {course.format}
+          {t(`format.${course.format}`)}
         </div>
       </div>
 
@@ -76,7 +84,7 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
             'px-2 py-1 rounded-full text-xs font-medium border',
             levelColors[course.level]
           )}>
-            {course.level}
+            {t(`level.${course.level}`)}
           </span>
           <div className="flex items-center gap-1 text-xs text-gray-500">
             <ClockIcon className="w-3 h-3" />
@@ -84,16 +92,32 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
           </div>
         </div>
         
-        <div className="text-xs text-gray-500 font-medium capitalize">
-          {course.category.replace('-', ' ')}
+        <div className="text-xs text-gray-500 font-medium">
+          {t(`categories.${course.category}`)}
         </div>
       </div>
+
+      {/* Course Dates */}
+      {(course.startDate || course.endDate) && (
+        <div className="mb-3 text-xs text-gray-600 space-y-1">
+          {course.startDate && (
+            <div>
+              <span className="font-medium">{t('course.startDate')}:</span> {course.startDate}
+            </div>
+          )}
+          {course.endDate && (
+            <div>
+              <span className="font-medium">{t('course.endDate')}:</span> {course.endDate}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Instructor - Fixed height even if empty */}
       <div className="mb-3 text-xs text-gray-600 min-h-[1.25rem]">
         {course.instructor && (
           <>
-            <span className="font-medium">Instructor:</span> {course.instructor}
+            <span className="font-medium">{t('course.instructor')}:</span> {course.instructor}
           </>
         )}
       </div>
@@ -102,7 +126,7 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
       <div className="flex-grow">
         {course.prerequisites && course.prerequisites.length > 0 && (
           <div className="pt-3 border-t border-gray-100">
-            <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
+            <p className="text-xs text-gray-500 mb-1">{t('course.prerequisites')}:</p>
             <div className="flex flex-wrap gap-1">
               {course.prerequisites.map((prereq) => (
                 <span 
@@ -119,13 +143,18 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
 
       {/* Enrollment Button - Always at bottom */}
       <div className="mt-4 pt-4 border-t border-gray-100">
-        <button className={clsx(
-          'w-full py-2 px-4 rounded-lg font-medium text-sm transition-colors',
-          enrolled 
-            ? 'bg-blue-500 text-white hover:bg-blue-600' 
-            : 'bg-orange-500 text-white hover:bg-orange-600'
-        )}>
-          {enrolled ? 'Continue Learning' : 'Enroll Now'}
+        <button 
+          onClick={handleEnrollment}
+          disabled={!course.enrollmentUrl}
+          className={clsx(
+            'w-full py-2 px-4 rounded-lg font-medium text-sm transition-colors',
+            enrolled
+              ? 'bg-blue-500 text-white hover:bg-blue-600'
+              : 'bg-orange-500 text-white hover:bg-orange-600',
+            !course.enrollmentUrl && 'opacity-50 cursor-not-allowed'
+          )}
+        >
+          {enrolled ? t('course.continueLearning') : t('course.enrollNow')}
         </button>
       </div>
     </div>

@@ -1,69 +1,44 @@
 'use client'
 
-import { useState } from 'react'
-import { Globe } from 'lucide-react'
-import { useLocale } from '@/contexts/LocaleContext'
+import { useLocale } from 'next-intl'
+import { locales, type Locale } from '@/i18n/config'
+import { GlobeIcon } from 'lucide-react'
 
 interface LanguageSwitcherProps {
   variant?: 'light' | 'dark'
 }
 
-export default function LanguageSwitcher({ variant = 'dark' }: LanguageSwitcherProps) {
-  const { locale, setLocale, isReady } = useLocale()
-  const [isOpen, setIsOpen] = useState(false)
+export default function LanguageSwitcher({ variant = 'light' }: LanguageSwitcherProps) {
+  const locale = useLocale()
 
-  const switchLocale = (newLocale: 'es' | 'en') => {
-    setLocale(newLocale)
-    setIsOpen(false)
-  }
+  const handleLanguageChange = (newLocale: Locale) => {
+    if (newLocale === locale) return
 
-  // Don't render until ready to avoid hydration issues
-  if (!isReady) {
-    return null
+    // Update cookie
+    document.cookie = `NEXT_LOCALE=${newLocale};path=/;max-age=31536000`
+
+    // Reload page to apply new locale
+    window.location.reload()
   }
 
   const isDark = variant === 'dark'
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
-          isDark ? 'hover:bg-white/20' : 'hover:bg-gray-100'
+    <div className="flex items-center gap-2">
+      <GlobeIcon className={`w-5 h-5 ${isDark ? 'text-white' : 'text-gray-700'}`} />
+      <select
+        value={locale}
+        onChange={(e) => handleLanguageChange(e.target.value as Locale)}
+        className={`bg-transparent text-sm font-medium outline-none cursor-pointer border-none ${
+          isDark ? 'text-white' : 'text-gray-900'
         }`}
-        aria-label="Change language"
       >
-        <Globe 
-          className={`w-5 h-5 ${isDark ? 'text-white' : 'text-gray-700'}`} 
-        />
-        <span className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-gray-700'}`}>
-          {locale === 'es' ? 'ES' : 'EN'}
-        </span>
-      </button>
-
-      {isOpen && (
-        <>
-          <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-20">
-            <button
-              onClick={() => switchLocale('es')}
-              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2 ${
-                locale === 'es' ? 'font-semibold text-orange-600 bg-orange-50' : 'text-gray-700'
-              }`}
-            >
-              Español
-            </button>
-            <button
-              onClick={() => switchLocale('en')}
-              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2 ${
-                locale === 'en' ? 'font-semibold text-orange-600 bg-orange-50' : 'text-gray-700'
-              }`}
-            >
-              English
-            </button>
-          </div>
-        </>
-      )}
+        {locales.map((loc) => (
+          <option key={loc} value={loc} className={isDark ? 'bg-gray-900' : 'bg-white'}>
+            {loc.toUpperCase()}
+          </option>
+        ))}
+      </select>
     </div>
   )
 }

@@ -39,12 +39,12 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
 
   const CardContent = () => (
     <div className={clsx(
-      'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200',
+      'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200 flex flex-col h-full',
       completed && 'border-green-300 bg-green-50 ring-2 ring-green-100',
       locked && 'opacity-60 cursor-not-allowed',
       !locked && !completed && 'hover:border-orange-300 hover:-translate-y-2 hover:shadow-2xl'
     )}>
-      {/* Header */}
+      {/* Header - Fixed height */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           <div className={clsx(
@@ -70,16 +70,18 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
         </div>
       </div>
 
-      {/* Title and Description */}
-      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight">
+      {/* Title - Fixed height with line clamp */}
+      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight line-clamp-2 min-h-[3.5rem]">
         {title}
       </h3>
-      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
+
+      {/* Description - Fixed height with line clamp */}
+      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed min-h-[4.5rem]">
         {description}
       </p>
 
-      {/* Metadata */}
-      <div className="flex items-center justify-between">
+      {/* Metadata - Fixed layout */}
+      <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className={clsx(
             'px-2 py-1 rounded-full text-xs font-medium border',
@@ -93,27 +95,29 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
           </div>
         </div>
         
-        <div className="text-xs text-gray-500 font-medium capitalize">
+        <div className="text-xs text-gray-500 font-medium">
           {t(`categories.${challenge.category}`)}
         </div>
       </div>
 
-      {/* Prerequisites */}
-      {challenge.prerequisites && challenge.prerequisites.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
-          <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
-          <div className="flex flex-wrap gap-1">
-            {challenge.prerequisites.map((prereq) => (
-              <span 
-                key={prereq}
-                className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
-              >
-                {prereq}
-              </span>
-            ))}
+      {/* Prerequisites - Flex grow to push content down */}
+      <div className="flex-grow">
+        {challenge.prerequisites && challenge.prerequisites.length > 0 && (
+          <div className="pt-3 border-t border-gray-100">
+            <p className="text-xs text-gray-500 mb-1">{t('challenge.prerequisites')}:</p>
+            <div className="flex flex-wrap gap-1">
+              {challenge.prerequisites.map((prereq) => (
+                <span
+                  key={prereq}
+                  className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
+                >
+                  {prereq}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 

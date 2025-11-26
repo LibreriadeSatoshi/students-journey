@@ -3,101 +3,94 @@ import { Course } from '@/types/course'
 export const allCourses: Course[] = [
   {
     metadata: {
-      id: 'guardians-op-codes',
-      title: 'Guardians of the OP_CODEs, Your Path to Bitcoin Script Mastery',
-      description: 'Master Bitcoin Script by learning the fundamental OP_CODEs that power Bitcoin transactions. Become a guardian of Bitcoin\'s scripting language.',
-      level: 'intermediate',
-      category: 'bitcoin-scripting',
-      duration: '6 weeks',
-      format: 'cohort',
-      instructor: 'Bitcoin Script Experts',
-      prerequisites: ['bitcoin-basics'],
-      tags: ['bitcoin-script', 'op-codes', 'scripting', 'transactions']
+      id: 'philosophy-origins-privacy',
+      title: 'Philosophy, Origins & Privacy tool kit',
+      description: 'Based on a philosophical approach the student will learn the importance of protecting individual privacy and the origins of Bitcoin.',
+      level: 'beginner',
+      category: 'bitcoin-basics',
+      duration: '52 weeks',
+      format: 'self-paced',
+      instructor: 'Ivan Fuentes',
+      program: 'Bitcoin 4 Everyone',
+      startDate: 'Tuesday, 25 November 2025',
+      endDate: 'Wednesday, 25 November 2026',
+      tags: ['philosophy', 'privacy', 'bitcoin-history', 'fundamentals'],
+      enrollmentUrl: 'https://moodle.libreriadesatoshi.com/course/view.php?id=5'
     },
     learningOutcomes: [
-      'Understand all Bitcoin Script OP_CODEs',
-      'Write custom Bitcoin scripts',
-      'Analyze and debug Bitcoin transactions',
-      'Create advanced locking scripts'
+      'Understand Bitcoin\'s philosophical foundations',
+      'Learn about privacy tools and techniques',
+      'Explore the origins and history of Bitcoin',
+      'Master privacy-preserving practices'
     ]
   },
   {
     metadata: {
-      id: 'lightning-builders-ninja',
-      title: 'Lightning Builders 4 Ninja Devs',
-      description: 'Advanced Lightning Network development course for ninja developers. Build production-ready Lightning applications.',
-      level: 'ninja',
-      category: 'lightning-network',
+      id: 'nostr-what-how-why',
+      title: 'Nostr, What, How, Why?',
+      description: 'The course "Nostr, What, How, Why?" is a comprehensive introduction to the Nostr protocol, covering its purpose, functionality, and significance.',
+      level: 'beginner',
+      category: 'nostr',
+      duration: '2 weeks',
+      format: 'cohort',
+      instructor: 'Expert Nostr',
+      program: 'Bitcoin 4 Everyone',
+      startDate: 'Sunday, 30 November 2025',
+      endDate: 'Wednesday, 10 December 2025',
+      tags: ['nostr', 'protocol', 'decentralization', 'social'],
+      enrollmentUrl: 'https://moodle.libreriadesatoshi.com/course/view.php?id=4'
+    },
+    learningOutcomes: [
+      'Understand the Nostr protocol fundamentals',
+      'Learn how to use Nostr applications',
+      'Explore decentralized social networks',
+      'Build basic Nostr integrations'
+    ]
+  },
+  {
+    metadata: {
+      id: 'bitcoin-script-specialists',
+      title: 'Bitcoin Script Specialists',
+      description: 'Bitcoin Script Specialists is an introduction to Bitcoin Script designed for Bitcoiners with advanced programming knowledge.',
+      level: 'advanced',
+      category: 'bitcoin-scripting',
       duration: '8 weeks',
       format: 'cohort',
-      instructor: 'Lightning Network Core Contributors',
-      prerequisites: ['lightning-basics', 'bitcoin-scripting'],
-      tags: ['lightning', 'advanced', 'ninja', 'development']
+      instructor: 'Bitcoin core contributor',
+      program: 'Bitcoin Master',
+      startDate: 'Tuesday, 18 November 2025',
+      endDate: 'Saturday, 10 January 2026',
+      tags: ['bitcoin-script', 'advanced', 'programming', 'transactions'],
+      enrollmentUrl: 'https://moodle.libreriadesatoshi.com/course/view.php?id=3'
     },
     learningOutcomes: [
-      'Build Lightning Network applications',
-      'Implement custom Lightning protocols',
-      'Optimize Lightning node performance',
-      'Deploy production Lightning infrastructure'
+      'Master Bitcoin Script language',
+      'Write complex locking and unlocking scripts',
+      'Understand advanced Bitcoin transactions',
+      'Implement custom script-based solutions'
     ]
   },
   {
     metadata: {
-      id: 'lightning-protocol-advance',
-      title: 'Lightning Protocol Advance',
-      description: 'Deep dive into advanced Lightning Network protocols, including HTLCs, channel management, and routing algorithms.',
+      id: 'bitcoin-core-principles',
+      title: 'Bitcoin Core Principles (English Version)',
+      description: 'This course delves into the fundamental design principles and philosophical underpinnings of Bitcoin Core.',
       level: 'advanced',
-      category: 'lightning-network',
-      duration: '6 weeks',
-      format: 'self-paced',
-      prerequisites: ['lightning-basics'],
-      tags: ['lightning', 'protocol', 'htlc', 'routing']
-    },
-    learningOutcomes: [
-      'Master HTLC mechanics',
-      'Understand channel state management',
-      'Implement routing algorithms',
-      'Optimize payment paths'
-    ]
-  },
-  {
-    metadata: {
-      id: 'lightning-protocols-unlocked-1',
-      title: 'Lightning Protocols Unlocked: Channels, Gossip & PathFinding (I)',
-      description: 'First part of the comprehensive Lightning Protocols series. Learn about channel mechanics, gossip protocol, and pathfinding algorithms.',
-      level: 'intermediate',
-      category: 'lightning-network',
-      duration: '5 weeks',
-      format: 'cohort',
-      instructor: 'Lightning Protocol Specialists',
-      prerequisites: ['bitcoin-basics', 'lightning-basics'],
-      tags: ['lightning', 'channels', 'gossip', 'pathfinding', 'protocol']
-    },
-    learningOutcomes: [
-      'Understand Lightning channel lifecycle',
-      'Master gossip protocol mechanics',
-      'Implement pathfinding algorithms',
-      'Optimize network topology'
-    ]
-  },
-  {
-    metadata: {
-      id: 'bitcoin-core-contributor-path',
-      title: 'Onboarding Bitcoin Core: The Contributor\'s Path (Ninja)',
-      description: 'Elite course for developers aspiring to contribute to Bitcoin Core. Learn the codebase, development practices, and contribution workflow.',
-      level: 'ninja',
       category: 'bitcoin-core',
-      duration: '10 weeks',
-      format: 'cohort',
-      instructor: 'Bitcoin Core Contributors',
-      prerequisites: ['bitcoin-scripting', 'advanced-programming'],
-      tags: ['bitcoin-core', 'ninja', 'contribution', 'open-source']
+      duration: '52 weeks',
+      format: 'self-paced',
+      instructor: 'Federico Zupicich',
+      program: 'Bitcoin Master',
+      startDate: 'Thursday, 13 November 2025',
+      endDate: 'Friday, 13 November 2026',
+      tags: ['bitcoin-core', 'principles', 'philosophy', 'design'],
+      enrollmentUrl: 'https://moodle.libreriadesatoshi.com/course/view.php?id=2'
     },
     learningOutcomes: [
-      'Navigate Bitcoin Core codebase',
-      'Understand consensus rules',
-      'Submit quality pull requests',
-      'Participate in Bitcoin Core development'
+      'Understand Bitcoin Core design principles',
+      'Learn fundamental philosophical concepts',
+      'Master Bitcoin Core architecture',
+      'Deep dive into consensus mechanisms'
     ]
   },
   {
@@ -141,4 +134,8 @@ export function getCoursesByLevel(level: string): Course[] {
 
 export function getCoursesByFormat(format: string): Course[] {
   return allCourses.filter(course => course.metadata.format === format)
+}
+
+export function getCourseUrl(id: string): string {
+  return allCourses.find(course => course.metadata.id === id)?.enrollmentUrl || ''
 }

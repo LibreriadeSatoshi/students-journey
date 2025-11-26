@@ -1,13 +1,14 @@
 {
-  "version": 1.9,
+  "$schema": "https://lingo.dev/schema/i18n.json",
+  "version": "1.10",
   "locale": {
-    "source": "en",
-    "targets": ["es"]
+    "source": "es",
+    "targets": ["en"]
   },
   "buckets": {
     "json": {
       "include": ["locales/[locale].json"]
     }
-  },
-  "$schema": "https://lingo.dev/schema/i18n.json"
+  }
 }
+
