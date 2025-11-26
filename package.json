@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "translate": "npx lingo.dev@latest run",
+    "translate:init": "npx lingo.dev@latest init",
+    "check:translations": "node scripts/check-translations.js"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.10.0",
@@ -22,6 +25,7 @@
     "lucide-react": "^0.542.0",
     "next": "15.5.2",
     "next-auth": "^4.24.11",
+    "next-intl": "^4.5.5",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-markdown": "^10.1.0",
