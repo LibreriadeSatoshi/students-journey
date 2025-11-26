@@ -117,7 +117,7 @@ function validateBitcoinAddress(address) {
         expectedOutput: false
       }
     ],
-    validate: async (userCode: string, userOutput: unknown) => {
+    validate: async (userCode: string, _userOutput: unknown) => {
       try {
         // Execute user code in a safe context
         const func = new Function(userCode + '; return validateBitcoinAddress')

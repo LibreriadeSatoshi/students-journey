@@ -10,13 +10,11 @@ import ChallengeCard from "@/components/ChallengeCard"
 import CourseCard from "@/components/CourseCard"
 import UserProfile from "@/components/UserProfile"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
-import { RocketIcon, CodeIcon, ZapIcon, BookOpenIcon, UsersIcon, CalendarIcon, ArrowRightIcon, PlayIcon, GraduationCapIcon } from "lucide-react"
+import { ZapIcon, ArrowRightIcon, GraduationCapIcon } from "lucide-react"
 
 export default function Home() {
   const t = useTranslations();
   const [activeTab, setActiveTab] = useState<'challenges' | 'courses'>('challenges')
-  const beginnerChallenges = allChallenges.filter(c => c.metadata.difficulty === 'beginner')
-  const intermediateChallenges = allChallenges.filter(c => c.metadata.difficulty === 'intermediate')
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black">

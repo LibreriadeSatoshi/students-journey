@@ -101,7 +101,11 @@ export default function StorySection({ story, phase, challengeId, onComplete }: 
 
     // Use translations if available
     if (hasTranslations && index !== undefined) {
-      const translatedChars = t.raw(`challengeContent.${challengeId}.story.characters`) as any[]
+      const translatedChars = t.raw(`challengeContent.${challengeId}.story.characters`) as Array<{
+        name: string
+        role: string
+        description: string
+      }> | undefined
       if (translatedChars && translatedChars[index]) {
         displayName = translatedChars[index].name
         displayRole = translatedChars[index].role

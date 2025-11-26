@@ -11,7 +11,6 @@ interface LanguageSwitcherProps {
 
 export default function LanguageSwitcher({ variant = 'light' }: LanguageSwitcherProps) {
   const locale = useLocale()
-  const router = useRouter()
 
   const handleLanguageChange = (newLocale: Locale) => {
     if (newLocale === locale) return

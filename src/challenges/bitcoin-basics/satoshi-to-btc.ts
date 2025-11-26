@@ -118,7 +118,7 @@ console.log(satoshiToBtc(1))         // Should be 0.00000001`,
         expectedOutput: 0
       }
     ],
-    validate: async (userCode: string, userOutput: unknown) => {
+    validate: async (userCode: string, _userOutput: unknown) => {
       try {
         // Execute user code in a safe context
         const func = new Function(userCode + '; return satoshiToBtc')
