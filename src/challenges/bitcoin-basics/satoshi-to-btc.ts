@@ -11,72 +11,78 @@ export const satoshiToBtc: Challenge = {
     points: 50,
     chapterNumber: 1,
     order: 3,
-    type: 'inline' // CodeEditor only - quick practice
+    type: 'inline'
   },
   story: {
-    chapterTitle: 'El Maestro de las Unidades',
-    introduction: `En el mundo Bitcoin, las unidades son fundamentales. 🪙
+    chapterTitle: 'The Unit Conversion Challenge',
+    introduction: `Welcome to your first practical Bitcoin coding challenge!
 
-Dr. Hash te presenta tu primer desafío básico: convertir satoshis (la unidad más pequeña de Bitcoin) a BTC.`,
-    context: `Bitcoin tiene 8 decimales de precisión:
-• **1 BTC = 100,000,000 satoshis**
-• **1 satoshi = 0.00000001 BTC**
+Dr. Hash has a simple but essential task for you: understanding and converting between Bitcoin's base units. While this may seem basic, mastering unit conversions is crucial for any Bitcoin developer.`,
+    context: `In Bitcoin, the smallest unit is called a **satoshi** (named after Bitcoin's creator, Satoshi Nakamoto). One Bitcoin equals 100,000,000 satoshis.
 
-Esta conversión es esencial en cualquier aplicación Bitcoin, desde wallets hasta exchanges.`,
-    objective: `Implementa una función que convierta satoshis a BTC correctamente.
+Why is this important?
 
-**Requisitos:**
-1. Recibe un número de satoshis
-2. Retorna el equivalente en BTC con la precisión correcta
-3. Maneja números enteros y flotantes
+• Most Bitcoin transactions work with satoshis internally
+• Precision matters - floating point errors can be costly
+• Understanding units is fundamental to Bitcoin development
 
-**Ejemplos:**
-- 100,000,000 satoshis = 1.0 BTC
-- 50,000,000 satoshis = 0.5 BTC
-- 1 satoshi = 0.00000001 BTC`,
-    conclusion: `¡Excelente! Has dominado las conversiones básicas de Bitcoin.
+Your challenge is to create a function that accurately converts satoshis to BTC.`,
+    objective: `Write a JavaScript function called \`satoshiToBtc\` that:
 
-Esta función es la base para cualquier cálculo financiero en Bitcoin. ¡Dr. Hash está orgulloso de tu progreso! 🎯`,
-    narrator: 'Dr. Hash - Maestro de las Unidades Bitcoin',
+1. Takes a number of satoshis as input
+2. Returns the equivalent amount in BTC
+3. Handles precision correctly
+4. Works for all test cases
+
+Remember: 1 BTC = 100,000,000 satoshis`,
+    conclusion: `Excellent work! You've mastered Bitcoin unit conversions.
+
+This fundamental skill will serve you well throughout your Bitcoin development journey. Understanding how to work with satoshis and BTC is the foundation for handling transactions, fees, and amounts correctly.
+
+Dr. Hash is impressed! 🎓`,
+    narrator: 'Dr. Hash - Bitcoin Fundamentals Expert',
     characters: [
       {
         name: 'Dr. Hash',
-        role: 'Instructor de Fundamentos Bitcoin',
-        description: 'Un experto que enseña los conceptos básicos de Bitcoin de forma práctica y divertida.'
+        role: 'Bitcoin Fundamentals Expert',
+        description: 'Your guide to understanding the core concepts of Bitcoin development.'
       }
     ]
   },
-  content: `
-# 🪙 Satoshi to BTC Converter
+  content: `# Satoshi to BTC Converter
 
-¡Bienvenido a tu primer desafío de conversión Bitcoin! Las unidades son la base de todo.
+## The Challenge
 
-## 🎯 Tu Desafío
+Create a function that converts satoshis (the smallest Bitcoin unit) to BTC.
 
-Implementa la función \`satoshiToBtc\` que convierta satoshis a BTC.
+## Background
 
-### Información importante:
+Bitcoin uses multiple units:
+- **1 BTC** = 100,000,000 satoshis
+- **1 satoshi** = 0.00000001 BTC
 
-- **1 BTC = 100,000,000 satoshis**
-- **1 satoshi = 0.00000001 BTC**
+Your function should handle this conversion accurately.
 
-### Ejemplos:
+## Requirements
 
 \`\`\`javascript
-satoshiToBtc(100000000) // debe retornar 1.0
-satoshiToBtc(50000000)  // debe retornar 0.5
-satoshiToBtc(1)         // debe retornar 0.00000001
-satoshiToBtc(0)         // debe retornar 0
+function satoshiToBtc(satoshis) {
+  // Your code here
+}
 \`\`\`
 
-## 💡 Consejos
+### Test Cases
 
-- Usa división simple: satoshis / 100000000
-- JavaScript maneja bien los números flotantes para este caso
-- Recuerda que 1 BTC = 1e8 satoshis
+- \`satoshiToBtc(100000000)\` should return \`1.0\`
+- \`satoshiToBtc(50000000)\` should return \`0.5\`
+- \`satoshiToBtc(1)\` should return \`0.00000001\`
+- \`satoshiToBtc(0)\` should return \`0\`
 
-¡Es más simple de lo que parece! 🚀
-  `,
+## Tips
+
+- Remember: 1 BTC = 100,000,000 satoshis
+- Be careful with floating point precision
+- Handle edge cases like zero`,
   initialCode: `function satoshiToBtc(satoshis) {
   // TODO: Convert satoshis to BTC
   // Remember: 1 BTC = 100,000,000 satoshis
@@ -87,8 +93,7 @@ satoshiToBtc(0)         // debe retornar 0
 // Test your function
 console.log(satoshiToBtc(100000000)) // Should be 1.0
 console.log(satoshiToBtc(50000000))  // Should be 0.5
-console.log(satoshiToBtc(1))         // Should be 0.00000001
-`,
+console.log(satoshiToBtc(1))         // Should be 0.00000001`,
   validator: {
     language: 'javascript',
     testCases: [
@@ -179,12 +184,12 @@ console.log(satoshiToBtc(1))         // Should be 0.00000001
   },
   resources: [
     {
-      title: 'Bitcoin Units Explained',
+      title: 'Bitcoin Units - Bitcoin Wiki',
       url: 'https://en.bitcoin.it/wiki/Units',
       type: 'documentation'
     },
     {
-      title: 'Satoshi (unit)',
+      title: 'Satoshi Unit Explanation',
       url: 'https://en.bitcoin.it/wiki/Satoshi_(unit)',
       type: 'documentation'
     }
