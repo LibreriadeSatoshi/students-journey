@@ -7,6 +7,7 @@ import { allCourses, courseCategories, courseLevels, courseFormats } from '@/cou
 import ChallengeCard from '@/components/ChallengeCard'
 import CourseCard from '@/components/CourseCard'
 import UserProfile from '@/components/UserProfile'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import { CodeIcon, FilterIcon, XIcon, HomeIcon, BookOpenIcon } from 'lucide-react'
 import Image from 'next/image'
@@ -74,7 +75,10 @@ export default function ChallengesPage() {
                   Challenges
                 </Link>
               </nav>
-              <UserProfile />
+              <div className="flex items-center gap-4">
+                <LanguageSwitcher />
+                <UserProfile />
+              </div>
             </div>
           </div>
         </div>

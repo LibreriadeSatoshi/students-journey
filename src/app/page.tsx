@@ -41,8 +41,8 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <LanguageSwitcher />
-                <UserProfile />
+                <LanguageSwitcher variant="dark" />
+                <UserProfile variant="dark" />
               </div>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function Home() {
             {t('home.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
+            {/* <Link 
               href="/start" 
               className="inline-flex items-center gap-2 bg-orange-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-600 transition-all duration-300 shadow-lg transform hover:scale-105"
             >
@@ -72,10 +72,34 @@ export default function Home() {
             >
               <BookOpenIcon className="w-5 h-5" />
               {t('home.exploreChallenge')}
-            </Link>
+            </Link> */}
           </div>
         </div>
 
+        {/* Stats */}
+        {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
+            <div className="flex justify-center mb-3">
+              <CodeIcon className="w-8 h-8 text-orange-400" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-2">{allChallenges.length}</div>
+            <div className="text-gray-300">{t('home.stats.challenges')}</div>
+          </div>
+          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
+            <div className="flex justify-center mb-3">
+              <GraduationCapIcon className="w-8 h-8 text-orange-400" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-2">{allCourses.length}</div>
+            <div className="text-gray-300">{t('home.stats.courses')}</div>
+          </div>
+          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
+            <div className="flex justify-center mb-3">
+              <UsersIcon className="w-8 h-8 text-orange-400" />
+            </div>
+            <div className="text-3xl font-bold text-white mb-2">{t('home.stats.free')}</div>
+            <div className="text-gray-300">{t('home.stats.freeDescription')}</div>
+          </div>
+        </div> */}
       </section>
 
       {/* Featured Content with Tabs */}
@@ -121,14 +145,14 @@ export default function Home() {
               </div>
 
               <div className="text-center mt-8">
-                <Link 
+                {/* <Link 
                   href="/start" 
                   className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-lg transform hover:scale-105"
                 >
                   <RocketIcon className="w-5 h-5" />
                   {t('home.startFromBeginning')}
                   <ArrowRightIcon className="w-4 h-4" />
-                </Link>
+                </Link> */}
                 <div className="mt-4">
                   <Link
                     href="/challenges"

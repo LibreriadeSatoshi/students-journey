@@ -44,11 +44,11 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
       locked && 'opacity-60 cursor-not-allowed',
       !locked && !completed && 'hover:border-orange-300 hover:-translate-y-2 hover:shadow-2xl'
     )}>
-      {/* Header */}
+      {/* Header - Fixed height */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           <div className={clsx(
-            'w-3 h-3 rounded-full flex-shrink-0',
+            'w-3 h-3 rounded-full',
             categoryColors[challenge.category]
           )} />
           <div className="flex items-center gap-2">
@@ -64,21 +64,23 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
             )}
           </div>
         </div>
-        <div className="flex items-center gap-1 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium flex-shrink-0">
+        <div className="flex items-center gap-1 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
           <CrownIcon className="w-3 h-3" />
           {challenge.points} pts
         </div>
       </div>
 
-      {/* Title and Description */}
+      {/* Title - Fixed height with line clamp */}
       <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight line-clamp-2 min-h-[3.5rem]">
         {title}
       </h3>
+
+      {/* Description - Fixed height with line clamp */}
       <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed min-h-[4.5rem]">
         {description}
       </p>
 
-      {/* Metadata */}
+      {/* Metadata - Fixed layout */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className={clsx(
@@ -93,7 +95,7 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
           </div>
         </div>
         
-        <div className="text-xs text-gray-500 font-medium capitalize">
+        <div className="text-xs text-gray-500 font-medium">
           {t(`categories.${challenge.category}`)}
         </div>
       </div>
@@ -102,10 +104,10 @@ export default function ChallengeCard({ challenge, completed = false, locked = f
       <div className="flex-grow">
         {challenge.prerequisites && challenge.prerequisites.length > 0 && (
           <div className="pt-3 border-t border-gray-100">
-            <p className="text-xs text-gray-500 mb-1">Prerequisites:</p>
+            <p className="text-xs text-gray-500 mb-1">{t('challenge.prerequisites')}:</p>
             <div className="flex flex-wrap gap-1">
               {challenge.prerequisites.map((prereq) => (
-                <span 
+                <span
                   key={prereq}
                   className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
                 >
