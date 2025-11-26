@@ -3,67 +3,115 @@
 import { ChapterStory, StoryCharacter } from '@/types/challenge'
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 interface StorySectionProps {
   story: ChapterStory
   phase: 'introduction' | 'context' | 'conclusion'
+  challengeId?: string // Optional challengeId to load translated content
   onComplete?: () => void
 }
 
-export default function StorySection({ story, phase, onComplete }: StorySectionProps) {
+export default function StorySection({ story, phase, challengeId, onComplete }: StorySectionProps) {
   const { data: session } = useSession()
+  const t = useTranslations()
   const [currentSection, setCurrentSection] = useState<'introduction' | 'context' | 'objective' | 'conclusion'>(phase)
   const [isExpanded, setIsExpanded] = useState(false)
 
+  // Check if translations exist for this challenge
+  const hasTranslations = challengeId && t.has(`challengeContent.${challengeId}.story.chapterTitle`)
+
   // Replace GitHub username placeholder with actual username
   const replaceGitHubUsername = (text: string): string => {
-    const githubUsername = session?.user?.name || 'Participante'
+    const githubUsername = session?.user?.name || t('story.defaultParticipant')
     return text.replace(/\{\{GITHUB_USERNAME\}\}/g, githubUsername)
   }
 
   const getContent = () => {
     let content = ''
-    switch (currentSection) {
-      case 'introduction':
-        content = story.introduction
-        break
-      case 'context':
-        content = story.context
-        break
-      case 'objective':
-        content = story.objective
-        break
-      case 'conclusion':
-        content = story.conclusion
-        break
-      default:
-        content = story.introduction
-        break
+
+    if (hasTranslations) {
+      // Use translations if available
+      switch (currentSection) {
+        case 'introduction':
+          content = t(`challengeContent.${challengeId}.story.introduction`)
+          break
+        case 'context':
+          content = t(`challengeContent.${challengeId}.story.context`)
+          break
+        case 'objective':
+          content = t(`challengeContent.${challengeId}.story.objective`)
+          break
+        case 'conclusion':
+          content = t(`challengeContent.${challengeId}.story.conclusion`)
+          break
+        default:
+          content = t(`challengeContent.${challengeId}.story.introduction`)
+          break
+      }
+    } else {
+      // Fallback to story object
+      switch (currentSection) {
+        case 'introduction':
+          content = story.introduction
+          break
+        case 'context':
+          content = story.context
+          break
+        case 'objective':
+          content = story.objective
+          break
+        case 'conclusion':
+          content = story.conclusion
+          break
+        default:
+          content = story.introduction
+          break
+      }
     }
+
     return replaceGitHubUsername(content)
   }
 
   const getTitle = () => {
+    const chapterTitle = hasTranslations
+      ? t(`challengeContent.${challengeId}.story.chapterTitle`)
+      : story.chapterTitle
+
     switch (currentSection) {
       case 'introduction':
-        return `Capítulo: ${story.chapterTitle}`
+        return `${t('story.chapter')}: ${chapterTitle}`
       case 'context':
-        return 'Contexto'
+        return t('story.context')
       case 'objective':
-        return 'Tu Misión'
+        return t('story.mission')
       case 'conclusion':
-        return '¡Misión Completada!'
+        return t('story.missionCompleted')
       default:
-        return story.chapterTitle
+        return chapterTitle
     }
   }
 
-  const getCharacterDisplay = (character: StoryCharacter) => {
-    const displayName = replaceGitHubUsername(character.name)
-    const displayRole = replaceGitHubUsername(character.role)
-    const displayDescription = character.description ? replaceGitHubUsername(character.description) : undefined
+  const getCharacterDisplay = (character: StoryCharacter, index?: number) => {
+    let displayName = character.name
+    let displayRole = character.role
+    let displayDescription = character.description
+
+    // Use translations if available
+    if (hasTranslations && index !== undefined) {
+      const translatedChars = t.raw(`challengeContent.${challengeId}.story.characters`) as any[]
+      if (translatedChars && translatedChars[index]) {
+        displayName = translatedChars[index].name
+        displayRole = translatedChars[index].role
+        displayDescription = translatedChars[index].description
+      }
+    }
+
+    displayName = replaceGitHubUsername(displayName)
+    displayRole = replaceGitHubUsername(displayRole)
+    displayDescription = displayDescription ? replaceGitHubUsername(displayDescription) : undefined
     
     return (
       <div key={character.name} className="flex items-center space-x-3 mb-2">
@@ -96,7 +144,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
         <div className="flex items-center space-x-2">
           {!isExpanded && (
             <span className="text-xs text-orange-600 bg-orange-200 px-2 py-1 rounded-full">
-              Click para ver historia
+              {t('story.clickToSeeStory')}
             </span>
           )}
           <button className="text-orange-600 hover:text-orange-800 transition-colors">
@@ -111,10 +159,10 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
             <div className="bg-white rounded-lg p-4 border border-orange-100 shadow-sm">
               <h4 className="font-semibold text-gray-700 mb-3 flex items-center">
                 <span className="mr-2">👥</span>
-                Personajes:
+                {t('story.characters')}:
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {story.characters.map(getCharacterDisplay)}
+                {story.characters.map((char, index) => getCharacterDisplay(char, index))}
               </div>
             </div>
           )}
@@ -138,7 +186,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
           {story.narrator && (
             <div className="text-right">
               <span className="text-sm text-gray-500 italic">
-                Narrado por {story.narrator}
+                {t('story.narratedBy')} {hasTranslations && challengeId ? t(`challengeContent.${challengeId}.story.narrator`) : story.narrator}
               </span>
             </div>
           )}
@@ -149,13 +197,13 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
                 onClick={() => setCurrentSection('context')}
                 className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-orange-600 transition-colors text-sm"
               >
-                Ver Contexto
+                {t('story.viewContext')}
               </button>
               <button
                 onClick={() => setCurrentSection('objective')}
                 className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors text-sm"
               >
-                Ver Misión
+                {t('story.viewMission')}
               </button>
             </div>
           )}
@@ -165,7 +213,7 @@ export default function StorySection({ story, phase, onComplete }: StorySectionP
               onClick={onComplete}
               className="w-full bg-green-500 text-white py-3 rounded-md hover:bg-green-600 transition-colors font-semibold"
             >
-              Continuar al Siguiente Capítulo
+              {t('story.continueNextChapter')}
             </button>
           )}
         </div>
