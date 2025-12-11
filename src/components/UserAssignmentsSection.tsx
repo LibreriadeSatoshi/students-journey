@@ -7,6 +7,25 @@ import { Assignment } from '@/types/assignment'
 import { ClipboardListIcon, CrownIcon, Loader2Icon } from 'lucide-react'
 import clsx from 'clsx'
 
+interface SupabaseQueryDebug {
+  table: string
+  select: string
+  filters: Record<string, unknown>
+  orderBy: { column: string; ascending: boolean }
+  rowsReturned: number
+  durationMs: number
+  timestamp: string
+  error: string | null
+}
+
+interface UserAssignmentsResponse {
+  assignments: Assignment[]
+  authenticated: boolean
+  username?: string
+  error?: string
+  debug?: SupabaseQueryDebug
+}
+
 interface AssignmentCardProps {
   assignment: Assignment
 }
@@ -73,7 +92,11 @@ export default function UserAssignmentsSection() {
 
       try {
         const response = await fetch('/api/user-assignments')
-        const data = await response.json()
+        const data: UserAssignmentsResponse = await response.json()
+
+        if (data.debug) {
+          console.log('[Supabase Query] User assignments:', data.debug)
+        }
 
         if (data.error) {
           setError(data.error)
