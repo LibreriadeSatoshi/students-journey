@@ -11,6 +11,7 @@ import CourseCard from "@/components/CourseCard"
 import UserProfile from "@/components/UserProfile"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { ZapIcon, ArrowRightIcon, GraduationCapIcon } from "lucide-react"
+import UserAssignmentsSection from "@/components/UserAssignmentsSection"
 
 export default function Home() {
   const t = useTranslations();
@@ -99,6 +100,9 @@ export default function Home() {
           </div>
         </div> */}
       </section>
+
+      {/* User Assigned Challenges - Only shows when logged in and has assignments */}
+      <UserAssignmentsSection />
 
       {/* Featured Content with Tabs */}
       <section className="container mx-auto px-6 pb-16">
