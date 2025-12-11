@@ -14,6 +14,15 @@ interface GitHubUser {
 
 export async function GET() {
   try {
+    // Check if Supabase is configured
+    if (!supabase) {
+      return NextResponse.json({
+        assignments: [],
+        authenticated: false,
+        error: 'Supabase not configured'
+      })
+    }
+
     const session = await getServerSession(authOptions)
     
     if (!session) {
