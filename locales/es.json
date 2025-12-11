@@ -26,8 +26,9 @@
       "year": "2025",
       "yearDescription": "Aplicaciones Abiertas hasta el 15 Oct. 2025"
     },
-    "featuredChallenges": "Desafíos Destacados",
-    "featuredCourses": "Cursos Destacados",
+        "featuredChallenges": "Desafíos Destacados",
+        "featuredCourses": "Cursos Destacados",
+        "yourAssignments": "Tus Desafíos Asignados",
     "beginnerLevel": "Nivel Principiante",
     "intermediateLevel": "Nivel Intermedio",
     "startFromBeginning": "Comenzar Desde el Inicio",
