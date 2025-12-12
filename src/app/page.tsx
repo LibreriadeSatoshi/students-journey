@@ -12,6 +12,7 @@ import UserProfile from "@/components/UserProfile"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { ZapIcon, ArrowRightIcon, GraduationCapIcon } from "lucide-react"
 import UserAssignmentsSection from "@/components/UserAssignmentsSection"
+import UserDashboard from "@/components/UserDashboard"
 
 export default function Home() {
   const t = useTranslations();
@@ -48,58 +49,8 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="container mx-auto px-6 py-16">
-        <div className="text-center text-white mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white to-orange-300 bg-clip-text text-transparent">
-            {t('home.title')}
-          </h2>
-          <p className="text-xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
-            {t('home.subtitle')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {/* <Link 
-              href="/start" 
-              className="inline-flex items-center gap-2 bg-orange-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-600 transition-all duration-300 shadow-lg transform hover:scale-105"
-            >
-              <RocketIcon className="w-5 h-5" />
-              {t('home.acceptChallenge')}
-            </Link>
-            <Link
-              href="/challenges"
-              className="inline-flex items-center gap-2 bg-white/10 text-white px-8 py-4 rounded-lg font-semibold border border-white/20 hover:bg-white/20 transition-all duration-300"
-            >
-              <BookOpenIcon className="w-5 h-5" />
-              {t('home.exploreChallenge')}
-            </Link> */}
-          </div>
-        </div>
-
-        {/* Stats */}
-        {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
-            <div className="flex justify-center mb-3">
-              <CodeIcon className="w-8 h-8 text-orange-400" />
-            </div>
-            <div className="text-3xl font-bold text-white mb-2">{allChallenges.length}</div>
-            <div className="text-gray-300">{t('home.stats.challenges')}</div>
-          </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
-            <div className="flex justify-center mb-3">
-              <GraduationCapIcon className="w-8 h-8 text-orange-400" />
-            </div>
-            <div className="text-3xl font-bold text-white mb-2">{allCourses.length}</div>
-            <div className="text-gray-300">{t('home.stats.courses')}</div>
-          </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-orange-500/50 transition-colors">
-            <div className="flex justify-center mb-3">
-              <UsersIcon className="w-8 h-8 text-orange-400" />
-            </div>
-            <div className="text-3xl font-bold text-white mb-2">{t('home.stats.free')}</div>
-            <div className="text-gray-300">{t('home.stats.freeDescription')}</div>
-          </div>
-        </div> */}
-      </section>
+      {/* User Dashboard - Only shows when logged in */}
+      <UserDashboard />
 
       {/* User Assigned Challenges - Only shows when logged in and has assignments */}
       <UserAssignmentsSection />
