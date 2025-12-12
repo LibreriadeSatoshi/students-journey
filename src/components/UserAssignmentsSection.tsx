@@ -155,11 +155,6 @@ export default function UserAssignmentsSection() {
     )
   }
 
-  // Don't render if no assignments
-  if (assignments.length === 0) {
-    return null
-  }
-
   return (
     <section className="container mx-auto px-6 pb-8">
       <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
@@ -167,12 +162,20 @@ export default function UserAssignmentsSection() {
           <ClipboardListIcon className="w-6 h-6 text-blue-500" />
           <h3 className="text-2xl font-bold text-gray-900">{t('home.yourAssignments')}</h3>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {assignments.map((assignment) => (
-            <AssignmentCard key={assignment.id} assignment={assignment} />
-          ))}
-        </div>
+
+        {assignments.length === 0 ? (
+          <div className="text-center py-12">
+            <ClipboardListIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <p className="text-gray-500 text-lg">No tienes desafíos asignados todavía</p>
+            <p className="text-gray-400 text-sm mt-2">Tus desafíos de GitHub Classroom aparecerán aquí</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {assignments.map((assignment) => (
+              <AssignmentCard key={assignment.id} assignment={assignment} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
