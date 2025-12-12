@@ -3,6 +3,7 @@ export interface UserStats {
   coursesCompleted: number
   totalCommits: number
   averageCommitsPerChallenge: number
+  accumulatedPoints: number
 }
 
 export interface CommitStreak {
@@ -35,7 +36,8 @@ export const MOCK_DASHBOARD_DATA: UserDashboardData = {
     challengesCompleted: 12,
     coursesCompleted: 3,
     totalCommits: 96,
-    averageCommitsPerChallenge: 8
+    averageCommitsPerChallenge: 8,
+    accumulatedPoints: 1250
   },
   streak: {
     currentStreak: 7,

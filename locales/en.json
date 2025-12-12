@@ -265,6 +265,8 @@
     "avgCommits": "Avg commits",
     "completed": "completed",
     "total": "total",
-    "perChallenge": "per challenge"
+    "perChallenge": "per challenge",
+    "points": "Points",
+    "claimSats": "Claim your sats"
   }
 }
