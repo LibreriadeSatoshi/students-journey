@@ -250,5 +250,21 @@
       "title": "Lightning Invoice Parser",
       "description": "Parse and decode Lightning Network payment invoices (BOLT11)"
     }
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}!",
+    "subtitle": "Challenge platform for Bitcoin developers",
+    "daysWithCommits": "days with commits",
+    "newRecord": "new record!",
+    "last30Days": "Last 30 days",
+    "less": "Less",
+    "more": "More",
+    "challenges": "Challenges",
+    "courses": "Courses",
+    "commits": "Commits",
+    "avgCommits": "Avg commits",
+    "completed": "completed",
+    "total": "total",
+    "perChallenge": "per challenge"
   }
 }

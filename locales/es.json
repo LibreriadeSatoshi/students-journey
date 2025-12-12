@@ -377,5 +377,21 @@
         }
       ]
     }
+  },
+  "dashboard": {
+    "welcome": "Bienvenido, {name}!",
+    "subtitle": "Plataforma de desafios para desarrolladores Bitcoin",
+    "daysWithCommits": "dias con commits",
+    "newRecord": "nuevo record!",
+    "last30Days": "Ultimos 30 dias",
+    "less": "Menos",
+    "more": "Mas",
+    "challenges": "Challenges",
+    "courses": "Cursos",
+    "commits": "Commits",
+    "avgCommits": "Media commits",
+    "completed": "completados",
+    "total": "totales",
+    "perChallenge": "por challenge"
   }
 }
