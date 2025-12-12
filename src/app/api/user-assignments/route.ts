@@ -32,7 +32,7 @@ export async function GET() {
         authenticated: false,
         error: 'Supabase not configured',
         debug: {
-          table: 'zzz_assignments',
+          table: 'zzz_grades_v2',
           select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
           filters: {},
           orderBy: { column: 'updated_at', ascending: false },
@@ -51,7 +51,7 @@ export async function GET() {
         assignments: [],
         authenticated: false,
         debug: {
-          table: 'zzz_assignments',
+          table: 'zzz_grades_v2',
           select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
           filters: {},
           orderBy: { column: 'updated_at', ascending: false },
@@ -71,7 +71,7 @@ export async function GET() {
         authenticated: true,
         error: 'GitHub username not found in session',
         debug: {
-          table: 'zzz_assignments',
+          table: 'zzz_grades_v2',
           select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
           filters: {},
           orderBy: { column: 'updated_at', ascending: false },
@@ -85,14 +85,14 @@ export async function GET() {
 
     const startTime = Date.now()
     const { data, error } = await supabase
-      .from('zzz_assignments')
+      .from('zzz_grades_v2')
       .select('id, id_old, github_username, assignment_name, points_awarded, updated_at')
       .eq('github_username', githubUsername)
       .order('updated_at', { ascending: false })
     const durationMs = Date.now() - startTime
 
     const debugInfo: SupabaseQueryDebug = {
-      table: 'zzz_assignments',
+      table: 'zzz_grades_v2',
       select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
       filters: { github_username: githubUsername },
       orderBy: { column: 'updated_at', ascending: false },
@@ -127,7 +127,7 @@ export async function GET() {
       error: 'Internal server error',
       details: error instanceof Error ? error.message : 'Unknown error',
       debug: {
-        table: 'zzz_assignments',
+        table: 'zzz_grades_v2',
         select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
         filters: {},
         orderBy: { column: 'updated_at', ascending: false },
