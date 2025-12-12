@@ -40,7 +40,7 @@ export const MOCK_DASHBOARD_DATA: UserDashboardData = {
     accumulatedPoints: 1250
   },
   streak: {
-    currentStreak: 7,
+    currentStreak: 15,
     isNewRecord: true
   },
   levelProgress: {

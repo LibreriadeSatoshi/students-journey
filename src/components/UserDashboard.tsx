@@ -109,7 +109,7 @@ function ActivityHeatmap({ data }: ActivityHeatmapProps) {
   const t = useTranslations('dashboard')
   
   const levelColors = {
-    0: 'bg-gray-100',
+    0: 'bg-gray-300',
     1: 'bg-orange-100',
     2: 'bg-orange-300',
     3: 'bg-orange-500',
