@@ -392,6 +392,8 @@
     "avgCommits": "Media commits",
     "completed": "completados",
     "total": "totales",
-    "perChallenge": "por challenge"
+    "perChallenge": "por challenge",
+    "points": "Puntos",
+    "claimSats": "Reclama tus sats"
   }
 }

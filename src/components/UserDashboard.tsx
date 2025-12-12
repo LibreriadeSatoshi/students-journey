@@ -2,7 +2,8 @@
 
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
-import { ZapIcon, GraduationCapIcon, GitCommitIcon, BarChart3Icon } from 'lucide-react'
+import Link from 'next/link'
+import { ZapIcon, GraduationCapIcon, GitCommitIcon, BarChart3Icon, CoinsIcon } from 'lucide-react'
 import { UserDashboardData, MOCK_DASHBOARD_DATA } from '@/types/dashboard'
 
 interface UserDashboardProps {
@@ -25,6 +26,34 @@ function StatCard({ icon, label, value, subtitle }: StatCardProps) {
       </div>
       <div className="text-4xl font-bold text-gray-900 mb-1">{value}</div>
       <div className="text-sm text-gray-500">{subtitle}</div>
+    </div>
+  )
+}
+
+interface PointsCardProps {
+  icon: React.ReactNode
+  label: string
+  value: number
+  buttonText: string
+  buttonUrl: string
+}
+
+function PointsCard({ icon, label, value, buttonText, buttonUrl }: PointsCardProps) {
+  return (
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
+      <div className="flex items-center gap-2 text-gray-600 mb-2">
+        {icon}
+        <span className="font-medium">{label}</span>
+      </div>
+      <div className="text-4xl font-bold text-gray-900 mb-3">{value}</div>
+      <Link
+        href={buttonUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center justify-center w-full px-4 py-2 bg-orange-500 text-white text-sm font-medium rounded-lg hover:bg-orange-600 transition-colors"
+      >
+        {buttonText}
+      </Link>
     </div>
   )
 }
@@ -162,7 +191,7 @@ export default function UserDashboard({ data }: UserDashboardProps) {
           <ActivityHeatmap data={dashboardData.activityHeatmap} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           <StatCard
             icon={<ZapIcon className="w-5 h-5 text-yellow-500" />}
             label={t('challenges')}
@@ -186,6 +215,13 @@ export default function UserDashboard({ data }: UserDashboardProps) {
             label={t('avgCommits')}
             value={dashboardData.stats.averageCommitsPerChallenge}
             subtitle={t('perChallenge')}
+          />
+          <PointsCard
+            icon={<CoinsIcon className="w-5 h-5 text-orange-500" />}
+            label={t('points')}
+            value={dashboardData.stats.accumulatedPoints}
+            buttonText={t('claimSats')}
+            buttonUrl="https://belewa.netlify.app/welcome"
           />
         </div>
       </div>
