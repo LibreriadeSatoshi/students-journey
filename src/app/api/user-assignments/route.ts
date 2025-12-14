@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
-import { Assignment } from '@/types/assignment'
+import { AssignmentAttemptStats } from '@/types/assignment'
 
 interface GitHubUser {
   name?: string | null
@@ -13,10 +13,8 @@ interface GitHubUser {
 }
 
 export interface SupabaseQueryDebug {
-  table: string
-  select: string
+  query: string
   filters: Record<string, unknown>
-  orderBy: { column: string; ascending: boolean }
   rowsReturned: number
   durationMs: number
   timestamp: string
@@ -25,17 +23,14 @@ export interface SupabaseQueryDebug {
 
 export async function GET() {
   try {
-    // Check if Supabase is configured
     if (!supabase) {
       return NextResponse.json({
         assignments: [],
         authenticated: false,
         error: 'Supabase not configured',
         debug: {
-          table: 'zzz_grades_v2',
-          select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
+          query: 'get_user_assignment_stats',
           filters: {},
-          orderBy: { column: 'updated_at', ascending: false },
           rowsReturned: 0,
           durationMs: 0,
           timestamp: new Date().toISOString(),
@@ -51,10 +46,8 @@ export async function GET() {
         assignments: [],
         authenticated: false,
         debug: {
-          table: 'zzz_grades_v2',
-          select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
+          query: 'get_user_assignment_stats',
           filters: {},
-          orderBy: { column: 'updated_at', ascending: false },
           rowsReturned: 0,
           durationMs: 0,
           timestamp: new Date().toISOString(),
@@ -71,10 +64,8 @@ export async function GET() {
         authenticated: true,
         error: 'GitHub username not found in session',
         debug: {
-          table: 'zzz_grades_v2',
-          select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
+          query: 'get_user_assignment_stats',
           filters: {},
-          orderBy: { column: 'updated_at', ascending: false },
           rowsReturned: 0,
           durationMs: 0,
           timestamp: new Date().toISOString(),
@@ -84,18 +75,16 @@ export async function GET() {
     }
 
     const startTime = Date.now()
-    const { data, error } = await supabase
-      .from('zzz_grades_v2')
-      .select('id, id_old, github_username, assignment_name, points_awarded, updated_at')
-      .eq('github_username', githubUsername)
-      .order('updated_at', { ascending: false })
+    
+    const { data, error } = await supabase.rpc('get_user_assignment_stats', {
+      p_github_username: githubUsername
+    })
+    
     const durationMs = Date.now() - startTime
 
     const debugInfo: SupabaseQueryDebug = {
-      table: 'zzz_grades_v2',
-      select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
+      query: 'get_user_assignment_stats',
       filters: { github_username: githubUsername },
-      orderBy: { column: 'updated_at', ascending: false },
       rowsReturned: data?.length ?? 0,
       durationMs,
       timestamp: new Date().toISOString(),
@@ -112,7 +101,7 @@ export async function GET() {
       }, { status: 500 })
     }
 
-    const assignments: Assignment[] = data || []
+    const assignments: AssignmentAttemptStats[] = data || []
 
     return NextResponse.json({
       assignments,
@@ -127,10 +116,8 @@ export async function GET() {
       error: 'Internal server error',
       details: error instanceof Error ? error.message : 'Unknown error',
       debug: {
-        table: 'zzz_grades_v2',
-        select: 'id, id_old, github_username, assignment_name, points_awarded, updated_at',
+        query: 'get_user_assignment_stats',
         filters: {},
-        orderBy: { column: 'updated_at', ascending: false },
         rowsReturned: 0,
         durationMs: 0,
         timestamp: new Date().toISOString(),
