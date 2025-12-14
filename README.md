@@ -33,7 +33,7 @@ B4OS Challenges & Courses is a modern web platform for learning Bitcoin and Ligh
 
 ```bash
 # Clone repository
-git clone https://github.com/kleysc/landing-challenges.git
+git clone https://github.com/LibreriadeSatoshi/students-journey
 cd landing-challenges
 
 # Install dependencies
