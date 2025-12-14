@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
-import { supabase } from '@/lib/supabase'
+import { supabaseAdmin } from '@/lib/supabase'
 import { AssignmentAttemptStats } from '@/types/assignment'
 
 interface GitHubUser {
@@ -23,18 +23,18 @@ export interface SupabaseQueryDebug {
 
 export async function GET() {
   try {
-    if (!supabase) {
+    if (!supabaseAdmin) {
       return NextResponse.json({
         assignments: [],
         authenticated: false,
-        error: 'Supabase not configured',
+        error: 'Supabase service role not configured',
         debug: {
           query: 'get_user_assignment_stats',
           filters: {},
           rowsReturned: 0,
           durationMs: 0,
           timestamp: new Date().toISOString(),
-          error: 'Supabase not configured'
+          error: 'Supabase service role not configured'
         } as SupabaseQueryDebug
       })
     }
@@ -76,7 +76,7 @@ export async function GET() {
 
     const startTime = Date.now()
     
-    const { data, error } = await supabase.rpc('get_user_assignment_stats', {
+    const { data, error } = await supabaseAdmin.rpc('get_user_assignment_stats', {
       p_github_username: githubUsername
     })
     
