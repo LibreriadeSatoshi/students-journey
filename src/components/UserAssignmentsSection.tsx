@@ -3,15 +3,13 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
-import { Assignment } from '@/types/assignment'
-import { ClipboardListIcon, CrownIcon, Loader2Icon } from 'lucide-react'
+import { AssignmentAttemptStats } from '@/types/assignment'
+import { ClipboardListIcon, CrownIcon, Loader2Icon, ExternalLinkIcon, CheckCircleIcon, XCircleIcon, TargetIcon } from 'lucide-react'
 import clsx from 'clsx'
 
 interface SupabaseQueryDebug {
-  table: string
-  select: string
+  query: string
   filters: Record<string, unknown>
-  orderBy: { column: string; ascending: boolean }
   rowsReturned: number
   durationMs: number
   timestamp: string
@@ -19,7 +17,7 @@ interface SupabaseQueryDebug {
 }
 
 interface UserAssignmentsResponse {
-  assignments: Assignment[]
+  assignments: AssignmentAttemptStats[]
   authenticated: boolean
   username?: string
   error?: string
@@ -27,19 +25,35 @@ interface UserAssignmentsResponse {
 }
 
 interface AssignmentCardProps {
-  assignment: Assignment
+  assignment: AssignmentAttemptStats
 }
 
 function AssignmentCard({ assignment }: AssignmentCardProps) {
-  const points = Number(assignment.points_awarded ?? 0)
+  const points = Number(assignment.points_available ?? 0)
   const hasPoints = !isNaN(points) && points > 0
+  const successRate = assignment.success_rate_percentage ?? 0
+  const isSuccessful = assignment.successful_attempts > 0
+
+  const getSuccessRateColor = (rate: number) => {
+    if (rate >= 80) return 'text-green-600'
+    if (rate >= 50) return 'text-yellow-600'
+    return 'text-red-600'
+  }
+
+  const getSuccessRateBgColor = (rate: number) => {
+    if (rate >= 80) return 'bg-green-100'
+    if (rate >= 50) return 'bg-yellow-100'
+    return 'bg-red-100'
+  }
 
   return (
     <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-200 hover:border-orange-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full">
-      {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 rounded-full bg-blue-500" />
+          <div className={clsx(
+            'w-3 h-3 rounded-full',
+            isSuccessful ? 'bg-green-500' : 'bg-yellow-500'
+          )} />
         </div>
         {hasPoints && (
           <div className="flex items-center gap-1 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
@@ -49,28 +63,63 @@ function AssignmentCard({ assignment }: AssignmentCardProps) {
         )}
       </div>
 
-      {/* Title */}
       <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight line-clamp-2 min-h-[3.5rem]">
-        {assignment.assignment_name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+        {assignment.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
       </h3>
 
-      {/* Description placeholder */}
-      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed min-h-[4.5rem]">
-        Desafío asignado desde GitHub Classroom
-      </p>
+      <div className="grid grid-cols-3 gap-2 mb-4">
+        <div className="text-center p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-center gap-1 text-gray-600 mb-1">
+            <TargetIcon className="w-3 h-3" />
+          </div>
+          <div className="text-lg font-bold text-gray-900">{assignment.total_attempts}</div>
+          <div className="text-xs text-gray-500">Intentos</div>
+        </div>
+        <div className="text-center p-2 bg-green-50 rounded-lg">
+          <div className="flex items-center justify-center gap-1 text-green-600 mb-1">
+            <CheckCircleIcon className="w-3 h-3" />
+          </div>
+          <div className="text-lg font-bold text-green-600">{assignment.successful_attempts}</div>
+          <div className="text-xs text-gray-500">Exitosos</div>
+        </div>
+        <div className="text-center p-2 bg-red-50 rounded-lg">
+          <div className="flex items-center justify-center gap-1 text-red-600 mb-1">
+            <XCircleIcon className="w-3 h-3" />
+          </div>
+          <div className="text-lg font-bold text-red-600">{assignment.failed_attempts}</div>
+          <div className="text-xs text-gray-500">Fallidos</div>
+        </div>
+      </div>
 
-      {/* Metadata */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-4">
+        <span className={clsx(
+          'px-3 py-1 rounded-full text-sm font-medium',
+          getSuccessRateBgColor(successRate),
+          getSuccessRateColor(successRate)
+        )}>
+          {successRate.toFixed(0)}% Tasa de éxito
+        </span>
         <span className={clsx(
           'px-2 py-1 rounded-full text-xs font-medium border',
-          hasPoints ? 'bg-green-100 text-green-800 border-green-200' : 'bg-yellow-100 text-yellow-800 border-yellow-200'
+          isSuccessful ? 'bg-green-100 text-green-800 border-green-200' : 'bg-yellow-100 text-yellow-800 border-yellow-200'
         )}>
-          {hasPoints ? 'Completado' : 'Pendiente'}
+          {isSuccessful ? 'Completado' : 'Pendiente'}
         </span>
       </div>
 
-      {/* Flex grow to maintain consistent card height */}
       <div className="flex-grow" />
+
+      {assignment.repo_url && (
+        <a
+          href={assignment.repo_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 w-full px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors mt-4"
+        >
+          <ExternalLinkIcon className="w-4 h-4" />
+          Ver Repositorio
+        </a>
+      )}
     </div>
   )
 }
@@ -78,7 +127,7 @@ function AssignmentCard({ assignment }: AssignmentCardProps) {
 export default function UserAssignmentsSection() {
   const { data: session, status } = useSession()
   const t = useTranslations()
-  const [assignments, setAssignments] = useState<Assignment[]>([])
+  const [assignments, setAssignments] = useState<AssignmentAttemptStats[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -171,8 +220,8 @@ export default function UserAssignmentsSection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {assignments.map((assignment) => (
-              <AssignmentCard key={assignment.id} assignment={assignment} />
+            {assignments.map((assignment, index) => (
+              <AssignmentCard key={`${assignment.name}-${index}`} assignment={assignment} />
             ))}
           </div>
         )}
