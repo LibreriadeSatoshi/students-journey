@@ -3,11 +3,97 @@
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
+import { useEffect, useState, useCallback } from 'react'
 import { ZapIcon, GraduationCapIcon, GitCommitIcon, BarChart3Icon, CoinsIcon } from 'lucide-react'
 import { UserDashboardData, MOCK_DASHBOARD_DATA } from '@/types/dashboard'
 
 interface UserDashboardProps {
   data?: UserDashboardData
+}
+
+interface DashboardApiResponse {
+  data?: UserDashboardData
+  error?: string
+  authenticated: boolean
+}
+
+function useDashboardData(initialData?: UserDashboardData) {
+  const { data: session, status } = useSession()
+  const [dashboardData, setDashboardData] = useState<UserDashboardData | null>(initialData || null)
+  const [isLoading, setIsLoading] = useState(!initialData)
+  const [error, setError] = useState<string | null>(null)
+
+  const fetchDashboardData = useCallback(async () => {
+    if (status !== 'authenticated' || !session) {
+      return
+    }
+
+    try {
+      setIsLoading(true)
+      setError(null)
+      
+      const response = await fetch('/api/dashboard')
+      const result: DashboardApiResponse = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to fetch dashboard data')
+      }
+
+      if (result.data) {
+        setDashboardData(result.data)
+      } else {
+        setDashboardData(MOCK_DASHBOARD_DATA)
+      }
+    } catch (err) {
+      console.error('Error fetching dashboard data:', err)
+      setError(err instanceof Error ? err.message : 'Unknown error')
+      setDashboardData(MOCK_DASHBOARD_DATA)
+    } finally {
+      setIsLoading(false)
+    }
+  }, [session, status])
+
+  useEffect(() => {
+    if (initialData) {
+      setDashboardData(initialData)
+      setIsLoading(false)
+      return
+    }
+
+    fetchDashboardData()
+  }, [initialData, fetchDashboardData])
+
+  return { dashboardData, isLoading, error, isAuthenticated: status === 'authenticated' && !!session }
+}
+
+function DashboardSkeleton() {
+  return (
+    <section className="container mx-auto px-6 py-8">
+      <div className="bg-gradient-to-br from-slate-50 to-gray-100 rounded-2xl p-8 shadow-sm">
+        <div className="animate-pulse">
+          <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+          <div className="h-4 bg-gray-200 rounded w-96 mb-8"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="bg-white rounded-xl p-6 h-32"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function DashboardError({ error }: { error: string | null }) {
+  return (
+    <section className="container mx-auto px-6 py-8">
+      <div className="bg-gradient-to-br from-slate-50 to-gray-100 rounded-2xl p-8 shadow-sm">
+        <div className="text-center text-gray-500">
+          {error ? `Error: ${error}` : 'No dashboard data available'}
+        </div>
+      </div>
+    </section>
+  )
 }
 
 interface StatCardProps {
@@ -145,19 +231,23 @@ function ActivityHeatmap({ data }: ActivityHeatmapProps) {
 }
 
 export default function UserDashboard({ data }: UserDashboardProps) {
-  const { data: session, status } = useSession()
+  const { data: session } = useSession()
   const t = useTranslations('dashboard')
+  const { dashboardData, isLoading, error, isAuthenticated } = useDashboardData(data)
 
-  if (status === 'loading') {
+  if (isLoading) {
+    return <DashboardSkeleton />
+  }
+
+  if (!isAuthenticated) {
     return null
   }
 
-  if (!session) {
-    return null
+  if (!dashboardData) {
+    return <DashboardError error={error} />
   }
 
-  const dashboardData = data || MOCK_DASHBOARD_DATA
-  const displayName = session.user?.name || dashboardData.userName
+  const displayName = session?.user?.name || dashboardData.userName
 
   return (
     <section className="container mx-auto px-6 py-8">
