@@ -1,0 +1,88 @@
+'use client'
+
+import { useSession, signIn, signOut } from 'next-auth/react'
+import { useState } from 'react'
+import { UserIcon, LogOutIcon, GithubIcon } from 'lucide-react'
+import Image from 'next/image'
+
+interface UserProfileProps {
+  variant?: 'light' | 'dark'
+}
+
+export default function UserProfile({ variant = 'light' }: UserProfileProps) {
+  const { data: session, status } = useSession()
+  const [isOpen, setIsOpen] = useState(false)
+  const [isSigningIn, setIsSigningIn] = useState(false)
+
+  const isDark = variant === 'dark'
+
+  if (status === 'loading') {
+    return (
+      <div className="w-8 h-8 bg-gray-200 rounded-full animate-pulse"></div>
+    )
+  }
+
+  if (!session) {
+    return (
+      <button
+        onClick={() => {
+          setIsSigningIn(true)
+          signIn('github')
+        }}
+        disabled={isSigningIn}
+        className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg transition-colors"
+      >
+        <GithubIcon className="w-4 h-4" />
+        {isSigningIn ? 'Redirecting to GitHub...' : 'Sign In'}
+      </button>
+    )
+  }
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+          isDark ? 'hover:bg-white/10' : 'hover:bg-gray-50'
+        }`}
+      >
+        {session.user?.image ? (
+          <Image
+            src={session.user.image}
+            alt={session.user.name || 'User'}
+            width={32}
+            height={32}
+            className={`w-8 h-8 rounded-full border-2 ${
+              isDark ? 'border-white/20' : 'border-gray-200'
+            }`}
+          />
+        ) : (
+          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+            isDark ? 'bg-white/20' : 'bg-gray-200'
+          }`}>
+            <UserIcon className={`w-4 h-4 ${isDark ? 'text-white' : 'text-gray-600'}`} />
+          </div>
+        )}
+        <span className={`text-sm font-medium ${isDark ? 'text-white' : 'text-gray-900'}`}>
+          {session.user?.name || 'User'}
+        </span>
+      </button>
+
+      {isOpen && (
+        <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+          <div className="px-4 py-2 border-b border-gray-100">
+            <p className="text-sm font-medium text-gray-900">{session.user?.name}</p>
+            <p className="text-xs text-gray-500">{session.user?.email}</p>
+          </div>
+          <button
+            onClick={() => signOut()}
+            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+          >
+            <LogOutIcon className="w-4 h-4" />
+            Sign Out
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}

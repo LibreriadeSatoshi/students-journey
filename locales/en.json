@@ -1,0 +1,272 @@
+{
+  "common": {
+    "appName": "B4OS Students Journey",
+    "appSubtitle": "Challenges & Courses",
+    "developerJourney": "Developer Journey",
+    "home": "Home",
+    "challenges": "Challenges",
+    "courses": "Courses",
+    "points": "pts",
+    "min": "min",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "user": "User",
+    "poweredBy": "Powered by Bitcoin ⚡"
+  },
+  "home": {
+    "title": "Bitcoin 4 Open Source",
+    "subtitle": "Challenge platform for the B4OS program. Demonstrate your skills through practical Bitcoin and Lightning Network programming challenges. We're looking for developers passionate about Bitcoin and Lightning Network who are willing to contribute to the Bitcoin ecosystem.",
+    "acceptChallenge": "Accept the Challenge",
+    "exploreChallenge": "Explore Challenges",
+    "stats": {
+      "challenges": "Challenges",
+      "courses": "Courses",
+      "free": "Free",
+      "freeDescription": "Free Bitcoin technical training program for developers",
+      "year": "2025",
+      "yearDescription": "Applications Open until Oct 15, 2025"
+    },
+        "featuredChallenges": "Featured Challenges",
+        "featuredCourses": "Featured Courses",
+        "yourAssignments": "Your Assigned Challenges",
+    "beginnerLevel": "Beginner Level",
+    "intermediateLevel": "Intermediate Level",
+    "startFromBeginning": "Start From the Beginning",
+    "exploreAllChallenges": "Explore all challenges",
+    "footer": {
+      "title": "B4OS Challenges & Courses",
+      "subtitle": "Built by developers, for the Bitcoin ecosystem. Good luck!"
+    }
+  },
+  "start": {
+    "progress": "Step {current} of {total}",
+    "steps": {
+      "welcome": {
+        "title": "Welcome to the Bitcoin Future",
+        "content": "The year is 2025. Bitcoin has evolved beyond what Satoshi could have imagined. The ecosystem needs developers who master both the base layer and Lightning Network.",
+        "action": "Continue"
+      },
+      "program": {
+        "title": "The B4OS Program",
+        "content": "B4OS 2025 is the most selective program for Bitcoin developers. Only the best pass the technical tests. Your adventure begins in our state-of-the-art virtual laboratory.",
+        "action": "Explore Laboratory"
+      },
+      "mentor": {
+        "title": "Your Mentor Awaits",
+        "content": "Dr. Hash, our cryptography specialist, already has the first challenges prepared. Lightning Lily awaits in the Layer 2 area. Time is limited... are you ready?",
+        "action": "Begin Adventure"
+      }
+    },
+    "stats": {
+      "challenges": "Technical Challenges",
+      "concepts": "Bitcoin Concepts",
+      "opportunities": "Opportunities"
+    },
+    "backToHome": "Back to Home",
+    "skipIntro": "Skip introduction",
+    "footer": "B4OS Challenges & Courses 2025"
+  },
+  "challenges": {
+    "pageTitle": "Learning Path",
+    "pageDescription": "Master Bitcoin and Lightning Network development through practical programming challenges, self-paced courses, and cohort-based learning. Build real-world skills needed for the B4OS program.",
+    "filters": {
+      "title": "Filter Challenges",
+      "filterCourses": "Filter Courses",
+      "category": "Category",
+      "difficulty": "Difficulty",
+      "level": "Level",
+      "format": "Format",
+      "allCategories": "All Categories",
+      "allDifficulties": "All Difficulties",
+      "allLevels": "All Levels",
+      "allFormats": "All Formats",
+      "showing": "Showing {count} challenge",
+      "showingPlural": "Showing {count} challenges",
+      "showingCourse": "Showing {count} course",
+      "showingCoursePlural": "Showing {count} courses",
+      "clearFilters": "Clear filters"
+    },
+    "tabs": {
+      "challenges": "Challenges ({count})",
+      "courses": "Courses ({count})"
+    },
+    "empty": {
+      "noChallenges": "No challenges found",
+      "noCourses": "No courses found",
+      "adjustFilters": "Try adjusting your filters to see more challenges.",
+      "adjustFiltersCourses": "Try adjusting your filters to see more courses."
+    },
+    "backToChallenges": "Back to Challenges",
+    "prerequisites": "Prerequisites"
+  },
+  "challenge": {
+    "helpfulResources": "Helpful Resources",
+    "interactiveChallenge": "Interactive Code Challenge",
+    "interactiveChallengeDescription": "Complete the challenge by writing code in the editor below and testing your solution.",
+    "prerequisites": "Prerequisites"
+  },
+  "github": {
+    "continueWorking": "Continue Working on GitHub",
+    "startWorking": "Start Working on GitHub",
+    "goToRepository": "Go to Your Repository",
+    "verifyingAccess": "Verifying access...",
+    "templateRepository": "Template Repository",
+    "testResults": "Test Results",
+    "testsPassed": "Tests Passed!",
+    "testsFailed": "Tests Failed",
+    "testsPassedDescription": "Congratulations! All tests have passed successfully.",
+    "testsFailedDescription": "Some tests did not pass. Review the errors below.",
+    "score": "Score",
+    "githubLink": "GitHub",
+    "testFailures": "Test Failures",
+    "errorSummary": "Error Summary:",
+    "viewFullLogs": "View Full Logs",
+    "challengeInstructions": "Challenge Instructions",
+    "challengeInstructionsFromGitHub": "Challenge Instructions (from GitHub)",
+    "challengeInstructionsFallback": "Challenge Instructions (Fallback)",
+    "viewOnGitHub": "View on GitHub",
+    "readyForFirstCommit": "Ready for your first commit!",
+    "makeFirstCommit": "Make your first commit to your repository to start working on the challenges.",
+    "previousRuns": "Previous Runs",
+    "hidePreviousRuns": "Hide Previous Runs",
+    "showPreviousRuns": "Show Previous Runs",
+    "noTestResults": "No test results yet.",
+    "triggerAutograding": "Make your first commit to your repository to trigger autograding tests.",
+    "totalTestRuns": "Total test runs:",
+    "noAutogradingWorkflows": "No autograding workflows configured.",
+    "testsAvailableAfterCommit": "Tests will be available once you make your first commit.",
+    "lastUpdated": "Last updated:",
+    "signInRequired": "Please sign in to access GitHub integration features.",
+    "loadingContent": "Loading challenge content from GitHub...",
+    "integrationError": "GitHub Integration Error:",
+    "showingFallback": "Showing fallback content instead.",
+    "repositoryExists": "Your personal repository is ready. Click below to continue working on your assignment.",
+    "acceptAssignment": "Click the link below to accept the assignment and create your personal repository fork.",
+    "latest": "Latest",
+    "runNumber": "Run #",
+    "readme": {
+      "title": "Programming Puzzle Party",
+      "welcome": "Welcome to Programming Puzzle Party! Here's a list of exciting Bitcoin and Lightning Network themed programming challenges. Get ready to solve some puzzles while enjoying the programming party!",
+      "challengesTitle": "Challenges",
+      "challenge1": "**[Satoshi's Sudoku](sodoku.md)**: Embark on the \"Satoshi's Sudoku\" journey, a twist on the beloved Sudoku puzzle, where numbers 1 through 9 are your companions alongside precalculated hashes. To conquer this challenge, summon your Sudoku-solving prowess, interweaving algorithms with custom logic to navigate through the enigmatic hashes and reveal the hidden patterns.",
+      "challenge2": "**[Miner's Knapsack](knapsack.md)**: Dive into the Miner's Knapsack Challenge, fusing blockchain mining with knapsack optimization. Your mission: create an algorithm to maximize transaction fees within a block's size limit. Leverage your coding skills to optimally select transactions, efficiently balancing fees and block space.",
+      "challenge3": "**[Lightning Routing](routing.md)**: Implement a naive system to find the shortest and most efficient route between nodes in a payment channel network. Demonstrate your programming skills and discover the best way to navigate between nodes.",
+      "recommendationsTitle": "Recommendations:",
+      "recommendation1": "Carefully review sections detailing 'Tasks to perform' or 'Questions', as these will indicate the answers that will be evaluated.",
+      "recommendation2": "Pay special attention to the evaluation criteria provided for each challenge, ensuring you address all requested aspects in your solutions.",
+      "recommendation3": "Keep in mind that code review will be conducted through Autograder, so it's important to strictly follow instructions on where and how to place submission files.",
+      "recommendation4": "Don't hesitate to reach out on our [Discord channel](https://discord.com/channels/931311835121066004/1234230490026741801) if you have any questions or need further guidance.",
+      "processTitle": "Exercise Development and Evaluation Process",
+      "processIntro": "Welcome to the development and evaluation process for exercises. We want to ensure you have a smooth and effective experience while working on the proposed challenges. Here's how it works:",
+      "processStep1": "**Exercise Development**: You can develop your solutions and make commits to your repository at any time. Feel free to make as many commits as you need to save your progress and run tests.",
+      "processStep2": "**Preliminary Evaluation with Autograder**: Each time you make a commit to your repository, GitHub Classroom with Autograder will perform a preliminary evaluation of your answers. This will provide you with instant feedback on the correctness of your solutions.",
+      "processStep3": "**Manual Code Review**: After you have completed and submitted your answers, the B4OS team will perform a manual code review. This review ensures a thorough and accurate evaluation of your solutions.",
+      "processStep4": "**Process Completion**: Once all automated tests have passed successfully and the manual code review has been completed, the evaluation process will be finished. Stay tuned for any additional feedback or further instructions you may receive.",
+      "processConclusion": "Remember, we're here to support you every step of the way. Happy hacking!"
+    }
+  },
+  "story": {
+    "chapter": "Chapter",
+    "context": "Context",
+    "mission": "Your Mission",
+    "missionCompleted": "Mission Completed!",
+    "clickToSeeStory": "Click to view story",
+    "characters": "Characters",
+    "narratedBy": "Narrated by",
+    "viewContext": "View Context",
+    "viewMission": "View Mission",
+    "continueNextChapter": "Continue to Next Chapter",
+    "defaultParticipant": "Participant"
+  },
+  "chapterIntroduction": {
+    "continue": "Continue →",
+    "missionContext": "Mission Context",
+    "understandChallenge": "Understand the challenge ahead",
+    "meetTeam": "Meet Your Team",
+    "yourObjective": "Your Objective",
+    "understandMission": "I Understand the Mission →",
+    "readyToStart": "Ready to Start!",
+    "reviewedInfo": "You have reviewed all the necessary information for this chapter.",
+    "proceedChallenges": "You can now proceed to solve the challenges and advance in your adventure through the Bitcoin ecosystem.",
+    "startChallenges": "🚀 Start Challenges",
+    "reviewAgain": "← Review information again"
+  },
+  "auth": {
+    "signInTitle": "B4OS Challenges & Courses",
+    "signInDescription": "Sign in to start your Bitcoin development journey",
+    "continueWith": "Continue with {provider}",
+    "redirectingTo": "Redirecting to {provider}...",
+    "agreement": "By signing in, you agree to participate in the B4OS technical assessment program."
+  },
+  "categories": {
+    "bitcoin-basics": "Bitcoin Basics",
+    "transactions": "Transactions",
+    "lightning-network": "Lightning Network",
+    "scripting": "Scripting",
+    "cryptography": "Cryptography",
+    "bitcoin-scripting": "Bitcoin Scripting",
+    "bitcoin-core": "Bitcoin Core",
+    "protocol": "Protocol",
+    "nostr": "Nostr"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "level": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "ninja": "Ninja"
+  },
+  "format": {
+    "self-paced": "Self-Paced",
+    "cohort": "Cohort",
+    "hybrid": "Hybrid"
+  },
+  "course": {
+    "instructor": "Instructor",
+    "prerequisites": "Prerequisites",
+    "continueLearning": "Continue Learning",
+    "enrollNow": "Enroll Now",
+    "startDate": "Course start date",
+    "endDate": "Course end date"
+  },
+  "challengeContent": {
+    "puzzle-party-intro": {
+      "title": "Programming Puzzle Party - Introduction",
+      "description": "Welcome to Programming Puzzle Party: Your Bitcoin and Lightning Network adventure begins here"
+    },
+    "satoshi-to-btc": {
+      "title": "Satoshi to BTC Converter",
+      "description": "Learn Bitcoin unit conversions by implementing a satoshi to BTC converter"
+    },
+    "bitcoin-address-validator": {
+      "title": "Bitcoin Address Validator",
+      "description": "Learn to validate Bitcoin addresses using Base58Check encoding"
+    },
+    "lightning-invoice": {
+      "title": "Lightning Invoice Parser",
+      "description": "Parse and decode Lightning Network payment invoices (BOLT11)"
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}!",
+    "subtitle": "Challenge platform for Bitcoin developers",
+    "daysWithCommits": "days with commits",
+    "newRecord": "new record!",
+    "last30Days": "Last 30 days",
+    "less": "Less",
+    "more": "More",
+    "challenges": "Challenges",
+    "courses": "Courses",
+    "commits": "Commits",
+    "avgCommits": "Avg commits",
+    "completed": "completed",
+    "total": "total",
+    "perChallenge": "per challenge",
+    "points": "Points",
+    "claimSats": "Claim your sats"
+  }
+}

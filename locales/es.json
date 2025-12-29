@@ -1,0 +1,399 @@
+{
+  "common": {
+    "appName": "B4OS Students Journey",
+    "appSubtitle": "Desafíos y Cursos",
+    "developerJourney": "Viaje del Desarrollador",
+    "home": "Inicio",
+    "challenges": "Desafíos",
+    "courses": "Cursos",
+    "points": "pts",
+    "min": "min",
+    "signIn": "Iniciar Sesión",
+    "signOut": "Cerrar Sesión",
+    "user": "Usuario",
+    "poweredBy": "Impulsado por Bitcoin ⚡"
+  },
+  "home": {
+    "title": "Bitcoin 4 Open Source",
+    "subtitle": "Plataforma de desafíos para el programa B4OS. Demuestra tus habilidades a través de desafíos de programación prácticos en Bitcoin y Lightning Network. Buscamos desarrolladores apasionados por Bitcoin y Lightning Network que estén dispuestos a contribuir al ecosistema Bitcoin.",
+    "acceptChallenge": "Aceptar el Reto",
+    "exploreChallenge": "Explorar Desafíos",
+    "stats": {
+      "challenges": "Desafíos",
+      "courses": "Cursos",
+      "free": "Gratuito",
+      "freeDescription": "Programa gratuito de entrenamiento técnico en Bitcoin para desarrolladores",
+      "year": "2025",
+      "yearDescription": "Aplicaciones Abiertas hasta el 15 Oct. 2025"
+    },
+        "featuredChallenges": "Desafíos Destacados",
+        "featuredCourses": "Cursos Destacados",
+        "yourAssignments": "Tus Desafíos Asignados",
+    "beginnerLevel": "Nivel Principiante",
+    "intermediateLevel": "Nivel Intermedio",
+    "startFromBeginning": "Comenzar Desde el Inicio",
+    "exploreAllChallenges": "Explorar todos los desafíos",
+    "footer": {
+      "title": "B4OS Challenges & Courses",
+      "subtitle": "Construido por desarrolladores, para el ecosistema Bitcoin. ¡Buena suerte!"
+    }
+  },
+  "start": {
+    "progress": "Paso {current} de {total}",
+    "steps": {
+      "welcome": {
+        "title": "Bienvenido al Futuro Bitcoin",
+        "content": "El año es 2025. Bitcoin ha evolucionado más allá de lo que Satoshi podría haber imaginado. El ecosistema necesita desarrolladores que dominen tanto la capa base como Lightning Network.",
+        "action": "Continuar"
+      },
+      "program": {
+        "title": "El Programa B4OS",
+        "content": "B4OS 2025 es el programa más selectivo para desarrolladores Bitcoin. Solo los mejores pasan las pruebas técnicas. Tu aventura comienza en nuestro laboratorio virtual de última generación.",
+        "action": "Explorar Laboratorio"
+      },
+      "mentor": {
+        "title": "Tu Mentor Te Espera",
+        "content": "Dr. Hash, nuestro especialista en criptografía, ya tiene preparados los primeros desafíos. Lightning Lily aguarda en el área de Layer 2. El tiempo es limitado... ¿estás listo?",
+        "action": "Comenzar Aventura"
+      }
+    },
+    "stats": {
+      "challenges": "Desafíos Técnicos",
+      "concepts": "Conceptos Bitcoin",
+      "opportunities": "Oportunidades"
+    },
+    "backToHome": "Volver a Inicio",
+    "skipIntro": "Saltar introducción",
+    "footer": "B4OS Challenges & Courses 2025"
+  },
+  "challenges": {
+    "pageTitle": "Ruta de Aprendizaje",
+    "pageDescription": "Domina el desarrollo de Bitcoin y Lightning Network a través de desafíos de programación prácticos, cursos a tu propio ritmo y aprendizaje basado en cohortes. Desarrolla habilidades del mundo real necesarias para el programa B4OS.",
+    "filters": {
+      "title": "Filtrar Desafíos",
+      "filterCourses": "Filtrar Cursos",
+      "category": "Categoría",
+      "difficulty": "Dificultad",
+      "level": "Nivel",
+      "format": "Formato",
+      "allCategories": "Todas las Categorías",
+      "allDifficulties": "Todas las Dificultades",
+      "allLevels": "Todos los Niveles",
+      "allFormats": "Todos los Formatos",
+      "showing": "Mostrando {count} desafío",
+      "showingPlural": "Mostrando {count} desafíos",
+      "showingCourse": "Mostrando {count} curso",
+      "showingCoursePlural": "Mostrando {count} cursos",
+      "clearFilters": "Limpiar filtros"
+    },
+    "tabs": {
+      "challenges": "Desafíos ({count})",
+      "courses": "Cursos ({count})"
+    },
+    "empty": {
+      "noChallenges": "No se encontraron desafíos",
+      "noCourses": "No se encontraron cursos",
+      "adjustFilters": "Intenta ajustar tus filtros para ver más desafíos.",
+      "adjustFiltersCourses": "Intenta ajustar tus filtros para ver más cursos."
+    },
+    "backToChallenges": "Volver a Desafíos",
+    "prerequisites": "Prerrequisitos"
+  },
+  "challenge": {
+    "helpfulResources": "Recursos Útiles",
+    "interactiveChallenge": "Desafío de Código Interactivo",
+    "interactiveChallengeDescription": "Completa el desafío escribiendo código en el editor a continuación y probando tu solución.",
+    "prerequisites": "Prerrequisitos"
+  },
+  "github": {
+    "continueWorking": "Continuar Trabajando en GitHub",
+    "startWorking": "Comenzar a Trabajar en GitHub",
+    "goToRepository": "Ir a tu Repositorio",
+    "verifyingAccess": "Verificando acceso...",
+    "templateRepository": "Repositorio Plantilla",
+    "testResults": "Resultados de Pruebas",
+    "testsPassed": "¡Pruebas Aprobadas!",
+    "testsFailed": "Pruebas Fallidas",
+    "testsPassedDescription": "¡Felicidades! Todos los tests han pasado exitosamente.",
+    "testsFailedDescription": "Algunos tests no han pasado. Revisa los errores abajo.",
+    "score": "Puntuación",
+    "githubLink": "GitHub",
+    "testFailures": "Fallos en las Pruebas",
+    "errorSummary": "Resumen de Errores:",
+    "viewFullLogs": "Ver Registros Completos",
+    "challengeInstructions": "Instrucciones del Desafío",
+    "challengeInstructionsFromGitHub": "Instrucciones del Desafío (desde GitHub)",
+    "challengeInstructionsFallback": "Instrucciones del Desafío (Respaldo)",
+    "viewOnGitHub": "Ver en GitHub",
+    "readyForFirstCommit": "¡Listo para tu primer commit!",
+    "makeFirstCommit": "Realiza tu primer commit en tu repositorio para comenzar a trabajar en los desafíos.",
+    "previousRuns": "Ejecuciones Anteriores",
+    "hidePreviousRuns": "Ocultar Ejecuciones Anteriores",
+    "showPreviousRuns": "Mostrar Ejecuciones Anteriores",
+    "noTestResults": "Aún no hay resultados de pruebas.",
+    "triggerAutograding": "Realiza tu primer commit en tu repositorio para activar las pruebas de autocalificación.",
+    "totalTestRuns": "Total de ejecuciones de pruebas:",
+    "noAutogradingWorkflows": "No hay flujos de trabajo de autocalificación configurados.",
+    "testsAvailableAfterCommit": "Las pruebas estarán disponibles una vez que realices tu primer commit.",
+    "lastUpdated": "Última actualización:",
+    "signInRequired": "Por favor inicia sesión para acceder a las funciones de integración de GitHub.",
+    "loadingContent": "Cargando contenido del desafío desde GitHub...",
+    "integrationError": "Error de Integración de GitHub:",
+    "showingFallback": "Mostrando contenido de respaldo en su lugar.",
+    "repositoryExists": "Tu repositorio personal está listo. Haz clic abajo para continuar trabajando en tu tarea.",
+    "acceptAssignment": "Haz clic en el enlace de abajo para aceptar la tarea y crear tu fork de repositorio personal.",
+    "latest": "Más Reciente",
+    "runNumber": "Ejecución #",
+    "readme": {
+      "title": "Programming Puzzle Party",
+      "welcome": "¡Bienvenido a la Fiesta de Rompecabezas de Programación! Aquí tienes una lista de emocionantes desafíos de programación con temática de Bitcoin y Lightning Network. ¡Prepárate para resolver algunos rompecabezas mientras disfrutas de la fiesta de programación!",
+      "challengesTitle": "Desafíos",
+      "challenge1": "**[Sudoku de Satoshi](sodoku.md)**: Embárcate en el viaje del \"Sudoku de Satoshi\", un giro en el querido rompecabezas Sudoku, donde los números del 1 al 9 son tus compañeros junto con hashes precalculados. Para conquistar este desafío, convoca tu destreza para resolver Sudoku, entrelazando algoritmos con lógica personalizada para navegar a través de los enigmáticos hashes y revelar los patrones ocultos.",
+      "challenge2": "**[Mochila del Minero](knapsack.md)**: Sumérgete en el Desafío de la Mochila del Minero, fusionando la minería de blockchain con la optimización de la mochila. Tu misión: crear un algoritmo para maximizar las tarifas de transacción dentro del límite de tamaño de un bloque. Aprovecha tus habilidades de codificación para seleccionar de manera óptima transacciones, equilibrando tarifas y espacio de bloque de manera eficiente.",
+      "challenge3": "**[Enrutamiento Lightning](routing.md)**: Implementa un sistema ingenuo para encontrar la ruta más corta y eficiente entre nodos en una red de canales de pago. Demuestra tus habilidades de programación y descubre la mejor manera de navegar entre nodos.",
+      "recommendationsTitle": "Recomendaciones:",
+      "recommendation1": "Revisa cuidadosamente las secciones que detallan 'Tareas a realizar' o 'Preguntas', ya que estas indicarán las respuestas que serán evaluadas.",
+      "recommendation2": "Presta especial atención a los criterios de evaluación proporcionados para cada desafío, asegurándote de abordar todos los aspectos solicitados en tus soluciones.",
+      "recommendation3": "Ten en cuenta que la revisión de código se llevará a cabo a través de Autograder, por lo que es importante seguir estrictamente las instrucciones sobre dónde y cómo colocar los archivos de envío.",
+      "recommendation4": "No dudes en comunicarte en nuestro [canal de Discord](https://discord.com/channels/931311835121066004/1234230490026741801) si tienes alguna pregunta o necesitas más orientación.",
+      "processTitle": "Proceso de desarrollo y evaluación de ejercicios",
+      "processIntro": "Bienvenido al proceso de desarrollo y evaluación para ejercicios. Queremos asegurarnos de que tengas una experiencia fluida y efectiva mientras trabajas en los desafíos propuestos. Así es como funciona:",
+      "processStep1": "**Desarrollo del ejercicio**: Puedes desarrollar tus soluciones y hacer commits en tu repositorio en cualquier momento. Siéntete libre de hacer tantos commits como necesites para guardar tu progreso y ejecutar pruebas.",
+      "processStep2": "**Evaluación preliminar con Autograder**: Cada vez que hagas un commit en tu repositorio, GitHub Classroom con Autograder realizará una evaluación preliminar de tus respuestas. Esto te proporcionará comentarios instantáneos sobre la corrección de tus soluciones.",
+      "processStep3": "**Revisión manual de código**: Después de que hayas completado y enviado tus respuestas, el equipo de B4OS realizará una revisión manual de código. Esta revisión garantiza una evaluación completa y precisa de tus soluciones.",
+      "processStep4": "**Finalización del proceso**: Una vez que todas las pruebas automatizadas hayan pasado con éxito y se haya completado la revisión de código manual, el proceso de evaluación habrá terminado. Mantente atento a cualquier comentario adicional o instrucción adicional que puedas recibir.",
+      "processConclusion": "Recuerda, estamos aquí para apoyarte en cada paso del camino. Happy hacking!"
+    }
+  },
+  "story": {
+    "chapter": "Capítulo",
+    "context": "Contexto",
+    "mission": "Tu Misión",
+    "missionCompleted": "¡Misión Completada!",
+    "clickToSeeStory": "Click para ver historia",
+    "characters": "Personajes",
+    "narratedBy": "Narrado por",
+    "viewContext": "Ver Contexto",
+    "viewMission": "Ver Misión",
+    "continueNextChapter": "Continuar al Siguiente Capítulo",
+    "defaultParticipant": "Participante"
+  },
+  "chapterIntroduction": {
+    "continue": "Continuar →",
+    "missionContext": "Contexto de la Misión",
+    "understandChallenge": "Comprende el desafío que te espera",
+    "meetTeam": "Conoce a tu equipo",
+    "yourObjective": "Tu Objetivo",
+    "understandMission": "Entiendo la Misión →",
+    "readyToStart": "¡Listo para Comenzar!",
+    "reviewedInfo": "Has revisado toda la información necesaria para este capítulo.",
+    "proceedChallenges": "Ahora puedes proceder a resolver los challenges y avanzar en tu aventura por el ecosistema Bitcoin.",
+    "startChallenges": "🚀 Comenzar Challenges",
+    "reviewAgain": "← Revisar información nuevamente"
+  },
+  "auth": {
+    "signInTitle": "B4OS Challenges & Courses",
+    "signInDescription": "Inicia sesión para comenzar tu viaje de desarrollo Bitcoin",
+    "continueWith": "Continuar con {provider}",
+    "redirectingTo": "Redirigiendo a {provider}...",
+    "agreement": "Al iniciar sesión, aceptas participar en el programa de evaluación técnica B4OS."
+  },
+  "categories": {
+    "bitcoin-basics": "Fundamentos de Bitcoin",
+    "transactions": "Transacciones",
+    "lightning-network": "Lightning Network",
+    "scripting": "Scripting",
+    "cryptography": "Criptografía",
+    "bitcoin-scripting": "Bitcoin Scripting",
+    "bitcoin-core": "Bitcoin Core",
+    "protocol": "Protocolo",
+    "nostr": "Nostr"
+  },
+  "difficulty": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado"
+  },
+  "level": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado",
+    "ninja": "Ninja"
+  },
+  "format": {
+    "self-paced": "A tu Ritmo",
+    "cohort": "Cohorte",
+    "hybrid": "Híbrido"
+  },
+  "course": {
+    "instructor": "Instructor",
+    "prerequisites": "Prerrequisitos",
+    "continueLearning": "Continuar Aprendiendo",
+    "enrollNow": "Inscribirse Ahora",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de finalización"
+  },
+  "challengeContent": {
+    "puzzle-party-intro": {
+      "title": "Programming Puzzle Party - Introducción",
+      "description": "Bienvenida al Programming Puzzle Party: Tu aventura con Bitcoin y Lightning Network comienza aquí",
+      "story": {
+        "chapterTitle": "Bienvenida al Programming Puzzle Party",
+        "introduction": "¡Bienvenido al Programming Puzzle Party! 🎉\n\nEstás a punto de embarcarte en una aventura emocionante llena de desafíos de programación con temática de Bitcoin y Lightning Network. Este no es un programa ordinario - es una fiesta donde cada rompecabezas resuelto te acerca más a dominar el ecosistema Bitcoin.",
+        "context": "El Programming Puzzle Party está diseñado para llevarte desde los fundamentos hasta conceptos avanzados a través de desafíos interactivos y divertidos.\n\nEn esta fiesta encontrarás tres grandes rompecabezas esperándote:\n\n• **Sudoku de Satoshi** - Donde números y hashes se entrelazan misteriosamente\n\n• **Mochila del Minero** - La optimización blockchain te espera\n\n• **Enrutamiento Lightning** - Navega por redes de canales de pago\n\nTu mentor, Dr. Hash, ha organizado esta fiesta especialmente para desarrolladores como tú que buscan conquistar Bitcoin.",
+        "objective": "Tu misión en esta introducción es familiarizarte con el repositorio Programming Puzzle Party y elegir tu primer desafío.\n\nPasos a seguir:\n1. Acepta la asignación de GitHub Classroom\n2. Explora el repositorio y lee las instrucciones\n3. Elige uno de los tres desafíos disponibles\n4. ¡Comienza tu aventura en el Programming Puzzle Party!",
+        "conclusion": "¡Perfecto! Has dado el primer paso en el Programming Puzzle Party.\n\nAhora tienes acceso a todos los desafíos y estás listo para comenzar tu journey. Cada puzzle que resuelvas te dará puntos y te acercará a convertirte en un experto desarrollador Bitcoin.\n\n¡La fiesta apenas comienza! 🚀",
+        "narrator": "Dr. Hash - Organizador del Programming Puzzle Party",
+        "characters": [
+          {
+            "name": "Dr. Hash",
+            "role": "Organizador del Programming Puzzle Party",
+            "description": "Un experto en Bitcoin que ha creado estos desafíos para ayudar a desarrolladores como tú a dominar el ecosistema."
+          },
+          {
+            "name": "{{GITHUB_USERNAME}}",
+            "role": "Participante del Programming Puzzle Party",
+            "description": "Ese eres tú - un desarrollador valiente listo para conquistar los rompecabezas más desafiantes del mundo Bitcoin."
+          }
+        ]
+      },
+      "content": "# 🎉 Programming Puzzle Party - Introducción\n\n¡Bienvenido a la fiesta de programación más emocionante del ecosistema Bitcoin! Estás a punto de sumergirte en una aventura llena de rompecabezas desafiantes que te convertirán en un experto desarrollador.\n\n## 🎯 Tu Misión de Bienvenida\n\nPara comenzar oficialmente el Programming Puzzle Party, tu primera tarea es explorar el repositorio y elegir tu primer desafío.\n\n### Pasos a seguir:\n\n1. **📋 Acepta la asignación de GitHub Classroom** (botón verde abajo)\n2. **🔍 Explora el repositorio** y lee cuidadosamente el README\n3. **🧩 Elige tu primer rompecabezas:**\n   - **Sudoku de Satoshi** - Para amantes de la lógica y los hashes\n   - **Mochila del Minero** - Para optimizadores blockchain\n   - **Enrutamiento Lightning** - Para navegantes de redes\n\n4. **🚀 ¡Comienza tu aventura!**\n\n## 🏆 ¿Qué encontrarás en el repositorio?\n\n- **Instrucciones detalladas** para cada desafío\n- **Criterios de evaluación** claros\n- **Proceso de desarrollo** paso a paso\n- **Soporte** via Discord\n\n## 🎊 ¡La fiesta te espera!\n\nUna vez que aceptes la asignación, tendrás acceso completo a todos los rompecabezas. Cada uno está diseñado para enseñarte aspectos fundamentales de Bitcoin y Lightning Network de manera divertida e interactiva.\n\n**Dr. Hash está esperándote en el repositorio. ¡No lo hagas esperar!** 🎩",
+      "resources": [
+        {
+          "title": "Documentación SHA-256 de Bitcoin",
+          "url": "https://en.bitcoin.it/wiki/SHA-256",
+          "type": "documentation"
+        },
+        {
+          "title": "Módulo Crypto de Node.js",
+          "url": "https://nodejs.org/api/crypto.html",
+          "type": "documentation"
+        }
+      ]
+    },
+    "satoshi-to-btc": {
+      "title": "Convertidor Satoshi a BTC",
+      "description": "Aprende conversiones de unidades Bitcoin implementando un convertidor de satoshi a BTC",
+      "story": {
+        "chapterTitle": "El Maestro de las Unidades",
+        "introduction": "En el mundo Bitcoin, las unidades son fundamentales. 🪙\n\nDr. Hash te presenta tu primer desafío básico: convertir satoshis (la unidad más pequeña de Bitcoin) a BTC.",
+        "context": "Bitcoin tiene 8 decimales de precisión:\n• **1 BTC = 100,000,000 satoshis**\n• **1 satoshi = 0.00000001 BTC**\n\nEsta conversión es esencial en cualquier aplicación Bitcoin, desde wallets hasta exchanges.",
+        "objective": "Implementa una función que convierta satoshis a BTC correctamente.\n\n**Requisitos:**\n1. Recibe un número de satoshis\n2. Retorna el equivalente en BTC con la precisión correcta\n3. Maneja números enteros y flotantes\n\n**Ejemplos:**\n- 100,000,000 satoshis = 1.0 BTC\n- 50,000,000 satoshis = 0.5 BTC\n- 1 satoshi = 0.00000001 BTC",
+        "conclusion": "¡Excelente! Has dominado las conversiones básicas de Bitcoin.\n\nEsta función es la base para cualquier cálculo financiero en Bitcoin. ¡Dr. Hash está orgulloso de tu progreso! 🎯",
+        "narrator": "Dr. Hash - Maestro de las Unidades Bitcoin",
+        "characters": [
+          {
+            "name": "Dr. Hash",
+            "role": "Instructor de Fundamentos Bitcoin",
+            "description": "Un experto que enseña los conceptos básicos de Bitcoin de forma práctica y divertida."
+          }
+        ]
+      },
+      "content": "# 🪙 Convertidor Satoshi a BTC\n\n¡Bienvenido a tu primer desafío de conversión Bitcoin! Las unidades son la base de todo.\n\n## 🎯 Tu Desafío\n\nImplementa la función `satoshiToBtc` que convierta satoshis a BTC.\n\n### Información importante:\n\n- **1 BTC = 100,000,000 satoshis**\n- **1 satoshi = 0.00000001 BTC**\n\n### Ejemplos:\n\n```javascript\nsatoshiToBtc(100000000) // debe retornar 1.0\nsatoshiToBtc(50000000)  // debe retornar 0.5\nsatoshiToBtc(1)         // debe retornar 0.00000001\nsatoshiToBtc(0)         // debe retornar 0\n```\n\n## 💡 Consejos\n\n- Usa división simple: satoshis / 100000000\n- JavaScript maneja bien los números flotantes para este caso\n- Recuerda que 1 BTC = 1e8 satoshis\n\n¡Es más simple de lo que parece! 🚀",
+      "resources": [
+        {
+          "title": "Unidades de Bitcoin Explicadas",
+          "url": "https://en.bitcoin.it/wiki/Units",
+          "type": "documentation"
+        },
+        {
+          "title": "Satoshi (unidad)",
+          "url": "https://en.bitcoin.it/wiki/Satoshi_(unit)",
+          "type": "documentation"
+        }
+      ]
+    },
+    "bitcoin-address-validator": {
+      "title": "Validador de Direcciones Bitcoin",
+      "description": "Aprende a validar direcciones Bitcoin usando codificación Base58Check",
+      "story": {
+        "chapterTitle": "El Guardián de las Direcciones",
+        "introduction": "En el mundo de Bitcoin, las direcciones son como llaves que protegen los fondos. 🔐\n\nDr. Hash te ha encomendado una misión crucial: crear un validador de direcciones Bitcoin para proteger a los usuarios de enviar fondos a direcciones inválidas.",
+        "context": "Las direcciones Bitcoin utilizan un sistema de codificación especial llamado Base58Check que:\n\n• **Elimina caracteres confusos** (0, O, I, l) para evitar errores\n• **Incluye un checksum** para detectar errores de escritura\n• **Utiliza un prefijo** que identifica el tipo de dirección\n\nTu validador debe verificar que una dirección tenga el formato correcto y que su checksum sea válido.",
+        "objective": "Implementa una función que valide direcciones Bitcoin Legacy (que empiezan con '1').\n\n**Requisitos:**\n1. La dirección debe empezar con '1'\n2. Debe tener entre 26 y 35 caracteres\n3. Solo debe contener caracteres Base58 válidos\n4. El checksum debe ser correcto\n\n**Tip:** Una dirección válida de ejemplo es: '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'",
+        "conclusion": "¡Excelente trabajo! Has creado un validador robusto de direcciones Bitcoin.\n\nEste tipo de validación es fundamental en cualquier aplicación Bitcoin para prevenir pérdidas de fondos por direcciones mal escritas.\n\nDr. Hash está impresionado con tu precisión. ¡Sigues avanzando en tu journey Bitcoin! 🚀",
+        "narrator": "Dr. Hash - Guardián de la Seguridad Bitcoin",
+        "characters": [
+          {
+            "name": "Dr. Hash",
+            "role": "Experto en Seguridad Bitcoin",
+            "description": "Un especialista que enseña las mejores prácticas para manejar direcciones y transacciones Bitcoin de forma segura."
+          }
+        ]
+      },
+      "content": "# 🔐 Validador de Direcciones Bitcoin\n\nLas direcciones Bitcoin son fundamentales para la seguridad de la red. Tu misión es crear un validador que proteja a los usuarios de errores costosos.\n\n## 🎯 Tu Desafío\n\nImplementa la función `validateBitcoinAddress` que determine si una dirección Bitcoin Legacy es válida.\n\n### Criterios de Validación:\n\n1. **Prefijo correcto**: Debe empezar con '1'\n2. **Longitud adecuada**: Entre 26 y 35 caracteres\n3. **Caracteres válidos**: Solo Base58 (sin 0, O, I, l)\n4. **Checksum válido**: Los últimos 4 bytes deben ser correctos\n\n### Función Base58 proporcionada:\n\nLa función `isValidBase58` ya está implementada para verificar si una cadena contiene solo caracteres Base58 válidos.\n\n## 💡 Consejos\n\n- Las direcciones Bitcoin Legacy siempre empiezan con '1'\n- El alfabeto Base58 es: 123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz\n- Una dirección de ejemplo válida: `1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2`\n\n¡Buena suerte, desarrollador Bitcoin! 🚀",
+      "resources": [
+        {
+          "title": "Formato de Direcciones Bitcoin",
+          "url": "https://en.bitcoin.it/wiki/Address",
+          "type": "documentation"
+        },
+        {
+          "title": "Codificación Base58Check",
+          "url": "https://en.bitcoin.it/wiki/Base58Check_encoding",
+          "type": "documentation"
+        },
+        {
+          "title": "Tipos de Direcciones Bitcoin Explicados",
+          "url": "https://bitcoin.org/en/glossary/address",
+          "type": "documentation"
+        }
+      ]
+    },
+    "lightning-invoice": {
+      "title": "Parser de Invoice Lightning",
+      "description": "Parsea y decodifica invoices de pago de Lightning Network (BOLT11)",
+      "story": {
+        "chapterTitle": "Lightning: La Red del Futuro",
+        "introduction": "Después de dominar los hashes, Dr. Hash te lleva a una nueva área del laboratorio: el centro de operaciones Lightning Network.\n\n\"Excelente trabajo con SHA-256,\" dice sonriendo. \"Ahora es momento de explorar la capa que hace que Bitcoin sea realmente útil para pagos instantáneos.\"",
+        "context": "Lightning Network es la capa 2 de Bitcoin que permite pagos instantáneos y casi gratuitos. Los invoices BOLT11 son como códigos QR inteligentes que contienen toda la información necesaria para realizar un pago.\n\nTu nueva mentora, Lightning Lily, es una experta en el protocolo Lightning que ha ayudado a procesar millones de transacciones.",
+        "objective": "Tu misión ahora es más compleja: crear un parser que pueda decodificar invoices Lightning.\n\nDesarrolla la función parseInvoice() que pueda:\n- Identificar si es mainnet o testnet\n- Extraer información del pago\n- Decodificar los datos estructurados del invoice",
+        "conclusion": "¡Increíble! Has desbloqueado el poder de Lightning Network.\n\nCon este conocimiento, puedes procesar pagos instantáneos en Bitcoin. Has dado un gran paso hacia convertirte en un desarrollador completo del ecosistema.\n\nLa aventura continúa...",
+        "narrator": "Lightning Lily - Experta en Layer 2",
+        "characters": [
+          {
+            "name": "Lightning Lily",
+            "role": "Especialista Lightning Network",
+            "description": "Una desarrolladora que ha construido algunas de las billeteras Lightning más populares."
+          },
+          {
+            "name": "Dr. Hash",
+            "role": "Mentor en Criptografía",
+            "description": "Tu mentor anterior, que sigue observando tu progreso con orgullo."
+          }
+        ]
+      },
+      "content": "# Parser de Invoice Lightning Network\n\nLightning Network utiliza invoices BOLT11 para los pagos. En este desafío, crearás un parser básico para invoices Lightning.\n\n## Tu Tarea\n\nCrea una función llamada `parseInvoice` que:\n1. Tome una cadena de invoice Lightning como entrada\n2. Extraiga información básica del invoice\n3. Retorne un objeto con los datos parseados\n\n## Requisitos\n\n- Parsea el monto (si está presente)\n- Extrae el hash de pago\n- Obtén el tiempo de expiración\n- Retorna un objeto estructurado\n\n## Formato de Invoice de Ejemplo\n\nLos invoices Lightning empiezan con `lnbc` para mainnet o `lntb` para testnet.\n\n¡Buena suerte con este desafío más avanzado!",
+      "resources": [
+        {
+          "title": "Especificación BOLT11",
+          "url": "https://github.com/lightning/bolts/blob/master/11-payment-encoding.md",
+          "type": "documentation"
+        },
+        {
+          "title": "Guía de Lightning Network",
+          "url": "https://lightning.network/",
+          "type": "documentation"
+        }
+      ]
+    }
+  },
+  "dashboard": {
+    "welcome": "Bienvenido, {name}!",
+    "subtitle": "Plataforma de desafios para desarrolladores Bitcoin",
+    "daysWithCommits": "dias con commits",
+    "newRecord": "nuevo record!",
+    "last30Days": "Ultimos 30 dias",
+    "less": "Menos",
+    "more": "Mas",
+    "challenges": "Challenges",
+    "courses": "Cursos",
+    "commits": "Commits",
+    "avgCommits": "Media commits",
+    "completed": "completados",
+    "total": "totales",
+    "perChallenge": "por challenge",
+    "points": "Puntos",
+    "claimSats": "Reclama tus sats"
+  }
+}
